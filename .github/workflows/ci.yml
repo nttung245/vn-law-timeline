@@ -36,3 +36,12 @@ jobs:
       - run: terraform fmt -check -recursive infra
       - run: terraform -chdir=infra/bootstrap init -backend=false -lockfile=readonly
       - run: terraform -chdir=infra/bootstrap validate
+
+  image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: docker build -t vnlaw .
+      - name: DAG nạp được trong image
+        run: docker run --rm -i vnlaw python - < tests/check_dags.py

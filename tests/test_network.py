@@ -1,10 +1,11 @@
 import json
+from datetime import date
 
 import httpx
 import pytest
 
 from vnlaw.changes.llm import LlmExtractor
-from vnlaw.ingest.vbpl import Forbidden, Vbpl
+from vnlaw.ingest.vbpl import Entry, Forbidden, Vbpl
 
 ROBOTS = "User-Agent: *\nAllow: /\nDisallow: /api/\nDisallow: /Pages/\n"
 
@@ -30,6 +31,45 @@ def test_crawler_never_requests_what_robots_forbids():
     with pytest.raises(Forbidden):
         site(seen).get("https://vbpl.vn/api/doc/1")
     assert "/api/doc/1" not in seen
+
+
+def flaky(*answers):
+    answers, waits = list(answers), []
+
+    def handle(request):
+        if request.url.path == "/robots.txt":
+            return httpx.Response(200, text=ROBOTS)
+        return httpx.Response(answers.pop(0), text="trang")
+
+    return Vbpl(delay=0, transport=httpx.MockTransport(handle), sleep=waits.append), waits
+
+
+def test_temporary_errors_are_retried_then_reported():
+    client, waits = flaky(503, 200)
+    assert client.get("https://vbpl.vn/a") == "trang"
+    assert 5 in waits
+    client, _ = flaky(503, 503, 503)
+    with pytest.raises(httpx.HTTPStatusError):
+        client.get("https://vbpl.vn/a")
+
+
+def test_a_missing_page_is_not_retried():
+    client, waits = flaky(404)
+    with pytest.raises(httpx.HTTPStatusError):
+        client.get("https://vbpl.vn/a")
+    assert 5 not in waits
+
+
+def test_sitemap_entries_have_an_id_and_a_date():
+    url = "https://vbpl.vn/van-ban/chi-tiet/luat-a--72a3-11f1"
+    xml = f"<url><loc>{url}</loc><lastmod>2026-12-29</lastmod></url>"
+
+    def handle(request):
+        return httpx.Response(200, text=ROBOTS if request.url.path == "/robots.txt" else xml)
+
+    client = Vbpl(transport=httpx.MockTransport(handle), sleep=lambda s: None)
+    assert client.entries()[0] == Entry(url, date(2026, 12, 29))
+    assert client.entries()[0].id == "72a3-11f1"
 
 
 def llm(answer, prompts):

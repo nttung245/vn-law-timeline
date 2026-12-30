@@ -31,6 +31,10 @@ class ParseError(Exception):
     """Trang không có cấu trúc mong đợi. Thường là do vbpl.vn đổi giao diện."""
 
 
+class NoFullText(ParseError):
+    """vbpl.vn chỉ có thông tin hoặc bản scan, không có toàn văn dạng chữ."""
+
+
 def parse_page(html: str, url: str) -> Document:
     payload = "".join(json.loads(chunk)[1] for chunk in _PUSH.findall(html))
     meta = _metadata(payload)
@@ -63,7 +67,7 @@ def _body(payload: str) -> str:
     ref = re.search(r'"documentContent":\{"id":"[^"]*","content":"\$([0-9a-f]+)"', payload)
     row = ref and re.search(rf"(?<![0-9a-f]){ref[1]}:T([0-9a-f]+),", payload)
     if not row:
-        raise ParseError("trang không kèm toàn văn")
+        raise NoFullText("trang không kèm toàn văn")
     # Độ dài ghi trong trang tính theo byte UTF-8, không theo ký tự.
     return payload[row.end() :].encode()[: int(row[1], 16)].decode("utf-8", "ignore")
 
