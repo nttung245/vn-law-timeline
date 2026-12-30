@@ -1,0 +1,52 @@
+# vn-law-timeline
+
+Trả lời câu hỏi "vào ngày X, điều luật nào đang có hiệu lực?" cho văn bản pháp luật Việt Nam.
+Bản kiến trúc đầy đủ nằm ở [`docs/kien-truc.html`](docs/kien-truc.html).
+
+## Đang ở bước 1: đo trước khi xây
+
+Bước này trả lời một câu hỏi: regex và model gốc đã đủ để tìm ra điều khoản nào bị thay đổi
+chưa? Nếu đủ thì không cần fine-tune cho việc này.
+
+| Thư mục | Chứa gì |
+|---|---|
+| `src/vnlaw/ingest` | tải trang từ vbpl.vn, tách thành điều, khoản, điểm |
+| `src/vnlaw/changes` | định dạng một thay đổi, mốc regex, gọi model, kiểm bằng code, chấm điểm |
+| `evals/changes` | mẫu văn bản, bản đã tách, và nhãn viết tay |
+| `infra/bootstrap` | Terraform chạy một lần: nơi giữ state, quyền cho GitHub, cảnh báo chi phí |
+
+## Chạy
+
+Cần [uv](https://docs.astral.sh/uv/).
+
+```bash
+uv sync
+uv run pytest
+
+uv run vnlaw fetch dev    # 2 giây một trang, chạy lại được, trang đã tải thì bỏ qua
+uv run vnlaw draft dev    # tạo file nhãn trống cho văn bản chưa có nhãn
+uv run vnlaw score regex dev --mistakes --include-unreviewed
+```
+
+`test` dùng các lệnh y hệt, nhưng chỉ chấm khi đã sửa xong regex và prompt trên `dev`.
+
+Mẫu hiện tại lấy bằng lệnh dưới đây, từ 427 văn bản trung ương về lao động và tiền lương:
+
+```bash
+uv run vnlaw sample --match 'lao-dong|tien-luong|bao-hiem-xa-hoi|viec-lam|cong-doan'
+```
+
+Cách gán nhãn: [`evals/changes/README.md`](evals/changes/README.md).
+
+Để chấm model gốc, chạy Qwen3-4B sau một API kiểu OpenAI (ví dụ vLLM) rồi:
+
+```bash
+export VNLAW_LLM_BASE_URL=http://localhost:8000/v1
+export VNLAW_LLM_MODEL=Qwen/Qwen3-4B
+uv run vnlaw score llm dev --mistakes --include-unreviewed
+```
+
+## Nguồn dữ liệu
+
+Chỉ tải các trang mà `robots.txt` của vbpl.vn cho phép. Code tự kiểm điều này trước mỗi lần tải
+và không gọi `/api/`.

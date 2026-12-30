@@ -1,0 +1,9 @@
+// 78/2026/NĐ-CP
+reviewed: no
+target: 174/2024/NĐ-CP
+
+amend   #dieu-41             dieu-1
+amend   #dieu-42             dieu-2
+amend   #dieu-44             dieu-3
+insert  #dieu-44a            dieu-4
+insert  #chuong-ii.muc-4a    dieu-5

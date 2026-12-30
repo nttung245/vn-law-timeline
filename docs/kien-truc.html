@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kiến trúc vn-law-timeline</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
+<style>
+:root {
+  --ground: #f3f5f4;
+  --surface: #ffffff;
+  --lane: #e6ebe9;
+  --ink: #17212b;
+  --muted: #53606b;
+  --line: #c6cfd2;
+  --seal-fill: #b3142b;
+  --seal-text: #a81228;
+  --on-seal: #ffffff;
+  --hatch: #b9c3c6;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #11181d;
+    --surface: #1b242b;
+    --lane: #182026;
+    --ink: #e5ebed;
+    --muted: #a0adb6;
+    --line: #3a4750;
+    --seal-fill: #c0263b;
+    --seal-text: #ff8c97;
+    --on-seal: #ffffff;
+    --hatch: #47545d;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: "Be Vietnam Pro", system-ui, "Segoe UI", sans-serif;
+  font-size: 1rem;
+  line-height: 1.65;
+}
+.page { max-width: 1180px; margin: 0 auto; padding: 0 24px 96px; }
+.page > section { padding-top: 72px; }
+h1 { font-size: clamp(2rem, 5.2vw, 3.5rem); line-height: 1.18; font-weight: 700; letter-spacing: -0.02em; margin: 0; max-width: 18ch; text-wrap: balance; }
+h2 { font-size: clamp(1.45rem, 2.6vw, 1.95rem); line-height: 1.28; font-weight: 700; letter-spacing: -0.01em; margin: 0 0 14px; max-width: 30ch; text-wrap: balance; }
+h3 { font-size: 1.08rem; line-height: 1.4; font-weight: 600; margin: 34px 0 8px; }
+p, ul, ol { max-width: 70ch; margin: 0 0 16px; }
+li { margin-bottom: 6px; }
+a { color: inherit; text-decoration-color: var(--muted); text-underline-offset: 3px; }
+a:hover { text-decoration-color: currentColor; }
+:focus-visible { outline: 3px solid var(--seal-text); outline-offset: 3px; border-radius: 2px; }
+code { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: 0.88em; }
+pre { background: var(--surface); border: 1px solid var(--line); padding: 16px 18px; margin: 0 0 16px; overflow-x: auto; line-height: 1.55; font-size: 0.95rem; max-width: 780px; }
+.lead { font-size: 1.12rem; }
+
+/* Lời văn của luật dùng Times New Roman, đúng phông của văn bản hành chính. */
+.law { font-family: "Times New Roman", Tinos, "Liberation Serif", serif; font-size: 1.2rem; line-height: 1.55; }
+blockquote.law { margin: 0 0 16px; padding: 18px 22px; background: var(--surface); border: 1px solid var(--line); max-width: 66ch; }
+blockquote.law p { margin: 0 0 8px; }
+blockquote.law p:last-child { margin: 0; }
+mark { background: none; color: var(--seal-text); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+
+/* Phần tra theo ngày */
+.asof { padding-top: 64px; }
+.asof .lead { margin-top: 20px; }
+.lookup { margin-top: 36px; }
+.answer { min-height: 7.6em; max-width: none; }
+.answer .amount { display: block; font-size: clamp(1.9rem, 5vw, 3.1rem); font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; color: var(--seal-text); font-variant-numeric: tabular-nums; }
+.answer .why { display: block; max-width: 70ch; }
+.bands { display: grid; gap: 3px; height: 58px; margin: 8px 0 0; padding: 0; list-style: none; max-width: none; }
+.bands li { margin: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; font-size: 0.84rem; font-weight: 600; white-space: nowrap; border: 1.5px solid var(--line); transition: background-color .15s, color .15s; }
+.bands li[data-state="now"] { background: var(--seal-fill); border-color: var(--seal-fill); color: var(--on-seal); }
+.bands li[data-state="past"] { color: var(--muted); background: repeating-linear-gradient(-45deg, transparent 0 6px, var(--hatch) 6px 7px); }
+.bands li[data-state="past"] span { background: var(--ground); padding: 1px 6px; }
+.bands li[data-state="next"] { border-style: dashed; border-color: var(--muted); color: var(--ink); }
+.lookup input[type="range"] { display: block; width: calc(100% + 16px); margin: 6px -8px 0; height: 32px; accent-color: var(--seal-fill); }
+.controls { display: flex; flex-wrap: wrap; gap: 14px 32px; align-items: center; justify-content: space-between; margin-top: 10px; }
+.controls label { display: flex; gap: 10px; align-items: center; }
+.controls input[type="date"] { font: inherit; color: inherit; background: var(--surface); border: 1px solid var(--muted); padding: 7px 10px; border-radius: 4px; }
+.key { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 0; padding: 0; list-style: none; font-size: 0.9rem; color: var(--muted); max-width: none; }
+.key li { display: flex; align-items: center; gap: 8px; margin: 0; }
+.key i { width: 22px; height: 13px; border: 1.5px solid var(--line); display: inline-block; }
+.key .k-now { background: var(--seal-fill); border-color: var(--seal-fill); }
+.key .k-past { background: repeating-linear-gradient(-45deg, transparent 0 3px, var(--hatch) 3px 4px); }
+.key .k-next { border-style: dashed; border-color: var(--muted); }
+
+nav ul { columns: 2; column-gap: 48px; list-style: none; padding: 0; margin: 44px 0 0; max-width: 780px; }
+nav li { break-inside: avoid; }
+
+figure { margin: 28px 0 0; }
+.scroll { overflow-x: auto; }
+figure svg { display: block; width: 100%; min-width: 980px; height: auto; font-family: inherit; }
+figcaption { margin-top: 14px; color: var(--muted); max-width: 70ch; }
+.t { font-size: 13.5px; font-weight: 600; fill: var(--ink); }
+.s { font-size: 12.5px; fill: var(--muted); }
+.e { font-size: 12.5px; fill: var(--ink); }
+.l { font-size: 15px; font-weight: 700; fill: var(--ink); }
+.box { fill: var(--surface); stroke: var(--muted); stroke-width: 1.2; }
+.box-seal { fill: var(--seal-fill); stroke: var(--seal-fill); }
+.t.on, .s.on { fill: var(--on-seal); }
+.band { fill: var(--lane); }
+.w { stroke: var(--ink); stroke-width: 1.4; fill: none; }
+
+.steps { padding-left: 1.5em; }
+.steps > li { margin-bottom: 14px; padding-left: 6px; }
+.steps > li::marker { font-weight: 700; }
+
+.table { overflow-x: auto; margin: 18px 0 20px; }
+table { border-collapse: collapse; width: 100%; min-width: 680px; }
+th, td { text-align: left; vertical-align: top; padding: 11px 20px 11px 0; border-bottom: 1px solid var(--line); }
+th { font-weight: 600; border-bottom: 2px solid var(--ink); }
+td:first-child { font-weight: 500; }
+td.num { font-variant-numeric: tabular-nums; }
+footer { margin-top: 72px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); }
+
+@media (max-width: 720px) {
+  .page { padding: 0 18px 72px; }
+  .page > section { padding-top: 54px; }
+  .asof { padding-top: 36px; }
+  .bands li span { display: none; }
+  nav ul { columns: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .bands li { transition: none; }
+}
+</style>
+</head>
+<body>
+<main class="page">
+
+<section class="asof">
+  <h1>Vào một ngày bất kỳ, luật nào đang có hiệu lực?</h1>
+  <p class="lead">vn-law-timeline đọc văn bản pháp luật mới mỗi ngày, ghi lại điều khoản nào bị sửa từ ngày nào, rồi trả lời câu hỏi theo đúng thời điểm người dùng cần. Kéo thanh ngày bên dưới để xem kết quả mà hệ thống phải trả về, với ví dụ là lương tối thiểu vùng I.</p>
+
+  <div class="lookup">
+    <p class="answer" aria-live="polite">
+      <span id="a-when">Ngày 30/12/2026, lương tối thiểu vùng I là</span>
+      <span class="amount" id="a-amount">5.310.000 đồng/tháng</span>
+      <span class="why" id="a-why">Theo Nghị định 293/2025/NĐ-CP, có hiệu lực từ 01/01/2026 đến hết 31/12/2026.</span>
+    </p>
+    <ol class="bands" id="bands" aria-hidden="true"></ol>
+    <input type="range" id="slider" min="0" max="2921" value="2555" aria-label="Ngày cần tra">
+    <div class="controls">
+      <ul class="key">
+        <li><i class="k-now"></i>đang có hiệu lực</li>
+        <li><i class="k-past"></i>đã hết hiệu lực</li>
+        <li><i class="k-next"></i>chưa có hiệu lực</li>
+      </ul>
+      <label>Ngày cần tra <input type="date" id="picker" min="2020-01-01" max="2027-12-31" value="2026-12-30"></label>
+    </div>
+  </div>
+
+  <nav aria-label="Mục lục">
+    <ul>
+      <li><a href="#bai-toan">Bài toán và chỗ cần model</a></li>
+      <li><a href="#toan-canh">Toàn cảnh ba luồng</a></li>
+      <li><a href="#du-lieu">Luồng dữ liệu</a></li>
+      <li><a href="#model">Luồng model</a></li>
+      <li><a href="#hoi-dap">Luồng hỏi đáp</a></li>
+      <li><a href="#quyet-dinh">Các quyết định và lý do</a></li>
+      <li><a href="#su-co">Khi có sự cố</a></li>
+      <li><a href="#chi-phi">Chi phí</a></li>
+      <li><a href="#lo-trinh">Lộ trình và điểm dừng</a></li>
+      <li><a href="#chua-chac">Những điều chưa chắc</a></li>
+    </ul>
+  </nav>
+</section>
+
+<section id="bai-toan">
+  <h2>Tiêu đề văn bản không nói hết những gì nó thay đổi</h2>
+  <p>Cơ sở dữ liệu quốc gia về pháp luật (<a href="https://vbpl.vn/">vbpl.vn</a>) đã ghi ngày hiệu lực và ngày hết hiệu lực của cả văn bản ngay trong HTML. Phần đó chỉ cần đọc ra, không cần model. Thứ không thấy trong HTML là <strong>điều khoản nào của văn bản nào bị thay đổi</strong>.</p>
+  <p>Nghị định 293/2025/NĐ-CP là ví dụ rõ. Tiêu đề chỉ nói về lương tối thiểu, nhưng Điều 5 còn bãi bỏ một phần của một nghị định khác về phân cấp quản lý:</p>
+  <blockquote class="law">
+    <p>1. Nghị định này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2026.</p>
+    <p>2. Nghị định số 74/2024/NĐ-CP […] hết hiệu lực kể từ ngày Nghị định này có hiệu lực thi hành.</p>
+    <p>3. <mark>Bãi bỏ khoản 7 Điều 15 và Phụ lục I</mark> kèm theo của Nghị định số 128/2025/NĐ-CP ngày 11 tháng 6 năm 2025 […]</p>
+  </blockquote>
+  <p>Model phải biến đoạn này thành ba thay đổi riêng, mỗi thay đổi là một bản ghi JSON. Đây là bản ghi cho khoản 7 Điều 15:</p>
+<pre><code>{
+  "source":    "293/2025/NĐ-CP#dieu-5.khoan-3",
+  "action":    "repeal",
+  "target":    "128/2025/NĐ-CP#dieu-15.khoan-7",
+  "effective": { "rule": "same_as_source" },
+  "evidence":  "Bãi bỏ khoản 7 Điều 15"
+}</code></pre>
+  <p>Model không tự tính ngày. Nó chỉ chép lại quy tắc trong văn bản, ở đây là "cùng ngày với nghị định này", còn code tính ra 01/01/2026. Nhờ vậy sai số ngày tháng luôn truy được về một chỗ.</p>
+</section>
+
+<section id="toan-canh">
+  <h2>Ba luồng chạy riêng, gặp nhau ở kho phiên bản</h2>
+  <p>Mỗi luồng có nhịp chạy khác nhau, nên hỏng một luồng không kéo theo luồng khác. Khi việc nạp dữ liệu dừng, người dùng vẫn hỏi được trên dữ liệu của ngày gần nhất.</p>
+  <figure>
+    <div class="scroll" tabindex="0" role="group" aria-label="Sơ đồ kiến trúc, cuộn ngang trên màn hình nhỏ">
+    <svg viewBox="0 0 1284 612" role="img" aria-label="Luồng dữ liệu đi từ vbpl.vn qua sáu bước tới kho phiên bản. Luồng model đưa bản LoRA đã duyệt vào bước trích thay đổi. Luồng hỏi đáp chỉ đọc kho phiên bản, luôn kèm ngày cần tra.">
+      <defs>
+        <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--ink)"/></marker>
+      </defs>
+      <rect class="band" x="0" y="0" width="1284" height="174"/>
+      <rect class="band" x="0" y="186" width="1284" height="172"/>
+      <rect class="band" x="0" y="370" width="1284" height="242"/>
+      <text class="l" x="14" y="27">Model: chạy khi có đủ nhãn mới</text>
+      <text class="l" x="14" y="214">Dữ liệu: chạy mỗi ngày</text>
+      <text class="l" x="14" y="398">Hỏi đáp: chạy khi có câu hỏi</text>
+
+      <!-- luồng model -->
+      <path class="w" d="M830 78 V52 H78 V78" marker-end="url(#ar)"/>
+      <text class="e" x="454" y="45" text-anchor="middle">bản sửa tay trở thành nhãn mới</text>
+      <path class="w" d="M142 110 H202" marker-end="url(#ar)"/><text class="e" x="171" y="102" text-anchor="middle">nhãn</text>
+      <path class="w" d="M330 110 H390" marker-end="url(#ar)"/><text class="e" x="359" y="102" text-anchor="middle">model</text>
+      <path class="w" d="M518 110 H578" marker-end="url(#ar)"/><text class="e" x="547" y="102" text-anchor="middle">đạt</text>
+      <path class="w" d="M642 142 V250" marker-end="url(#ar)"/><text class="e" x="652" y="164">import vào Bedrock</text>
+      <path class="w" d="M830 250 V142" marker-end="url(#ar)"/><text class="e" x="840" y="164">không đạt</text>
+      <path class="w" d="M894 110 H1018 V250" marker-end="url(#ar)"/><text class="e" x="956" y="102" text-anchor="middle">đã sửa tay</text>
+
+      <g text-anchor="middle">
+        <rect class="box" x="14" y="78" width="128" height="64" rx="3"/><text class="t" x="78" y="106">Nhãn đã duyệt</text><text class="s" x="78" y="126">bảng Iceberg</text>
+        <rect class="box" x="202" y="78" width="128" height="64" rx="3"/><text class="t" x="266" y="106">Huấn luyện LoRA</text><text class="s" x="266" y="126">SageMaker, spot</text>
+        <rect class="box" x="390" y="78" width="128" height="64" rx="3"/><text class="t" x="454" y="106">Chấm điểm</text><text class="s" x="454" y="126">trên tập giữ lại</text>
+        <rect class="box" x="578" y="78" width="128" height="64" rx="3"/><text class="t" x="642" y="106">Duyệt model</text><text class="s" x="642" y="126">Model Registry</text>
+        <rect class="box" x="766" y="78" width="128" height="64" rx="3"/><text class="t" x="830" y="106">Người duyệt</text><text class="s" x="830" y="126">hàng chờ</text>
+      </g>
+
+      <!-- luồng dữ liệu -->
+      <path class="w" d="M142 282 H202" marker-end="url(#ar)"/><text class="e" x="171" y="274" text-anchor="middle">HTML</text>
+      <path class="w" d="M330 282 H390" marker-end="url(#ar)"/><text class="e" x="359" y="274" text-anchor="middle">bản gốc</text>
+      <path class="w" d="M518 282 H578" marker-end="url(#ar)"/><text class="e" x="547" y="274" text-anchor="middle">điều</text>
+      <path class="w" d="M706 282 H766" marker-end="url(#ar)"/><text class="e" x="735" y="274" text-anchor="middle">JSON</text>
+      <path class="w" d="M894 282 H954" marker-end="url(#ar)"/><text class="e" x="923" y="274" text-anchor="middle">đạt</text>
+      <path class="w" d="M1082 282 H1142" marker-end="url(#ar)"/><text class="e" x="1111" y="274" text-anchor="middle">nạp</text>
+      <g text-anchor="middle">
+        <rect class="box" x="14" y="250" width="128" height="64" rx="3"/><text class="t" x="78" y="278">vbpl.vn</text><text class="s" x="78" y="298">Bộ Tư pháp</text>
+        <rect class="box" x="202" y="250" width="128" height="64" rx="3"/><text class="t" x="266" y="278">Lấy văn bản</text><text class="s" x="266" y="298">Fargate, S3</text>
+        <rect class="box" x="390" y="250" width="128" height="64" rx="3"/><text class="t" x="454" y="278">Tách điều khoản</text><text class="s" x="454" y="298">Lambda</text>
+        <rect class="box" x="578" y="250" width="128" height="64" rx="3"/><text class="t" x="642" y="278">Trích thay đổi</text><text class="s" x="642" y="298">Bedrock, Qwen3</text>
+        <rect class="box" x="766" y="250" width="128" height="64" rx="3"/><text class="t" x="830" y="278">Kiểm bằng code</text><text class="s" x="830" y="298">Lambda</text>
+        <rect class="box" x="954" y="250" width="128" height="64" rx="3"/><text class="t" x="1018" y="278">Dựng phiên bản</text><text class="s" x="1018" y="298">dbt trên Athena</text>
+        <rect class="box-seal" x="1142" y="250" width="128" height="64" rx="3"/><text class="t on" x="1206" y="278">Kho phiên bản</text><text class="s on" x="1206" y="298">Aurora Postgres</text>
+      </g>
+
+      <!-- luồng hỏi đáp -->
+      <path class="w" d="M142 456 H390" marker-end="url(#ar)"/><text class="e" x="266" y="447" text-anchor="middle">câu hỏi và ngày cần tra</text>
+      <path class="w" d="M518 456 H766" marker-end="url(#ar)"/><text class="e" x="642" y="447" text-anchor="middle">gọi tool kèm ngày</text>
+      <path class="w" d="M894 456 H1206 V314" marker-end="url(#ar)"/><text class="e" x="1050" y="447" text-anchor="middle">SQL lọc theo ngày</text>
+      <path class="w" d="M425 488 V560 H330" marker-end="url(#ar)"/><text class="e" x="376" y="551" text-anchor="middle">bản nháp</text>
+      <path class="w" d="M483 488 V560 H578" marker-start="url(#ar)" marker-end="url(#ar)"/><text class="e" x="532" y="551" text-anchor="middle">suy luận</text>
+      <path class="w" d="M202 560 H78 V488" marker-end="url(#ar)"/><text class="e" x="142" y="551" text-anchor="middle">đã kiểm</text>
+      <g text-anchor="middle">
+        <rect class="box" x="14" y="424" width="128" height="64" rx="3"/><text class="t" x="78" y="452">Người hỏi</text><text class="s" x="78" y="472">web, Cognito</text>
+        <rect class="box" x="390" y="424" width="128" height="64" rx="3"/><text class="t" x="454" y="452">Agent</text><text class="s" x="454" y="472">AgentCore</text>
+        <rect class="box" x="766" y="424" width="128" height="64" rx="3"/><text class="t" x="830" y="452">Bốn tool đọc</text><text class="s" x="830" y="472">Lambda, Data API</text>
+        <rect class="box" x="202" y="528" width="128" height="64" rx="3"/><text class="t" x="266" y="556">Kiểm trích dẫn</text><text class="s" x="266" y="576">code</text>
+        <rect class="box" x="578" y="528" width="128" height="64" rx="3"/><text class="t" x="642" y="556">Model có sẵn</text><text class="s" x="642" y="576">Bedrock Converse</text>
+      </g>
+    </svg>
+    </div>
+    <figcaption>Model LoRA chỉ làm một việc là trích thay đổi. Agent dùng một model có sẵn trên Bedrock và không có quyền ghi vào kho phiên bản. Step Functions điều khiển luồng dữ liệu; EventBridge Scheduler gọi nó mỗi ngày.</figcaption>
+  </figure>
+</section>
+
+<section id="du-lieu">
+  <h2>Luồng dữ liệu</h2>
+  <ol class="steps">
+    <li><strong>Lấy văn bản.</strong> Đọc sitemap của vbpl.vn, chỉ tải những trang có <code>lastmod</code> mới, mỗi 2 giây một trang. HTML gốc lưu nguyên vào S3 và không bao giờ sửa, để sau này chạy lại được từ đầu.</li>
+    <li><strong>Tách điều khoản.</strong> HTML của trang đã đánh dấu sẵn điều và khoản (<code>prov-article</code>, <code>prov-clause</code>), nên bước này là code thường. Mỗi điều khoản nhận một mã cố định, ví dụ <code>128/2025/NĐ-CP#dieu-15.khoan-7</code>.</li>
+    <li><strong>Trích thay đổi.</strong> Model LoRA đọc từng điều và trả về các bản ghi JSON như ví dụ ở trên. Phải đọc mọi văn bản, vì tiêu đề không cho biết văn bản nào có thay đổi ẩn bên trong.</li>
+    <li><strong>Kiểm bằng code.</strong> Câu trong <code>evidence</code> phải có nguyên văn trong văn bản nguồn. Điều khoản đích phải tồn tại. Nếu thay đổi áp dụng cho cả văn bản, ngày tính ra phải khớp với ngày vbpl.vn ghi. Sai một điều kiện thì bản ghi vào hàng chờ người duyệt.</li>
+    <li><strong>Dựng phiên bản.</strong> dbt nối các thay đổi thành lịch sử của từng điều khoản trong bảng Iceberg, rồi nạp phần hiện hành sang Aurora.</li>
+  </ol>
+
+  <h3>Các bảng chính</h3>
+  <div class="table"><table>
+    <thead><tr><th>Bảng</th><th>Mỗi dòng là</th><th>Nằm ở</th></tr></thead>
+    <tbody>
+      <tr><td><code>documents</code></td><td>một văn bản, kèm ngày hiệu lực và hết hiệu lực do vbpl.vn công bố</td><td>Iceberg</td></tr>
+      <tr><td><code>provisions</code></td><td>một điều, khoản hoặc điểm, đúng như lúc ban hành</td><td>Iceberg</td></tr>
+      <tr><td><code>change_events</code></td><td>một thay đổi do model trích, kèm phiên bản model và kết quả kiểm</td><td>Iceberg</td></tr>
+      <tr><td><code>review_queue</code></td><td>một bản ghi không đạt, chờ người sửa</td><td>Aurora</td></tr>
+      <tr><td><code>provision_versions</code></td><td>một phiên bản của một điều khoản trong một khoảng ngày</td><td>Iceberg giữ toàn bộ, Aurora giữ bản hiện hành</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Hai trục thời gian</h3>
+  <p>Mỗi phiên bản có <strong>khoảng ngày luật có hiệu lực</strong> và <strong>thời điểm hệ thống ghi nhận</strong>. Trục thứ hai trả lời được câu "hôm 15/3 hệ thống đã trả lời dựa trên dữ liệu nào", kể cả khi một lỗi trích được sửa về sau. Iceberg giữ cả hai trục.</p>
+  <p>Aurora chỉ giữ hiểu biết mới nhất, và database tự chặn hai phiên bản của cùng một điều khoản chồng ngày lên nhau:</p>
+<pre><code>CREATE EXTENSION btree_gist;
+CREATE EXTENSION vector;
+
+CREATE TABLE provision_versions (
+  provision_id  text        NOT NULL,
+  valid         daterange   NOT NULL,   -- từ ngày, tới trước ngày
+  body          text        NOT NULL,
+  source_event  text        NOT NULL,
+  recorded_at   timestamptz NOT NULL,
+  embedding     vector(1024),
+  EXCLUDE USING gist (provision_id WITH =, valid WITH &amp;&amp;)
+);
+
+-- Bản có hiệu lực vào ngày cần tra
+SELECT body FROM provision_versions
+WHERE provision_id = :id AND valid @&gt; CAST(:ngay AS date);</code></pre>
+</section>
+
+<section id="model">
+  <h2>Luồng model</h2>
+  <p>Model nền là Qwen3-4B, giấy phép Apache 2.0. SFT là huấn luyện trên các cặp văn bản và JSON đúng. LoRA là cách làm việc đó mà chỉ học thêm một phần trọng số nhỏ, nên một GPU là đủ cho cỡ model này.</p>
+
+  <h3>LoRA phải thắng hai cách đơn giản hơn</h3>
+  <p>Nhiều câu trong luật rất đều đặn, như "Sửa đổi, bổ sung Điều 41 như sau", và regex bắt được. Vì vậy mọi kết quả đều được so trên cùng một tập kiểm tra:</p>
+  <div class="table"><table>
+    <thead><tr><th>Ứng viên</th><th>Vai trò</th></tr></thead>
+    <tbody>
+      <tr><td>Regex viết tay</td><td>Mốc thấp nhất. Nếu nó đã đủ tốt thì không cần model.</td></tr>
+      <tr><td>Qwen3-4B, chỉ dùng prompt</td><td>Cho biết fine-tune thật sự thêm được bao nhiêu.</td></tr>
+      <tr><td>Model lớn trên Bedrock, chỉ dùng prompt</td><td>Mốc cao, kèm chi phí cho mỗi 1.000 văn bản.</td></tr>
+      <tr><td>Qwen3-4B có LoRA</td><td>Được triển khai khi vượt hai dòng đầu và rẻ hơn dòng thứ ba.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Nhãn và cách chấm</h3>
+  <ul>
+    <li>Tập kiểm tra khoảng 300 văn bản, gán nhãn bằng tay, gồm cả văn bản không có thay đổi nào.</li>
+    <li>Tập kiểm tra chỉ lấy văn bản lao động, còn dữ liệu huấn luyện lấy từ các lĩnh vực khác. Chia theo năm không đủ dùng: trong 427 văn bản lao động ở cấp trung ương, chỉ thấy 77 văn bản có năm 2025 hoặc 2026 trong địa chỉ.</li>
+    <li>60 văn bản để sửa regex và prompt, 240 văn bản còn lại chỉ dùng để chấm lần cuối.</li>
+    <li>Nhãn huấn luyện có thể do một model lớn gán trước rồi lọc qua bước kiểm bằng code. Chỉ dùng model có điều khoản cho phép dùng đầu ra để huấn luyện.</li>
+    <li>Thước đo chính là F1 trên bộ ba hành động, điều khoản đích, ngày. Đúng hai trong ba vẫn tính là sai.</li>
+    <li>Ngưỡng triển khai đặt sau khi có số của regex và model gốc. Tài liệu này không đoán trước con số nào.</li>
+  </ul>
+
+  <h3>Một model, hai cách chạy</h3>
+  <p>Lần đầu phải xử lý hàng nghìn văn bản, nên chạy một job GPU trên SageMaker rồi tắt. Văn bản mới hằng ngày ít hơn nhiều, nên gọi qua Bedrock Custom Model Import, nơi model tự về 0 khi không ai gọi. Cả hai dùng chung một bộ trọng số đã gộp LoRA, và tập kiểm tra được chạy trên cả hai để chắc chúng cho cùng kết quả.</p>
+</section>
+
+<section id="hoi-dap">
+  <h2>Luồng hỏi đáp</h2>
+  <p>Agent có bốn tool. Tool nào cũng bắt buộc có ngày, nên agent không thể vô tình đọc nhầm phiên bản.</p>
+  <div class="table"><table>
+    <thead><tr><th>Tool</th><th>Trả về</th></tr></thead>
+    <tbody>
+      <tr><td><code>find_provisions(query, on_date)</code></td><td>các điều khoản liên quan, lọc theo ngày trước rồi mới tìm theo nghĩa</td></tr>
+      <tr><td><code>get_provision(id, on_date)</code></td><td>nguyên văn điều khoản có hiệu lực vào ngày đó</td></tr>
+      <tr><td><code>compare_versions(id, date_a, date_b)</code></td><td>phần khác nhau giữa hai ngày và văn bản gây ra khác biệt</td></tr>
+      <tr><td><code>list_changes(document_id, on_date)</code></td><td>mọi thay đổi mà một văn bản gây ra, tính đến ngày đó</td></tr>
+    </tbody>
+  </table></div>
+  <p>Trước khi câu trả lời tới người dùng, code kiểm hai điều: mọi điều khoản được trích phải có trong kết quả tool của chính lượt hỏi đó, và đoạn trích phải khớp nguyên văn. Không đạt thì agent viết lại một lần. Vẫn không đạt thì trả về các điều khoản tìm được và nói rõ là chưa tổng hợp được.</p>
+  <ul>
+    <li>Câu hỏi không nêu ngày thì dùng ngày hôm nay và ghi rõ điều đó trong câu trả lời.</li>
+    <li>Không tìm thấy thì nói là không có trong dữ liệu, kèm ngày nạp gần nhất và lĩnh vực đang phủ.</li>
+    <li>Hệ thống tra cứu văn bản, không tư vấn pháp lý. Giao diện ghi rõ như vậy.</li>
+  </ul>
+  <p>Bộ đánh giá sinh trực tiếp từ kho phiên bản: cùng một câu hỏi, một ngày trước và một ngày sau khi luật đổi. Hai câu trả lời phải khác nhau và mỗi câu phải trích đúng phiên bản.</p>
+</section>
+
+<section id="quyet-dinh">
+  <h2>Các quyết định và lý do</h2>
+  <div class="table"><table>
+    <thead><tr><th>Chọn</th><th>Thay vì</th><th>Lý do</th><th>Xem lại khi</th></tr></thead>
+    <tbody>
+      <tr><td>Qwen3-4B</td><td>Qwen3.5</td><td>Trang <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-import-model.html">Custom Model Import</a> liệt kê Qwen3, không thấy Qwen3.5.</td><td>AWS thêm Qwen3.5</td></tr>
+      <tr><td>Agent dùng model có sẵn trên Bedrock</td><td>Dùng luôn model LoRA</td><td>Qwen3 import vào không gọi được qua Converse API, và model nhỏ học một việc hẹp không hợp để suy luận nhiều bước.</td><td>Không dự kiến</td></tr>
+      <tr><td>Aurora PostgreSQL</td><td>OpenSearch</td><td>Một nơi lo được cả khoảng ngày, tra theo mã và tìm theo vector. <a href="https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2-auto-pause.html">Tự dừng khi rảnh</a>, đổi lại lần gọi đầu chờ khoảng 15 giây, hoặc trên 30 giây nếu đã dừng quá một ngày.</td><td>Tìm kiếm chậm khi mở rộng lĩnh vực</td></tr>
+      <tr><td>RDS Data API</td><td>Kết nối trực tiếp trong VPC</td><td>Lambda gọi qua HTTPS nên không cần NAT gateway, và không có kết nối treo làm Aurora không dừng được.</td><td>Cần độ trễ thấp hơn</td></tr>
+      <tr><td>Iceberg, Athena, dbt</td><td>Chỉ dùng Postgres</td><td>Với vài chục nghìn văn bản thì Postgres là đủ. Chọn lakehouse vì đây là phần Data Engineer cần thể hiện, và vì mỗi lần huấn luyện gắn được với đúng một snapshot dữ liệu.</td><td>Không dự kiến</td></tr>
+      <tr><td>AgentCore Runtime</td><td>Bedrock Agents đời cũ</td><td>Bản đời cũ <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/agents-classic-maintenance-mode.html">đã đóng với khách hàng mới</a>.</td><td>Không dự kiến</td></tr>
+      <tr><td>GitOps bằng GitHub Actions</td><td>Argo CD, Flux</td><td>Hai công cụ kia cần Kubernetes, còn thiết kế này không có cluster. Pull request chạy <code>terraform plan</code>, merge rồi duyệt mới apply, mỗi đêm so lại AWS với git.</td><td>Có phần chạy trên Kubernetes</td></tr>
+      <tr><td>Import model bằng workflow riêng</td><td>Terraform</td><td>Tài liệu của provider AWS không có resource nào cho Custom Model Import. Phiên bản model ghi trong <code>releases/dev.yaml</code>, quay lui bằng cách revert.</td><td>Provider hỗ trợ</td></tr>
+      <tr><td>Vùng us-east-1</td><td>Singapore</td><td>Custom Model Import chỉ có ở bốn vùng, không vùng nào ở châu Á. Dữ liệu là văn bản công khai nên đặt ở Mỹ không vướng.</td><td>AWS mở thêm vùng</td></tr>
+      <tr><td>Tải trang HTML của vbpl.vn</td><td>Gọi <code>/api/</code> của trang</td><td><a href="https://vbpl.vn/robots.txt">robots.txt</a> cho phép trang văn bản nhưng cấm <code>/api/</code> và <code>/Pages/</code>.</td><td>Có API công khai</td></tr>
+      <tr><td>Pháp điển lấy từ <a href="https://huggingface.co/datasets/tmquan/phapdien-moj-gov-vn">bản chụp trên Hugging Face</a></td><td>Tự tải từ phapdien.moj.gov.vn</td><td>robots.txt của trang này cấm toàn bộ. Bản chụp ngày 21/07/2026 có giấy phép CC-BY-4.0 và chỉ dùng để đối chiếu.</td><td>Cần dữ liệu mới hơn</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="su-co">
+  <h2>Khi có sự cố</h2>
+  <div class="table"><table>
+    <thead><tr><th>Chuyện xảy ra</th><th>Hệ thống nhận ra bằng cách</th><th>Và xử lý</th></tr></thead>
+    <tbody>
+      <tr><td>vbpl.vn đổi giao diện</td><td>Số điều tách được trên mỗi văn bản tụt về 0</td><td>Dừng nạp và báo. HTML gốc đã lưu nên sửa bộ tách rồi chạy lại được.</td></tr>
+      <tr><td>Model bịa ra một thay đổi</td><td>Câu dẫn chứng không có trong văn bản nguồn</td><td>Vào hàng chờ, không chạm tới kho phiên bản.</td></tr>
+      <tr><td>Model bỏ sót một thay đổi</td><td>Ngày hết hiệu lực trên vbpl.vn không khớp với lịch sử đã dựng; phần còn lại chỉ thấy khi kiểm mẫu hằng tuần</td><td>Thêm vào nhãn. Đây là lỗi khó thấy nhất của hệ thống.</td></tr>
+      <tr><td>Hai thay đổi chồng ngày</td><td>Ràng buộc trong Aurora từ chối ghi</td><td>Giữ bản cũ, đưa cả hai vào hàng chờ.</td></tr>
+      <tr><td>Model mới kém model cũ</td><td>Điểm trên tập kiểm tra thấp hơn</td><td>Không được duyệt. Quay lui bằng cách trỏ về model đã import trước đó.</td></tr>
+      <tr><td>Chi phí tăng bất thường</td><td>AWS Budgets</td><td>Báo qua email. Job huấn luyện luôn đặt thời gian chạy tối đa.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="chi-phi">
+  <h2>Chi phí</h2>
+  <p>Nguyên tắc là không để GPU nào chạy khi không có việc. Giá dưới đây đọc từ trang của AWS ngày 30/12/2026, vùng us-east-1; cột cuối là phép tính theo giả định ghi kèm.</p>
+  <div class="table"><table>
+    <thead><tr><th>Thành phần</th><th>Đơn giá</th><th>Ước tính cho 30 ngày</th></tr></thead>
+    <tbody>
+      <tr><td><a href="https://aws.amazon.com/bedrock/pricing/">Bedrock Custom Model Import</a></td><td class="num">$0,05718 mỗi phút cho một đơn vị model, tính theo cửa sổ 5 phút; $1,95 mỗi tháng để lưu</td><td class="num">Khoảng $10,5 cho mỗi đơn vị, nếu mỗi ngày chạy gọn trong một cửa sổ</td></tr>
+      <tr><td><a href="https://aws.amazon.com/rds/aurora/pricing/">Aurora Serverless v2</a></td><td class="num">$0,12 mỗi ACU-giờ, bằng 0 khi dừng</td><td class="num">$3,6 nếu mỗi ngày bật 2 giờ ở mức 0,5 ACU, chưa tính lưu trữ</td></tr>
+      <tr><td><a href="https://aws.amazon.com/bedrock/agentcore/pricing/">AgentCore Runtime</a></td><td class="num">$0,1276 mỗi vCPU-giờ và $0,0169 mỗi GB-giờ (ARM)</td><td>Theo lượng câu hỏi, chưa ước tính</td></tr>
+      <tr><td>Huấn luyện trên SageMaker</td><td>Chưa có giá. <a href="https://docs.aws.amazon.com/sagemaker/latest/dg/model-managed-spot-training.html">Spot</a> giảm tới 90% so với giá thường</td><td>Chưa ước tính</td></tr>
+      <tr><td>Endpoint GPU bật liên tục (không dùng)</td><td class="num">$1,52 mỗi giờ cho <code>ml.g5.2xlarge</code>, theo <a href="https://aws.amazon.com/sagemaker-ai/pricing/">ví dụ của AWS</a></td><td class="num">Khoảng $1.094, là lý do thiết kế tránh cách này</td></tr>
+    </tbody>
+  </table></div>
+  <p>Bảng chưa gồm token của model có sẵn, S3, Athena, Step Functions và Fargate.</p>
+</section>
+
+<section id="lo-trinh">
+  <h2>Lộ trình và điểm dừng</h2>
+  <p>Mỗi bước có một câu hỏi phải trả lời được trước khi đi tiếp. Bước 1 rẻ nhất và quyết định cả dự án có đáng làm theo hướng này không.</p>
+  <ol class="steps">
+    <li><strong>Đo trước khi xây.</strong> Chọn một lĩnh vực, gán nhãn khoảng 300 văn bản, chạy regex và model gốc. Đi tiếp nếu cả hai còn sai nhiều ở những thay đổi ẩn. Nếu regex đã đủ, giữ hệ thống và đổi bài toán fine-tune.</li>
+    <li><strong>Luồng dữ liệu, dùng regex để trích.</strong> Có kho phiên bản chạy được từ đầu tới cuối trước khi có model. Đi tiếp khi ví dụ lương tối thiểu ở đầu trang cho đúng kết quả từ dữ liệu thật.</li>
+    <li><strong>Luồng model.</strong> Huấn luyện LoRA, chấm, thay regex. Đi tiếp khi LoRA thắng trên tập kiểm tra.</li>
+    <li><strong>Luồng hỏi đáp.</strong> Agent, kiểm trích dẫn, giao diện web. Đi tiếp khi bộ câu hỏi trước và sau ngày đổi luật đạt.</li>
+    <li><strong>Vận hành.</strong> Môi trường <code>prod</code>, cảnh báo trên CloudWatch, báo cáo so sánh độ chính xác và chi phí. Terraform và CI có từ bước 1, không đợi tới đây.</li>
+  </ol>
+
+  <h3>Phần nào của dự án ứng với yêu cầu nào trong JD</h3>
+  <div class="table"><table>
+    <thead><tr><th>JD yêu cầu</th><th>Nằm ở</th></tr></thead>
+    <tbody>
+      <tr><td>Hệ agent nhiều bước, gọi tool ngoài</td><td>Luồng hỏi đáp</td></tr>
+      <tr><td>SFT và LoRA cho một lĩnh vực</td><td>Luồng model, có so sánh với regex và model gốc</td></tr>
+      <tr><td>Pipeline ML trên AWS, sẵn sàng vận hành</td><td>Luồng model và bước 5 của lộ trình</td></tr>
+      <tr><td>SageMaker, Bedrock, Lambda, EC2</td><td>Có ba dịch vụ đầu. Không dùng EC2 trực tiếp.</td></tr>
+      <tr><td>Theo dõi, phân tích lỗi, cải tiến dần</td><td>Hàng chờ người duyệt, bản sửa quay lại thành nhãn</td></tr>
+      <tr><td>Hiểu nền tảng pretraining</td><td>Chưa có. Có thể thêm một thí nghiệm: huấn luyện tiếp trên văn bản luật chưa gán nhãn rồi đo xem có giúp bước SFT không.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="chua-chac">
+  <h2>Những điều chưa chắc</h2>
+  <ul>
+    <li><strong>Văn bản cũ lấy từ đâu.</strong> Sitemap của vbpl.vn có 20.000 địa chỉ và không thấy Nghị định 74/2024 hay 38/2022. Cần thêm một nguồn chính thức cho lịch sử trước đó.</li>
+    <li><strong>Điều khoản sử dụng của vbpl.vn.</strong> Mới đọc robots.txt, chưa đọc điều khoản.</li>
+    <li><strong>Quan hệ giữa các văn bản.</strong> Mới xem HTML của ba trang. Trang có mục "Liên kết văn bản liên quan" nhưng nội dung mục đó không nằm trong HTML.</li>
+    <li><strong>Hạn mức GPU của tài khoản AWS.</strong> Chưa kiểm. Nếu bằng 0 thì phải xin trước bước 3.</li>
+    <li><strong>Số đơn vị model mà Qwen3-4B cần trên Bedrock.</strong> AWS chỉ cho biết lúc import, nên chi phí ở trên tính cho một đơn vị.</li>
+    <li><strong>Model embedding cho tiếng Việt.</strong> Chưa chọn; cột vector 1.024 chiều là giá trị tạm. Bedrock không nhận import model embedding, nên phải dùng loại có sẵn hoặc chạy riêng.</li>
+    <li><strong>Regex có thể đã đủ.</strong> Trên 12 văn bản đầu tiên nó đạt F1 0,965. Con số này lạc quan, vì regex được viết sau khi đọc chính các văn bản đó và nhãn chưa có người duyệt. Tập kiểm tra 240 văn bản mới trả lời được.</li>
+    <li><strong>Ngày hiệu lực trên vbpl.vn không luôn đúng.</strong> Với Thông tư 36/2021/TT-BLĐTBXH, trang ghi 01/01/2022 còn Điều 4 ghi 20/02/2022. Cần đọc thêm ngày từ điều cuối của văn bản và so hai nguồn.</li>
+  </ul>
+</section>
+
+<footer>
+  <p>Bản nháp ngày 30/12/2026. Mới có code cho bước 1; mọi phần khác trong trang này là thiết kế. Mức lương và ngày hiệu lực của Nghị định <a href="https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-293-2025-nd-cp-quy-dinh-muc-luong-toi-thieu-doi-voi-nguoi-lao-dong-lam-viec-theo-hop-dong-lao-dong--183939">293/2025</a> và <a href="https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-399-2026-nd-cp-quy-dinh-muc-luong-toi-thieu-doi-voi-nguoi-lao-dong-lam-viec-theo-hop-dong-lao-dong--2c7794b0-f54c-11f1-b65c-ab10af4be466">399/2026</a> đọc từ vbpl.vn; ba nghị định trước đó lấy từ nguồn thứ cấp và chưa đối chiếu bản gốc.</p>
+</footer>
+</main>
+
+<script>
+(function () {
+  var DAY = 86400000;
+  var versions = [
+    { no: "90/2019",  from: "2020-01-01", to: "2022-07-01", amount: "4.420.000" },
+    { no: "38/2022",  from: "2022-07-01", to: "2024-07-01", amount: "4.680.000" },
+    { no: "74/2024",  from: "2024-07-01", to: "2026-01-01", amount: "4.960.000" },
+    { no: "293/2025", from: "2026-01-01", to: "2027-01-01", amount: "5.310.000" },
+    { no: "399/2026", from: "2027-01-01", to: null,         amount: "5.700.000" }
+  ];
+  var ms = function (iso) { return Date.parse(iso + "T00:00:00Z"); };
+  var iso = function (t) { return new Date(t).toISOString().slice(0, 10); };
+  var vn = function (t) { var p = iso(t).split("-"); return p[2] + "/" + p[1] + "/" + p[0]; };
+  var start = ms("2020-01-01"), end = ms("2027-12-31");
+  var $ = function (id) { return document.getElementById(id); };
+  var bands = $("bands"), slider = $("slider"), picker = $("picker");
+
+  slider.max = (end - start) / DAY;
+  bands.style.gridTemplateColumns = versions.map(function (v) {
+    return ((v.to ? ms(v.to) : end + DAY) - ms(v.from)) / DAY + "fr";
+  }).join(" ");
+  versions.forEach(function (v) {
+    var li = document.createElement("li"), s = document.createElement("span");
+    s.textContent = v.no; li.appendChild(s); bands.appendChild(li);
+  });
+
+  function show(t) {
+    t = Math.min(end, Math.max(start, t));
+    versions.forEach(function (v, i) {
+      var state = ms(v.from) > t ? "next" : (v.to && ms(v.to) <= t ? "past" : "now");
+      bands.children[i].dataset.state = state;
+      if (state !== "now") return;
+      $("a-when").textContent = "Ngày " + vn(t) + ", lương tối thiểu vùng I là";
+      $("a-amount").textContent = v.amount + " đồng/tháng";
+      $("a-why").textContent = "Theo Nghị định " + v.no + "/NĐ-CP, có hiệu lực từ " + vn(ms(v.from)) +
+        (v.to ? " đến hết " + vn(ms(v.to) - DAY) + "." : ". Chưa có văn bản nào thay thế.");
+    });
+    slider.value = (t - start) / DAY;
+    slider.setAttribute("aria-valuetext", vn(t));
+    picker.value = iso(t);
+  }
+  slider.addEventListener("input", function () { show(start + slider.value * DAY); });
+  picker.addEventListener("change", function () { if (picker.value) show(ms(picker.value)); });
+
+  var now = new Date();
+  show(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()));
+})();
+</script>
+</body>
+</html>

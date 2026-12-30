@@ -1,0 +1,13 @@
+// 55/2026/QĐ-TTg
+reviewed: no
+target: 34/2025/QĐ-TTg
+
+amend  #dieu-10.khoan-3         dieu-1.khoan-1
+amend  #dieu-11.khoan-3         dieu-1.khoan-2
+amend  #dieu-12.khoan-3         dieu-1.khoan-3
+amend  #dieu-13.khoan-1.diem-c  dieu-1.khoan-4
+amend  #dieu-14.khoan-3         dieu-1.khoan-5
+amend  #dieu-15.khoan-3         dieu-1.khoan-6
+amend  #dieu-17.khoan-3         dieu-1.khoan-7
+amend  #dieu-18.khoan-3         dieu-1.khoan-8
+amend  #dieu-19.khoan-3         dieu-1.khoan-9

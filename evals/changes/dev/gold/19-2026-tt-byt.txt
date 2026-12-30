@@ -1,0 +1,15 @@
+// 19/2026/TT-BYT
+reviewed: no
+target: 01/2019/TT-BLĐTBXH
+
+amend         #dieu-2.khoan-1          dieu-1.khoan-1
+replace_text  #dieu-2.khoan-4.diem-b   dieu-1.khoan-2
+replace_text  #dieu-2.khoan-4.diem-c   dieu-1.khoan-3
+replace_text  #dieu-7.khoan-3          dieu-1.khoan-4
+amend         #dieu-11                 dieu-1.khoan-5
+replace_text  #dieu-14.khoan-2         dieu-1.khoan-6
+repeal        #chuong-iv               dieu-1.khoan-7
+replace_text  #mau-01                  dieu-1.khoan-8.diem-a  // "Sửa đổi Mẫu số 01 như sau: Bãi bỏ cụm từ …"
+amend         #mau-05                  dieu-1.khoan-8.diem-b
+repeal        #mau-07                  dieu-1.khoan-8.diem-c
+repeal        #mau-08                  dieu-1.khoan-8.diem-c

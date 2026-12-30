@@ -1,0 +1,36 @@
+[project]
+name = "vnlaw"
+version = "0.1.0"
+description = "Theo dõi điều khoản luật nào có hiệu lực vào ngày nào"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+  "httpx>=0.28",
+  "protego>=0.5",
+  "pydantic>=2.11",
+  "selectolax>=0.3.29",
+]
+
+[project.scripts]
+vnlaw = "vnlaw.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8.4", "ruff>=0.12"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/vnlaw"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+# Văn bản tiếng Việt dùng ngoặc kép cong và gạch nối dài, không phải lỗi gõ.
+ignore = ["RUF001", "RUF002", "RUF003"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

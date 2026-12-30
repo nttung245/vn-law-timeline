@@ -1,0 +1,5 @@
+// 36/2021/TT-BLĐTBXH
+// vbpl.vn ghi hiệu lực 01/01/2022, nhưng Điều 4 ghi hiệu lực 20/02/2022 và áp dụng từ 01/01/2022.
+reviewed: no
+
+expire  23/2020/TT-BLĐTBXH  dieu-4.khoan-2  2022-02-20

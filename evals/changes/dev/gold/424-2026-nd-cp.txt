@@ -1,0 +1,5 @@
+// 424/2026/NĐ-CP: một câu vừa cho cả một nghị định, vừa cho một khoản của nghị định khác hết hiệu lực
+reviewed: no
+
+expire  58/2020/NĐ-CP                    dieu-8.khoan-2
+repeal  158/2025/NĐ-CP#dieu-43.khoan-2   dieu-8.khoan-2
