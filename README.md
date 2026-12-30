@@ -12,6 +12,8 @@ chưa? Nếu đủ thì không cần fine-tune cho việc này.
 |---|---|
 | `src/vnlaw/ingest` | tải trang từ vbpl.vn, tách thành điều, khoản, điểm |
 | `src/vnlaw/changes` | định dạng một thay đổi, mốc regex, gọi model, kiểm bằng code, chấm điểm |
+| `src/vnlaw/pipeline.py` | sáu bước chạy hằng ngày, đọc và ghi trên ổ đĩa |
+| `dags/` | lịch và thứ tự cho Airflow, được đóng vào image cùng với code |
 | `evals/changes` | mẫu văn bản, bản đã tách, và nhãn viết tay |
 | `infra/bootstrap` | Terraform chạy một lần: nơi giữ state, quyền cho GitHub, cảnh báo chi phí |
 
@@ -45,6 +47,17 @@ export VNLAW_LLM_BASE_URL=http://localhost:8000/v1
 export VNLAW_LLM_MODEL=Qwen/Qwen3-4B
 uv run vnlaw score llm dev --mistakes --include-unreviewed
 ```
+
+## DAG `vbpl_daily`
+
+Mỗi sáng lúc 6 giờ: tìm mới, tải, tách, trích, kiểm, đối soát. Chạy thử tại máy, không cần Airflow:
+
+```bash
+uv run vnlaw daily            # kết quả ở data/daily
+```
+
+Khi merge vào `main`, CI đẩy image lên `ghcr.io/nttung245/vn-law-timeline:<mã commit>`. Cụm chỉ đổi
+khi phiên bản trong [vn-law-timeline-gitops](https://github.com/nttung245/vn-law-timeline-gitops) đổi.
 
 ## Nguồn dữ liệu
 

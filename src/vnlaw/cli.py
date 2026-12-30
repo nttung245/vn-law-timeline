@@ -1,4 +1,4 @@
-"""Các lệnh của bước 1: lấy mẫu, tải, gán nhãn, trích, chấm."""
+"""Lệnh chạy ở máy: lấy mẫu, tải, gán nhãn, trích, chấm, và chạy thử DAG hằng ngày."""
 
 import argparse
 import os
@@ -6,8 +6,10 @@ import random
 import re
 import sys
 from collections.abc import Callable
+from datetime import date
 from pathlib import Path
 
+from vnlaw import pipeline
 from vnlaw.changes import regex_baseline
 from vnlaw.changes.check import problems
 from vnlaw.changes.gold import draft, load_gold
@@ -50,12 +52,17 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--mistakes", action="store_true", help="in từng chỗ sai")
     p.set_defaults(run=score)
 
+    p = commands.add_parser("daily", help="chạy sáu bước của DAG vbpl_daily ngay tại máy")
+    p.add_argument("--day", type=date.fromisoformat, default=date.today())
+    p.add_argument("--root", type=Path, default=Path("data/daily"))
+    p.set_defaults(run=daily)
+
     args = parser.parse_args(argv)
     return args.run(args)
 
 
 def sample(args: argparse.Namespace) -> int:
-    urls = sorted(u for u in Vbpl().document_urls() if re.search(args.match, u))
+    urls = sorted(e.url for e in Vbpl().entries() if re.search(args.match, e.url))
     # Văn bản đã nằm trong dev thì giữ lại đó: ai đó đã đọc nó khi sửa regex hoặc prompt.
     dev = _read_list("dev")
     if _read_list("test"):
@@ -138,6 +145,12 @@ def score(args: argparse.Namespace) -> int:
         names = {"extra": "THỪA", "missed": "SÓT"}
         for number, kind, (action, target, when) in report.mistakes:
             print(f"{names[kind]:5} {number}: {action} {target} {when}")
+    return 0
+
+
+def daily(args: argparse.Namespace) -> int:
+    for step in pipeline.STEPS:
+        print(f"{step}: {pipeline.run(step, args.day, args.root)}")
     return 0
 
 
