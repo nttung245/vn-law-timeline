@@ -350,30 +350,33 @@ WHERE provision_id = :id AND valid @&gt; CAST(:ngay AS date);</code></pre>
 <section id="trien-khai">
   <h2>Triển khai bằng GitOps</h2>
   <p>Git là nơi duy nhất ghi hệ thống phải trông như thế nào. Terraform lo tài nguyên AWS, Argo CD lo mọi thứ chạy trong cụm. Không ai chạy <code>kubectl apply</code> bằng tay.</p>
+  <p>Có hai repo. <a href="https://github.com/nttung245/vn-law-timeline">vn-law-timeline</a> giữ code, DAG, dbt và Terraform. <a href="https://github.com/nttung245/vn-law-timeline-gitops">vn-law-timeline-gitops</a> chỉ giữ cấu hình của cụm. DAG được đóng vào image cùng với code mà nó gọi, nên hai thứ luôn cùng phiên bản và đã qua test cùng nhau.</p>
   <figure>
     <div class="scroll" tabindex="0" role="group" aria-label="Sơ đồ triển khai, cuộn ngang trên màn hình nhỏ">
-    <svg viewBox="0 0 1110 334" role="img" aria-label="Pull request được kiểm rồi merge vào main. GitHub Actions đẩy hạ tầng lên AWS. Argo CD trong cụm tự kéo thay đổi từ main về và cập nhật Airflow.">
-      <rect class="band" x="454" y="162" width="640" height="158"/>
-      <text class="l" x="470" y="190">Cụm Kubernetes</text>
-      <path class="w" d="M154 165 H234" marker-end="url(#ar)"/><text class="e" x="193" y="157" text-anchor="middle">merge</text>
-      <path class="w" d="M304 133 V72 H474" marker-end="url(#ar)"/><text class="e" x="389" y="64" text-anchor="middle">duyệt tay</text>
-      <path class="w" d="M614 72 H794" marker-end="url(#ar)"/><text class="e" x="703" y="64" text-anchor="middle">terraform apply</text>
-      <path class="w" d="M474 242 H304 V197" marker-end="url(#ar)"/><text class="e" x="378" y="234" text-anchor="middle">tự kéo thay đổi</text>
-      <path class="w" d="M614 242 H694" marker-end="url(#ar)"/><text class="e" x="653" y="234" text-anchor="middle">cập nhật</text>
-      <path class="w" d="M914 242 H834" marker-end="url(#ar)"/><text class="e" x="875" y="234" text-anchor="middle">lấy số đo</text>
-      <path class="w" d="M814 210 V104" marker-start="url(#ar)" marker-end="url(#ar)"/><text class="e" x="824" y="140">đọc và ghi dữ liệu</text>
+    <svg viewBox="0 0 1110 392" role="img" aria-label="Repo code đi qua CI rồi rẽ hai nhánh: Terraform đẩy hạ tầng lên AWS, còn image được đẩy lên kho image. Phiên bản image ghi vào repo gitops. Argo CD trong cụm tự kéo repo gitops về và cập nhật Airflow.">
+      <rect class="band" x="454" y="222" width="640" height="158"/>
+      <text class="l" x="470" y="250">Cụm Kubernetes</text>
+      <path class="w" d="M154 72 H234" marker-end="url(#ar)"/><text class="e" x="193" y="64" text-anchor="middle">merge</text>
+      <path class="w" d="M374 72 H794" marker-end="url(#ar)"/><text class="e" x="584" y="64" text-anchor="middle">duyệt tay, rồi terraform apply</text>
+      <path class="w" d="M304 104 V168 H474" marker-end="url(#ar)"/><text class="e" x="389" y="160" text-anchor="middle">đẩy image</text>
+      <path class="w maybe" d="M544 200 V212 H84 V270" marker-end="url(#ar)"/><text class="e" x="200" y="204" text-anchor="middle">PR đổi phiên bản image</text>
+      <path class="w" d="M474 302 H154" marker-end="url(#ar)"/><text class="e" x="314" y="294" text-anchor="middle">tự kéo thay đổi</text>
+      <path class="w" d="M614 302 H694" marker-end="url(#ar)"/><text class="e" x="653" y="294" text-anchor="middle">cập nhật</text>
+      <path class="w" d="M914 302 H834" marker-end="url(#ar)"/><text class="e" x="875" y="294" text-anchor="middle">lấy số đo</text>
+      <path class="w" d="M814 270 V104" marker-start="url(#ar)" marker-end="url(#ar)"/><text class="e" x="824" y="170">đọc và ghi dữ liệu</text>
       <g text-anchor="middle">
-        <rect class="box" x="14" y="133" width="140" height="64" rx="3"/><text class="t" x="84" y="161">Pull request</text><text class="s" x="84" y="181">test, F1, plan</text>
-        <rect class="box" x="234" y="133" width="140" height="64" rx="3"/><text class="t" x="304" y="161">Nhánh main</text><text class="s" x="304" y="181">được bảo vệ</text>
-        <rect class="box" x="474" y="40" width="140" height="64" rx="3"/><text class="t" x="544" y="68">GitHub Actions</text><text class="s" x="544" y="88">quyền AWS tạm thời</text>
+        <rect class="box" x="14" y="40" width="140" height="64" rx="3"/><text class="t" x="84" y="68">Repo code</text><text class="s" x="84" y="88">pull request</text>
+        <rect class="box" x="234" y="40" width="140" height="64" rx="3"/><text class="t" x="304" y="68">GitHub Actions</text><text class="s" x="304" y="88">test, F1, plan</text>
         <rect class="box" x="794" y="40" width="140" height="64" rx="3"/><text class="t" x="864" y="68">AWS</text><text class="s" x="864" y="88">S3, Athena, Aurora</text>
-        <rect class="box" x="474" y="210" width="140" height="64" rx="3"/><text class="t" x="544" y="238">Argo CD</text><text class="s" x="544" y="258">so cụm với git</text>
-        <rect class="box" x="694" y="210" width="140" height="64" rx="3"/><text class="t" x="764" y="238">Airflow</text><text class="s" x="764" y="258">và các pod việc</text>
-        <rect class="box" x="914" y="210" width="140" height="64" rx="3"/><text class="t" x="984" y="238">Prometheus</text><text class="s" x="984" y="258">Grafana, cảnh báo</text>
+        <rect class="box" x="474" y="136" width="140" height="64" rx="3"/><text class="t" x="544" y="164">Kho image</text><text class="s" x="544" y="184">GitHub Packages</text>
+        <rect class="box" x="14" y="270" width="140" height="64" rx="3"/><text class="t" x="84" y="298">Repo gitops</text><text class="s" x="84" y="318">cấu hình cụm</text>
+        <rect class="box" x="474" y="270" width="140" height="64" rx="3"/><text class="t" x="544" y="298">Argo CD</text><text class="s" x="544" y="318">so cụm với git</text>
+        <rect class="box" x="694" y="270" width="140" height="64" rx="3"/><text class="t" x="764" y="298">Airflow</text><text class="s" x="764" y="318">và các pod việc</text>
+        <rect class="box" x="914" y="270" width="140" height="64" rx="3"/><text class="t" x="984" y="298">Prometheus</text><text class="s" x="984" y="318">Grafana, cảnh báo</text>
       </g>
     </svg>
     </div>
-    <figcaption>Argo CD kéo từ git về chứ không ai đẩy vào cụm, nên cụm chạy ở máy cá nhân cũng không phải mở cổng ra ngoài. Mỗi đêm một workflow chạy lại <code>terraform plan</code> và mở issue nếu AWS khác với git.</figcaption>
+    <figcaption>Nét đứt là bước còn làm bằng tay, sẽ tự động hóa khi luồng chạy ổn. Argo CD kéo từ git về chứ không ai đẩy vào cụm, nên cụm chạy ở máy cá nhân cũng không phải mở cổng ra ngoài. Mỗi đêm một workflow chạy lại <code>terraform plan</code> và mở issue nếu AWS khác với git.</figcaption>
   </figure>
   <p style="margin-top:20px">Cụm chạy bằng <a href="https://kind.sigs.k8s.io/">kind</a> ở máy trong lúc phát triển. Cùng một bộ cấu hình được chạy trên EKS khi cần trình diễn, rồi xóa bằng Terraform ngay sau đó.</p>
 </section>
@@ -461,6 +464,7 @@ WHERE provision_id = :id AND valid @&gt; CAST(:ngay AS date);</code></pre>
       <tr><td>Airflow trên Kubernetes</td><td>Step Functions</td><td>Step Functions rẻ hơn và đủ dùng cho lịch chạy mỗi ngày. Chọn Airflow vì việc chạy lại và nạp bù theo khoảng ngày có sẵn, và vì dự án này còn để thực hành vận hành nó.</td><td>Giữ cụm tốn công hơn lợi ích</td></tr>
       <tr><td>Mỗi việc một pod (KubernetesExecutor)</td><td>Worker chạy sẵn</td><td>Không có worker ngồi chờ, mỗi việc có giới hạn bộ nhớ riêng. Đổi lại, mỗi việc mất thêm thời gian khởi động pod.</td><td>Nhiều việc rất ngắn</td></tr>
       <tr><td>Cụm kind ở máy</td><td>EKS chạy liên tục</td><td>Riêng phần điều khiển của <a href="https://aws.amazon.com/eks/pricing/">EKS</a> đã khoảng $72 mỗi tháng, gấp hơn ba lần ngân sách.</td><td>Cần chạy không nghỉ</td></tr>
+      <tr><td>Repo cấu hình riêng</td><td>Để chung với code</td><td><a href="https://github.com/argoproj/argo-cd/blob/master/docs/user-guide/best_practices.md">Argo CD khuyên tách</a>: ghi phiên bản image mới không kích hoạt lại CI, và lịch sử chỉ còn những lần triển khai. Đổi lại, một thay đổi có thể cần hai pull request.</td><td>Không dự kiến</td></tr>
       <tr><td>Argo CD cho cụm, GitHub Actions cho Terraform</td><td>Một công cụ cho cả hai</td><td>Argo CD chỉ quản được thứ nằm trong Kubernetes. GitHub Actions thì không với tới được cụm ở máy nếu không mở cổng.</td><td>Không dự kiến</td></tr>
       <tr><td>Import model bằng workflow riêng</td><td>Terraform</td><td>Tài liệu của provider AWS không có resource nào cho Custom Model Import. Chỉ cần tới nếu dùng LoRA. Phiên bản model ghi trong git, quay lui bằng cách revert.</td><td>Provider hỗ trợ</td></tr>
       <tr><td>Vùng us-east-1</td><td>Singapore</td><td>Custom Model Import chỉ có ở bốn vùng, không vùng nào ở châu Á. Dữ liệu là văn bản công khai nên đặt ở Mỹ không vướng.</td><td>AWS mở thêm vùng</td></tr>
