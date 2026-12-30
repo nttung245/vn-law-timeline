@@ -3,6 +3,8 @@ name = "vnlaw"
 version = "0.1.0"
 description = "Theo dõi điều khoản luật nào có hiệu lực vào ngày nào"
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.12"
 dependencies = [
   "httpx>=0.28",

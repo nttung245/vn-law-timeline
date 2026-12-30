@@ -50,3 +50,8 @@ uv run vnlaw score llm dev --mistakes --include-unreviewed
 
 Chỉ tải các trang mà `robots.txt` của vbpl.vn cho phép. Code tự kiểm điều này trước mỗi lần tải
 và không gọi `/api/`.
+
+## Giấy phép
+
+Code và nhãn trong repo dùng giấy phép [MIT](LICENSE). Nguyên văn văn bản pháp luật trong
+`evals/changes/*/docs` lấy từ vbpl.vn và không thuộc giấy phép này.
