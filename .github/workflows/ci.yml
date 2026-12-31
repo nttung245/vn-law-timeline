@@ -24,7 +24,8 @@ jobs:
       - run: uv run ruff format --check .
       - run: uv run pytest
 
-  # Chỉ kiểm cú pháp, chưa đụng tới AWS. Plan và apply được thêm cùng envs/dev.
+  # Chỉ kiểm cú pháp, chưa đụng tới AWS. Plan và apply được thêm sau khi bootstrap đã chạy, vì chúng
+  # cần role và bucket giữ state mà bootstrap tạo ra.
   terraform:
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -36,6 +37,8 @@ jobs:
       - run: terraform fmt -check -recursive infra
       - run: terraform -chdir=infra/bootstrap init -backend=false -lockfile=readonly
       - run: terraform -chdir=infra/bootstrap validate
+      - run: terraform -chdir=infra/envs/dev init -backend=false -lockfile=readonly
+      - run: terraform -chdir=infra/envs/dev validate
 
   image:
     runs-on: ubuntu-latest

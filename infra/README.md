@@ -1,6 +1,9 @@
 # Hạ tầng
 
-Hiện chỉ có `bootstrap/`. `modules/` và `envs/dev/` được thêm ở bước 2, khi biết chắc cần gì.
+| Thư mục | Chứa gì |
+|---|---|
+| `bootstrap/` | chạy một lần: nơi giữ state, quyền cho GitHub, cảnh báo chi phí |
+| `envs/dev/` | kho dữ liệu: bucket S3, database Glue, workgroup Athena |
 
 ## Chạy bootstrap
 
@@ -32,3 +35,18 @@ Làm một lần, sau khi đã tạo repo trên GitHub.
      }
    }
    ```
+
+## Chạy envs/dev
+
+Làm sau bootstrap. Hiện apply bằng tay; workflow plan và apply sẽ được thêm sau.
+
+```bash
+cd infra/envs/dev
+terraform init -backend-config="bucket=$(terraform -chdir=../../bootstrap output -raw state_bucket)"
+terraform plan -out dev.tfplan
+terraform apply dev.tfplan
+```
+
+Terraform không tạo bảng. Pipeline và dbt tự tạo bảng của mình trong database `vnlaw_dev`.
+
+Bucket dữ liệu có `prevent_destroy`, nên `terraform destroy` sẽ báo lỗi và không xóa gì. Đây là chủ ý.
