@@ -1,0 +1,6 @@
+// 352/2025/NĐ-CP
+// https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-352-2025-nd-cp-quy-dinh-chi-tiet-mot-so-dieu-cua-luat-viec-lam-ve-dich-vu-viec-lam--186562
+// có hiệu lực từ 2026-01-01
+reviewed: no
+
+expire  23/2021/NĐ-CP  dieu-27.khoan-2

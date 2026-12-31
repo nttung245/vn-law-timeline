@@ -1,0 +1,1840 @@
+{
+ "number": "52/2013/TT-BTC",
+ "title": "Thông tư số 52/2013/TT-BTC Hướng dẫn hỗ trợ tổ chức, đơn vị sử dụng lao động là người dân tộc thiểu số tại khu vực miền núi, vùng đặc biệt khó khăn theo Quyết định số 42/2012/QĐ-TTg ngày 08/10/2012 của Thủ tướng Chính phủ",
+ "url": "https://vbpl.vn/van-ban/chi-tiet/thong-tu-so-52-2013-tt-btc-huong-dan-ho-tro-to-chuc-don-vi-su-dung-lao-dong-la-nguoi-dan-toc-thieu-so-tai-khu-vuc-mien-nui-vung-dac-biet-kho-khan-theo-quyet-dinh-so-42-2012-qd-ttg-ngay-08-10-2012-cua-thu-tuong-chinh-phu--46874",
+ "issued": "2013-05-03",
+ "effective_from": "2013-06-18",
+ "effective_to": null,
+ "paragraphs": [
+  {
+   "id": "",
+   "kind": "preamble",
+   "text": "BỘ TÀI CHÍNH",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "preamble",
+   "text": "CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM Độc lập - Tự do - Hạnh phúc",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "preamble",
+   "text": "Số: 52/2013/TT-BTC",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "preamble",
+   "text": "Hà Nội, ngày 03 tháng 05 năm 2013",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "preamble",
+   "text": "THÔNG TƯ",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "preamble",
+   "text": "hướng dẫn hỗ trợ tổ chức, đơn vị sử dụng lao động là người dân tộc",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "preamble",
+   "text": "thiểu số tại khu vực miền núi, vùng đặc biệt khó khăn theo Quyết định số",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "preamble",
+   "text": "42/2012/QĐ-TTg ngày 08/10/2012 của Thủ tướng Chính phủ",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "preamble",
+   "text": "Căn cứ Nghị định số 118/2008/NĐ-CP ngày 27/11/2008 của Chính phủ quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Tài chính;",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "preamble",
+   "text": "Căn cứ Quyết định số 42/2012/QĐ-TTg ngày 08/10/2012 của Thủ tướng Chính phủ về việc hỗ trợ tổ chức, đơn vị sử dụng lao động là người dân tộc thiểu số tại khu vực miền núi, vùng đặc biệt khó khăn;",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "preamble",
+   "text": "Theo đề nghị của Cục trưởng Cục Tài chính doanh nghiệp.",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "preamble",
+   "text": "Bộ trưởng Bộ Tài chính ban hành Thông tư hướng dẫn hỗ trợ tổ chức, đơn vị sử dụng lao động là người dân tộc thiểu số tại khu vực miền núi, vùng đặc biệt khó khăn như sau:",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "preamble",
+   "text": "Chương I QUY ĐỊNH CHUNG",
+   "quoted": false
+  },
+  {
+   "id": "dieu-1",
+   "kind": "article",
+   "text": "Điều 1. Phạm vi điều chỉnh",
+   "quoted": false
+  },
+  {
+   "id": "dieu-1",
+   "kind": "content",
+   "text": "Thông tư này hướng dẫn chính sách hỗ trợ tài chính về chi trả bảo hiểm xã hội, bảo hiểm y tế, bảo hiểm thất nghiệp (sau đây gọi tắt là bảo hiểm), đào tạo nghề ngắn hạn, định mức lao động, tiền thuê đất cho các tổ chức, đơn vị sử dụng lao động là người dân tộc thiểu số cư trú hợp pháp trên địa bàn tại khu vực miền núi, vùng đặc biệt khó khăn theo quy định tại Quyết định số 42/2012/QĐ-TTg ngày 08/10/2012 của Thủ tướng Chính phủ.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-2",
+   "kind": "article",
+   "text": "Điều 2. Đối tượng áp dụng",
+   "quoted": false
+  },
+  {
+   "id": "dieu-2",
+   "kind": "content",
+   "text": "Đối tượng áp dụng Thông tư, gồm:",
+   "quoted": false
+  },
+  {
+   "id": "dieu-2.khoan-1",
+   "kind": "clause",
+   "text": "1. Các công ty trách nhiệm hữu hạn một thành viên nông, lâm, thuỷ sản do nhà nước làm chủ sở hữu;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-2.khoan-2",
+   "kind": "clause",
+   "text": "2. Ban quản lý rừng đặc dụng, Ban quản lý rừng phòng hộ;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-2.khoan-3",
+   "kind": "clause",
+   "text": "3. Hợp tác xã;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-2.khoan-4",
+   "kind": "clause",
+   "text": "4. Các doanh nghiệp ngoài Nhà nước (bao gồm cả doanh nghiệp có vốn đầu tư nước ngoài).",
+   "quoted": false
+  },
+  {
+   "id": "dieu-2.khoan-4",
+   "kind": "content",
+   "text": "Các đối tượng nêu trên (sau đây gọi chung là đơn vị sử dụng lao động) sử dụng đất vào mục đích sản xuất nông, lâm nghiệp, nuôi trồng thuỷ sản, có sử dụng lao động là người dân tộc thiểu số cư trú hợp pháp trên địa bàn khu vực miền núi, vùng đặc biệt khó khăn (kèm theo danh sách).",
+   "quoted": false
+  },
+  {
+   "id": "dieu-3",
+   "kind": "article",
+   "text": "Điều 3. Chính sách hỗ trợ",
+   "quoted": false
+  },
+  {
+   "id": "dieu-3.khoan-1",
+   "kind": "clause",
+   "text": "1. Hỗ trợ về đào tạo nghề ngắn hạn:",
+   "quoted": false
+  },
+  {
+   "id": "dieu-3.khoan-1",
+   "kind": "content",
+   "text": "Ngân sách Nhà nước hỗ trợ chi phí học nghề ngắn hạn (trình độ sơ cấp nghề và dạy nghề dưới 03 tháng) với mức tối đa 03 triệu đồng/người/khóa học (mức hỗ trợ cụ thể theo từng nghề và thời gian học nghề thực tế) cho việc đào tạo nghề đối với lao động phổ thông là người dân tộc thiểu số, có đủ điều kiện tuyển dụng vào làm việc theo yêu cầu phải đào tạo trong kế hoạch tuyển dụng, đào tạo của đơn vị sử dụng lao động.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-3.khoan-2",
+   "kind": "clause",
+   "text": "2. Hỗ trợ về bảo hiểm y tế, bảo hiểm xã hội, bảo hiểm thất nghiệp:",
+   "quoted": false
+  },
+  {
+   "id": "dieu-3.khoan-2",
+   "kind": "content",
+   "text": "Ngân sách Nhà nước hỗ trợ nộp thay cho các đơn vị có sử dụng lao động tiền bảo hiểm cho lao động là người dân tộc thiểu số được tuyển dụng mới hoặc ký hợp đồng lao động. Thời gian Ngân sách nhà nước hỗ trợ nộp thay cho đơn vị sử dụng lao động tối đa là 05 năm đối với một người lao động.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-3.khoan-3",
+   "kind": "clause",
+   "text": "3. Hỗ trợ về định mức lao động:",
+   "quoted": false
+  },
+  {
+   "id": "dieu-3.khoan-3.diem-a",
+   "kind": "item",
+   "text": "a) Đơn vị sử dụng lao động được áp dụng định mức lao động bằng 80% định mức lao động chung của đơn vị do cơ quan có thẩm quyền quyết định để giao khoán hoặc trả công cho người lao động là người dân tộc thiểu số. Ngân sách Nhà nước hỗ trợ 20% định mức lao động chung cho đơn vị để giao khoán hoặc trả công cho người lao động là người dân tộc thiểu số. Thời gian áp dụng tối đa là 5 năm đối với một người lao động vào làm việc tại đơn vị.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-3.khoan-3.diem-b",
+   "kind": "item",
+   "text": "b) Định mức lao động chung do cơ quan có thẩm quyền quyết định, trong đó:",
+   "quoted": false
+  },
+  {
+   "id": "dieu-3.khoan-3.diem-b",
+   "kind": "content",
+   "text": "- Đối với các đơn vị sử dụng lao động thuộc Tập đoàn kinh tế nhà nước, Tổng công ty nhà nước do Hội đồng thành viên Tập đoàn kinh tế nhà nước, Tổng công ty nhà nước quyết định.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-3.khoan-3.diem-b",
+   "kind": "content",
+   "text": "- Đối với các đơn vị sử dụng lao động khác của nhà nước trực thuộc các Bộ quản lý ngành (gọi tắt là Bộ) do Bộ trưởng các Bộ quyết định.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-3.khoan-3.diem-b",
+   "kind": "content",
+   "text": "- Đối với đơn vị sử dụng lao động trực thuộc địa phương kể cả các hợp tác xã, doanh nghiệp ngoài nhà nước (bao gồm cả các Tập đoàn kinh tế, Tổng công ty ngoài nhà nước và doanh nghiệp có vốn đầu tư nước ngoài), có trụ sở chính đóng trên địa bàn do Chủ tịch Ủy ban nhân dân cấp tỉnh quyết định.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-3.khoan-4",
+   "kind": "clause",
+   "text": "4. Hỗ trợ về tiền thuê đất:",
+   "quoted": false
+  },
+  {
+   "id": "dieu-3.khoan-4.diem-a",
+   "kind": "item",
+   "text": "a) Đơn vị sử dụng lao động có sử dụng từ 30% đến dưới 50% lao động là người dân tộc thiểu số so với tổng số lao động có mặt làm việc thường xuyên tại đơn vị (theo số lao động có mặt vào thời điểm ngày 31 tháng 12 năm trước liền kề năm báo cáo) được giảm 50% tiền thuê đất trong năm đối với diện tích đất của đơn vị thuộc diện phải thuê đất theo quy định của pháp luật về đất đai.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-3.khoan-4.diem-b",
+   "kind": "item",
+   "text": "b) Đơn vị sử dụng lao động có sử dụng từ 50% lao động là người dân tộc thiểu số trở lên so với tổng số lao động có mặt thường xuyên làm việc tại đơn vị (theo số lao động có mặt vào thời điểm ngày 31 tháng 12 năm trước liền kề năm báo cáo) được miễn 100% tiền thuê đất trong năm đối với diện tích đất của đơn vị thuộc diện phải thuê đất theo quy định của pháp luật về đất đai.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-4",
+   "kind": "article",
+   "text": "Điều 4. Nguồn kinh phí hỗ trợ",
+   "quoted": false
+  },
+  {
+   "id": "dieu-4.khoan-1",
+   "kind": "clause",
+   "text": "1. Ngân sách Trung ương hỗ trợ 100% kinh phí về đào tạo ngắn hạn, tiền bảo hiểm và 20% định mức lao động chung của đơn vị để giao khoán hoặc trả công cho người lao động là người dân tộc thiểu số.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-4.khoan-2",
+   "kind": "clause",
+   "text": "2. Kinh phí hỗ trợ đào tạo cấp trực tiếp cho đơn vị sử dụng lao động theo kế hoạch đào tạo được Hội đồng thành viên Tập đoàn kinh tế nhà nước, Tổng công ty nhà nước phê duyệt đối với các đơn vị trực thuộc Tập đoàn kinh tế nhà nước, Tổng công ty nhà nước; Bộ, ngành phê duyệt đối với các đơn vị nhà nước khác thuộc Bộ, ngành; Uỷ ban nhân dân cấp tỉnh phê duyệt đối với đơn vị thuộc địa phương (kể cả hợp tác xã, doanh nghiệp ngoài nhà nước và doanh nghiệp có vốn đầu tư nước ngoài có trụ sở chính đóng trên địa bàn).",
+   "quoted": false
+  },
+  {
+   "id": "dieu-4.khoan-2",
+   "kind": "content",
+   "text": "Chương II QUY ĐỊNH CỤ THỂ",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5",
+   "kind": "article",
+   "text": "Điều 5. Lập dự toán hỗ trợ kinh phí đào tạo, kinh phí bảo hiểm và 20% kinh phí giảm khoán theo định mức lao động chung:",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5",
+   "kind": "content",
+   "text": "Cùng với thời gian lập dự toán ngân sách hàng năm, các đơn vị sử dụng lao động, căn cứ vào hướng dẫn lập kế hoạch ngân sách, xây dựng dự toán kinh phí hỗ trợ đào tạo, hỗ trợ bảo hiểm và hỗ trợ 20% định mức lao động chung do thực hiện giảm khoán để trả công cho người lao động gửi cơ quan quản lý cấp trên: Tập đoàn kinh tế nhà nước, Tổng công ty nhà nước đối với các đơn vị trực thuộc; Các Bộ đối với đơn vị trực thuộc Bộ; Sở Tài chính đối với các đơn vị trực thuộc Ủy ban nhân dân tỉnh, thành phố trực thuộc trung ương, hợp tác xã và doanh nghiệp ngoài nhà nước có trụ sở chính đóng trên địa bàn (gọi tắt là đơn vị địa phương), Sở Tài chính tổng hợp và xác định phần kinh phí ngân sách Trung ương hỗ trợ theo quy định để báo cáo Ủy ban nhân dân tỉnh.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-1",
+   "kind": "clause",
+   "text": "1. Lập dự toán hỗ trợ kinh phí đào tạo: theo biểu phụ lục số 1 đính kèm Thông tư này, trong đó:",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-1.diem-a",
+   "kind": "item",
+   "text": "a) Số lao động là người dân tộc thiểu số đã tuyển dụng chưa được đào tạo thời điểm ngày 31/12 năm trước liền kề năm lập dự toán.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-1.diem-b",
+   "kind": "item",
+   "text": "b) Số lao động là người dân tộc thiểu số cần tuyển dụng và đào tạo năm kế hoạch.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-1.diem-c",
+   "kind": "item",
+   "text": "c) Ngành nghề đào tạo, số lượng lao động cần đào tạo theo từng ngành nghề do Thủ trưởng đơn vị quyết định theo nhu cầu của đơn vị .",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-1.diem-d",
+   "kind": "item",
+   "text": "d) Thời gian đào tạo: Tuỳ theo ngành nghề, phương thức đào tạo do Thủ trưởng đơn vị xác định, nhưng tối đa không quá 3 tháng cho 1 khoá học.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-1.diem-dd",
+   "kind": "item",
+   "text": "đ) Hình thức đào tạo: Có thể đào tạo tập trung tại các trường lớp của tổ chức dạy nghề chuyên nghiệp, hoặc đào tạo tại đơn vị.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-1.diem-e",
+   "kind": "item",
+   "text": "e) Mức học phí: Theo mức học phí cụ thể của từng nghề và thời gian học nghề thực tế tại các tổ chức dạy nghề chuyên nghiệp đào tạo tập trung hoặc đào tạo tại đơn vị với mức tối đa 03 triệu đồng/người/khóa học.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-2",
+   "kind": "clause",
+   "text": "2. Lập dự toán hỗ trợ kinh phí đóng bảo hiểm: theo biểu phụ lục số 2 đính kèm Thông tư này, trong đó:",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-2.diem-a",
+   "kind": "item",
+   "text": "a) Số lao động là người dân tộc thiểu số có đến 31/12 năm trước liền kề năm lập dự toán.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-2.diem-b",
+   "kind": "item",
+   "text": "b) Số lao động là người dân tộc thiểu số tuyển mới năm kế hoạch.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-2.diem-c",
+   "kind": "item",
+   "text": "c) Số tháng được hỗ trợ.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-2.diem-d",
+   "kind": "item",
+   "text": "d) Mức hỗ trợ.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-3",
+   "kind": "clause",
+   "text": "3. Lập dự toán hỗ trợ 20% định mức lao động chung: theo biểu phụ lục số 3 đính kèm Thông tư này, trong đó:",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-3.diem-a",
+   "kind": "item",
+   "text": "a) Số lao động là người dân tộc thiểu số có đến 31/12 năm trước liền kề năm lập dự toán.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-3.diem-b",
+   "kind": "item",
+   "text": "b) Số lao động là người dân tộc thiểu số tuyển mới năm kế hoạch.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-3.diem-c",
+   "kind": "item",
+   "text": "c) Định mức lao động chung của đơn vị để khoán hoặc trả công cho lao động do cơ quan có thẩm quyền quyết định.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-3.diem-d",
+   "kind": "item",
+   "text": "d) Mức hỗ trợ 20% định mức lao động chung.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-4",
+   "kind": "clause",
+   "text": "4. Tổng hợp dự toán:",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-4.diem-a",
+   "kind": "item",
+   "text": "a) Các Tập đoàn kinh tế nhà nước, Tổng công ty nhà nước tổng hợp dự toán kinh phí đào tạo, hỗ trợ bảo hiểm, hỗ trợ 20% định mức lao động chung vào dự toán chi ngân sách hàng năm của Tập đoàn kinh tế nhà nước, Tổng công ty nhà nước đối với các đơn vị trực thuộc gửi Bộ Tài chính để tổng hợp chung trong dự toán ngân sách trung ương báo cáo Thủ tướng Chính phủ trình Quốc hội xem xét, quyết định theo Luật Ngân sách Nhà nước.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-4.diem-b",
+   "kind": "item",
+   "text": "b) Các Bộ, ngành tổng hợp dự toán kinh phí đào tạo, hỗ trợ đóng bảo hiểm, hỗ trợ 20% định mức lao động chung vào dự toán chi ngân sách hàng năm của Bộ đối với các đơn vị trực thuộc gửi Bộ Tài chính để tổng hợp chung trong dự toán ngân sách Trung ương báo cáo Thủ tướng Chính phủ trình Quốc hội xem xét, quyết định theo Luật Ngân sách Nhà nước.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-4.diem-c",
+   "kind": "item",
+   "text": "c) Uỷ ban nhân dân cấp tỉnh tổng hợp dự toán kinh phí đào tạo, hỗ trợ đóng bảo hiểm, hỗ trợ 20% định mức lao động chung vào dự toán chi ngân sách hàng năm của địa phương đối với các đơn vị thuộc địa phương quản lý (bao gồm cả các hợp tác xã, doanh nghiệp ngoài nhà nước có trụ sở chính đóng trên địa bàn) gửi Bộ Tài chính để tổng hợp chung trong dự toán ngân sách Trung ương báo cáo Thủ tướng Chính phủ trình Quốc hội quyết định.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-5",
+   "kind": "clause",
+   "text": "5. Giao và phân bổ dự toán:",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-5",
+   "kind": "content",
+   "text": "Căn cứ số kinh phí đã được Quốc hội thông qua, Quyết định của Thủ tướng Chính phủ giao dự toán ngân sách, Bộ Tài chính thông báo số kinh phí hỗ trợ đào tạo, hỗ trợ tiền đóng bảo hiểm, hỗ trợ 20% định mức lao động chung cho các Bộ, ngành, Tập đoàn kinh tế nhà nước, Tổng công ty nhà nước, các địa phương. Thời gian thông báo trước 31/12 hàng năm.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-6",
+   "kind": "article",
+   "text": "Điều 6. Cấp phát kinh phí hỗ trợ",
+   "quoted": false
+  },
+  {
+   "id": "dieu-6.khoan-1",
+   "kind": "clause",
+   "text": "1. Đối với Trung ương: Căn cứ báo cáo của các tổ chức, đơn vị có sử dụng lao động là người dân tộc thiểu số, các Bộ, ngành, Tập đoàn kinh tế nhà nước, Tổng công ty nhà nước rà soát, thẩm định số liệu, tổng hợp và có văn bản báo cáo Bộ Tài chính. Sau khi nhận được báo cáo, Bộ Tài chính thẩm định và cấp kinh phí bằng lệnh chi tiền cho các Bộ, ngành, Tập đoàn kinh tế nhà nước, Tổng công ty nhà nước để chi trả cho tổ chức, đơn vị có sử dụng lao động là người dân tộc thiểu số theo quy định của Luật ngân sách.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-6.khoan-2",
+   "kind": "clause",
+   "text": "2. Đối với các đơn vị địa phương: Căn cứ báo cáo của các tổ chức, đơn vị có sử dụng lao động là người dân tộc thiểu số và số kinh phí ngân sách Trung ương hỗ trợ, Sở Tài chính chủ trì, phối hợp với với các Sở, ngành liên quan thẩm định trình Ủy ban nhân dân cấp tỉnh quyết định. Trên cơ sở đó, Sở Tài chính cấp bằng lệnh chi tiền cho các tổ chức, đơn vị có sử dụng lao động là người dân tộc thiểu số. Riêng đối với kinh phí hỗ trợ bảo hiểm xã hội, bảo hiểm y tế, bảo hiểm thất nghiệp, Sở Tài chính thực hiện cấp cho tổ chức, đơn vị có sử dụng lao động là người dân tộc thiểu số, đồng thời thay tổ chức, đơn vị chuyển số kinh phí trực tiếp cho cơ quan bảo hiểm theo đúng quy định tại khoản 2 Điều 3 Quyết định số 42/2012/QĐ-TTg ngày 08/10/2012 của Thủ tướng Chính phủ và thông báo cho từng đơn vị sau khi đã chuyển số kinh phí hỗ trợ cho cơ quan bảo hiểm.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-6.khoan-3",
+   "kind": "clause",
+   "text": "3. Hồ sơ bao gồm:",
+   "quoted": false
+  },
+  {
+   "id": "dieu-6.khoan-3",
+   "kind": "content",
+   "text": "3.1. Hồ sơ hỗ trợ kinh phí đào tạo:",
+   "quoted": false
+  },
+  {
+   "id": "dieu-6.khoan-3",
+   "kind": "content",
+   "text": "- Trường hợp đào tạo tập trung tại các trường lớp dạy nghề: Hợp đồng đào tạo, thanh lý hợp đồng, chứng từ thanh toán tiền giữa đơn vị với các trường lớp dạy nghề.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-6.khoan-3",
+   "kind": "content",
+   "text": "- Trường hợp đào tạo tại đơn vị: Quyết định của đơn vị tổ chức lớp học, số người đào tạo, ngành, nghề đào tạo, các chứng từ thanh toán liên quan đến việc tổ chức lớp học.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-6.khoan-3",
+   "kind": "content",
+   "text": "3.2. Hồ sơ hỗ trợ kinh phí đóng bảo hiểm: Danh sách lao động là người dân tộc thiểu số, mức đóng bảo hiểm xã hội, bảo hiểm y tế, bảo hiểm thất nghiệp có xác nhận của cơ quan bảo hiểm.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-6.khoan-3",
+   "kind": "content",
+   "text": "3.3. Hồ sơ hỗ trợ 20% định mức lao động chung: Định mức lao động chung để giao khoán hoặc trả công cho lao động do cơ quan có thẩm quyền quyết định, danh sách lao động là người dân tộc thiểu số có mặt thường xuyên trong năm quyết toán.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-6.khoan-4",
+   "kind": "clause",
+   "text": "4. Thời gian thẩm định và cấp kinh phí hỗ trợ: Sau khi nhận đủ hồ sơ theo quy định tại điểm 3 Điều này cơ quan có thẩm quyền thẩm định và cấp kinh phí hỗ trợ cho đơn vị trong vòng 10 ngày làm việc.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-7",
+   "kind": "article",
+   "text": "Điều 7. Công tác quyết toán, kiểm tra",
+   "quoted": false
+  },
+  {
+   "id": "dieu-7",
+   "kind": "content",
+   "text": "Các đơn vị được hỗ trợ kinh phí phải thực hiện quyết toán kinh phí hỗ trợ đào tạo (nếu đào tạo tập trung tại các trường lớp dạy nghề của tổ chức dạy nghề chuyên nghiệp phải có xác nhận của trường và biên lai thu phí kèm theo), hỗ trợ bảo hiểm (có xác nhận của cơ quan bảo hiểm địa phương), hỗ trợ 20% định mức lao động chung theo hướng dẫn quyết toán chi từ nguồn kinh phí sự nghiệp. Khi quyết toán các khoản kinh phí trên nếu còn thừa hoàn trả ngân sách nhà nước.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-7",
+   "kind": "content",
+   "text": "Đối với đơn vị Trung ương: Quyết toán gửi các Tập đoàn kinh tế nhà nước, Tổng công ty nhà nước đối với đơn vị trực thuộc Tập đoàn kinh tế nhà nước, Tổng công ty nhà nước; gửi các Bộ đối với đơn vị trực thuộc Bộ. Các Tập đoàn, Tổng công ty, các Bộ, ngành kiểm tra quyết toán kinh phí hỗ trợ của các đơn vị và tổng hợp gửi Bộ Tài chính để theo dõi, giám sát.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-7",
+   "kind": "content",
+   "text": "Đối với các đơn vị địa phương: Quyết toán gửi Sở Tài chính, Sở Tài chính kiểm tra quyết toán kinh phí hỗ trợ đào tạo, tiền bảo hiểm, hỗ trợ 20% định mức lao động chung và tổng hợp trình Ủy ban nhân dân cấp tỉnh gửi Bộ Tài chính để theo dõi tổng hợp chung. Kinh phí ngân sách Trung ương hỗ trợ các địa phương thực hiện chính sách theo Quyết định số 42/2012/QĐ-TTg ngày 08/10/2012 của Thủ tướng Chính phủ được hạch toán, tổng hợp vào quyết toán ngân sách địa phương theo quy định của Luật Ngân sách nhà nước.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-8",
+   "kind": "article",
+   "text": "Điều 8. Hạch toán kế toán:",
+   "quoted": false
+  },
+  {
+   "id": "dieu-8.khoan-1",
+   "kind": "clause",
+   "text": "1. Đối với doanh nghiệp:",
+   "quoted": false
+  },
+  {
+   "id": "dieu-8.khoan-1.diem-a",
+   "kind": "item",
+   "text": "a) Đối với khoản kinh phí hỗ trợ đào tạo theo hình thức không tập trung (đào tạo tại đơn vị), khi nhận kinh phí hỗ trợ, đơn vị hạch toán:",
+   "quoted": false
+  },
+  {
+   "id": "dieu-8.khoan-1.diem-a",
+   "kind": "content",
+   "text": "Nợ TK.111- Tiền mặt, hoặc TK.112 - Tiền gửi ngân hàng.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-8.khoan-1.diem-a",
+   "kind": "content",
+   "text": "Có TK. 461- Nguồn kinh phí sự nghiệp.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-8.khoan-1.diem-a",
+   "kind": "content",
+   "text": "Khi chi tiền cho công tác đào tạo:",
+   "quoted": false
+  },
+  {
+   "id": "dieu-8.khoan-1.diem-a",
+   "kind": "content",
+   "text": "Nợ TK.161- Chi sự nghiệp.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-8.khoan-1.diem-a",
+   "kind": "content",
+   "text": "Có TK.111- Tiền mặt, hoặc TK.112- Tiền gửi ngân hàng.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-8.khoan-1.diem-b",
+   "kind": "item",
+   "text": "b) Khi quyết toán được cấp có thẩm quyền phê duyệt, đơn vị hạch toán:",
+   "quoted": false
+  },
+  {
+   "id": "dieu-8.khoan-1.diem-b",
+   "kind": "content",
+   "text": "Nợ TK. 461- Nguồn kinh phí sự nghiệp.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-8.khoan-1.diem-b",
+   "kind": "content",
+   "text": "Có TK.161- Chi sự nghiệp.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-8.khoan-1.diem-c",
+   "kind": "item",
+   "text": "c) Đối với khoản kinh phí hỗ trợ cho hình thức đào tạo tập trung, hỗ trợ nộp bảo hiểm xã hội, bảo hiểm y tế, bảo hiểm thất nghiệp là người dân tộc thiểu số, đơn vị hạch toán:",
+   "quoted": false
+  },
+  {
+   "id": "dieu-8.khoan-1.diem-c",
+   "kind": "content",
+   "text": "Nợ TK.161- Chi sự nghiệp.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-8.khoan-1.diem-c",
+   "kind": "content",
+   "text": "Có TK.331- phải trả người bán, hoặc TK.338 - phải trả phải nộp khác, chi tiết TK.3383- Bảo hiểm xã hội, TK.3384- Bảo hiểm y tế, TK.3389 - Bảo hiểm thất nghiệp.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-8.khoan-1.diem-c",
+   "kind": "content",
+   "text": "- Khi làm thủ tục chuyển tiền thanh toán hợp đồng đào tạo và nộp Bảo hiểm, đơn vị hạch toán:",
+   "quoted": false
+  },
+  {
+   "id": "dieu-8.khoan-1.diem-c",
+   "kind": "content",
+   "text": "Nợ TK.331- phải trả người bán, hoặc TK.338- phải trả phải nộp khác, chi tiết TK.3383 - Bảo hiểm xã hội, TK.3384- Bảo hiểm y tế, TK.3389 - Bảo hiểm thất nghiệp.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-8.khoan-1.diem-c",
+   "kind": "content",
+   "text": "Có TK. 461- Nguồn kinh phí sự nghiệp.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-8.khoan-1.diem-c",
+   "kind": "content",
+   "text": "Khi quyết toán được cấp có thẩm quyền phê duyệt, đơn vị hạch toán:",
+   "quoted": false
+  },
+  {
+   "id": "dieu-8.khoan-1.diem-c",
+   "kind": "content",
+   "text": "Nợ TK. 461- Nguồn kinh phí sự nghiệp.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-8.khoan-1.diem-c",
+   "kind": "content",
+   "text": "Có TK.161- Chi sự nghiệp.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-8.khoan-1.diem-d",
+   "kind": "item",
+   "text": "d) Đối với khoản kinh phí hỗ trợ 20% định mức lao động chung, khi nhận kinh phí hỗ trợ, đơn vị hạch toán:",
+   "quoted": false
+  },
+  {
+   "id": "dieu-8.khoan-1.diem-d",
+   "kind": "content",
+   "text": "Nợ TK.112 - Tiền gửi ngân hàng.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-8.khoan-1.diem-d",
+   "kind": "content",
+   "text": "Có TK. 461- Nguồn kinh phí sự nghiệp.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-8.khoan-1.diem-d",
+   "kind": "content",
+   "text": "Đồng thời ghi giảm chi phí sản xuất của đơn vị:",
+   "quoted": false
+  },
+  {
+   "id": "dieu-8.khoan-1.diem-d",
+   "kind": "content",
+   "text": "Nợ TK.161- Chi sự nghiệp.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-8.khoan-1.diem-d",
+   "kind": "content",
+   "text": "Có các tài khoản tập hợp chi phí.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-8.khoan-1.diem-d",
+   "kind": "content",
+   "text": "Khi quyết toán được cấp có thẩm quyền phê duyệt, đơn vị hạch toán:",
+   "quoted": false
+  },
+  {
+   "id": "dieu-8.khoan-1.diem-d",
+   "kind": "content",
+   "text": "Nợ TK. 461- Nguồn kinh phí sự nghiệp",
+   "quoted": false
+  },
+  {
+   "id": "dieu-8.khoan-1.diem-d",
+   "kind": "content",
+   "text": "Có TK.161- Chi sự nghiệp.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-8.khoan-2",
+   "kind": "clause",
+   "text": "2. Đối với đơn vị sự nghiệp:",
+   "quoted": false
+  },
+  {
+   "id": "dieu-8.khoan-2.diem-a",
+   "kind": "item",
+   "text": "a) Khi nhận kinh phí hỗ trợ: Đối với khoản kinh phí hỗ trợ đào tạo theo hình thức không tập trung (đào tạo tại đơn vị), đơn vị hạch toán:",
+   "quoted": false
+  },
+  {
+   "id": "dieu-8.khoan-2.diem-a",
+   "kind": "content",
+   "text": "Nợ TK.112 - Tiền gửi ngân hàng",
+   "quoted": false
+  },
+  {
+   "id": "dieu-8.khoan-2.diem-a",
+   "kind": "content",
+   "text": "Có TK.461- Nguồn kinh phí sự nghiệp.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-8.khoan-2.diem-a",
+   "kind": "content",
+   "text": "Khi chi tiền cho công tác đào tạo:",
+   "quoted": false
+  },
+  {
+   "id": "dieu-8.khoan-2.diem-a",
+   "kind": "content",
+   "text": "Nợ TK.661- Chi hoạt động.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-8.khoan-2.diem-a",
+   "kind": "content",
+   "text": "Có TK.111- Tiền mặt.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-8.khoan-2.diem-a",
+   "kind": "content",
+   "text": "Khi quyết toán được cấp có thẩm quyền phê duyệt, đơn vị hạch toán:",
+   "quoted": false
+  },
+  {
+   "id": "dieu-8.khoan-2.diem-a",
+   "kind": "content",
+   "text": "Nợ TK. 461- Nguồn kinh phí sự nghiệp.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-8.khoan-2.diem-a",
+   "kind": "content",
+   "text": "Có TK.661- Chi hoạt động.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-8.khoan-2.diem-b",
+   "kind": "item",
+   "text": "b) Đối với khoản kinh phí hỗ trợ cho hình thức đào tạo tập trung và hỗ trợ nộp tiền bảo hiểm: Căn cứ hợp đồng đào tạo, số tiền phải nộp bảo hiểm (bảo hiểm y tế, bảo hiểm xã hội, bảo hiểm thất nghiệp) của số lao động là người dân tộc thiểu số, đơn vị hạch toán:",
+   "quoted": false
+  },
+  {
+   "id": "dieu-8.khoan-2.diem-b",
+   "kind": "content",
+   "text": "Nợ TK.661- Chi hoạt động.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-8.khoan-2.diem-b",
+   "kind": "content",
+   "text": "Có TK.331- phải trả, hoặc TK.332 - các khoản phải nộp theo lương.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-8.khoan-2.diem-b",
+   "kind": "content",
+   "text": "- Khi làm thủ tục chuyển tiền tại kho bạc thanh toán hợp đồng đào tạo và nộp Bảo hiểm, đơn vị hạch toán:",
+   "quoted": false
+  },
+  {
+   "id": "dieu-8.khoan-2.diem-b",
+   "kind": "content",
+   "text": "Nợ TK.331- phải trả, hoặc TK.332- các khoản phải nộp theo lương.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-8.khoan-2.diem-b",
+   "kind": "content",
+   "text": "Có TK.461- Nguồn kinh phí hoạt động.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-8.khoan-2.diem-b",
+   "kind": "content",
+   "text": "Khi quyết toán được cấp có thẩm quyền phê duyệt, đơn vị hạch toán:",
+   "quoted": false
+  },
+  {
+   "id": "dieu-8.khoan-2.diem-b",
+   "kind": "content",
+   "text": "Nợ TK. 461- Nguồn kinh phí hoạt động.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-8.khoan-2.diem-b",
+   "kind": "content",
+   "text": "Có TK.661- Chi hoạt động.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-8.khoan-2.diem-c",
+   "kind": "item",
+   "text": "c) Đối với khoản kinh phí hỗ trợ 20% định mức lao động, khi nhận kinh phí hỗ trợ, đơn vị hạch toán:",
+   "quoted": false
+  },
+  {
+   "id": "dieu-8.khoan-2.diem-c",
+   "kind": "content",
+   "text": "Nợ TK.112 - Tiền gửi",
+   "quoted": false
+  },
+  {
+   "id": "dieu-8.khoan-2.diem-c",
+   "kind": "content",
+   "text": "Có TK. 461- Nguồn kinh phí hoạt động.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-8.khoan-2.diem-c",
+   "kind": "content",
+   "text": "Khi chi tiền:",
+   "quoted": false
+  },
+  {
+   "id": "dieu-8.khoan-2.diem-c",
+   "kind": "content",
+   "text": "Nợ TK.661- Chi hoạt động.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-8.khoan-2.diem-c",
+   "kind": "content",
+   "text": "Có TK.111- Tiền mặt.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-8.khoan-2.diem-c",
+   "kind": "content",
+   "text": "Khi quyết toán được cấp có thẩm quyền phê duyệt, đơn vị hạch toán:",
+   "quoted": false
+  },
+  {
+   "id": "dieu-8.khoan-2.diem-c",
+   "kind": "content",
+   "text": "Nợ TK. 461- Nguồn kinh phí hoạt động",
+   "quoted": false
+  },
+  {
+   "id": "dieu-8.khoan-2.diem-c",
+   "kind": "content",
+   "text": "Có TK.661- Chi hoạt động.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-9",
+   "kind": "article",
+   "text": "Điều 9. Miễn, giảm tiền thuê đất",
+   "quoted": false
+  },
+  {
+   "id": "dieu-9.khoan-1",
+   "kind": "clause",
+   "text": "1. Hàng năm, cùng với thời gian lập dự toán đề nghị ngân sách cấp kinh phí hỗ trợ để thực hiện Quyết định số 42/2012/QĐ-TTg ngày 08/10/2012 của Thủ tướng Chính phủ, đơn vị có sử dụng lao động là người dân tộc thiểu số lập hồ sơ đề nghị Uỷ ban nhân dân tỉnh hoặc cơ quan được Uỷ ban nhân dân tỉnh ủy quyền quyết định cho miễn, giảm tiền thuê đất theo quy định tại Quyết định số 42/2012/QĐ-TTg ngày 08/10/2012 của Thủ tướng Chính phủ, bao gồm:",
+   "quoted": false
+  },
+  {
+   "id": "dieu-9.khoan-1.diem-a",
+   "kind": "item",
+   "text": "a) Công văn đề nghị Uỷ ban nhân dân tỉnh hoặc cơ quan được Uỷ ban nhân dân tỉnh ủy quyền quyết định cho miễn hoặc giảm tiền thuê đất cho đơn vị theo quy định tại Quyết định số 42/2012/QĐ-TTg ngày 08/10/2012 của Thủ tướng Chính phủ;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-9.khoan-1.diem-b",
+   "kind": "item",
+   "text": "b) Danh sách lao động đã tuyển dụng đến ngày 31/12 năm trước liền kề năm lập dự toán (bao gồm số lao động là người dân tộc thiểu số, số lao động đơn vị đang sử dụng và đã tuyển dụng);",
+   "quoted": false
+  },
+  {
+   "id": "dieu-9.khoan-1.diem-c",
+   "kind": "item",
+   "text": "c) Hợp đồng lao động giữa đơn vị và người lao động (bản sao, chụp có đóng dấu của đơn vị);",
+   "quoted": false
+  },
+  {
+   "id": "dieu-9.khoan-1.diem-d",
+   "kind": "item",
+   "text": "d) Hợp đồng thuê đất đối với diện tích đất của đơn vị thuộc diện tích phải thuê đất theo quy định của pháp luật về đất đai (bản sao có đóng dấu của đơn vị).",
+   "quoted": false
+  },
+  {
+   "id": "dieu-9.khoan-2",
+   "kind": "clause",
+   "text": "2. Sau khi nhận đủ hồ sơ theo quy định tại điểm 1 Điều này cơ quan có thẩm quyền thẩm định, xem xét, quyết định miễn hoặc giảm tiền thuê đất cho đơn vị trong vòng 10 ngày làm việc.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-9.khoan-3",
+   "kind": "clause",
+   "text": "3. Hàng năm, nếu tỷ lệ lao động dân tộc thiểu số so với tổng số lao động có mặt làm việc tại đơn vị không thay đổi hoặc có thay đổi nhưng không làm ảnh hưởng đến mức miễn, giảm tiền thuê đất đã được cơ quan có thẩm quyền cấp tỉnh quyết định thì đơn vị chỉ gửi báo cáo về tình hình sử dụng lao động trong năm kế hoạch cho cơ quan liên quan biết để theo dõi.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-10",
+   "kind": "article",
+   "text": "Điều 10. Xử lý vi phạm",
+   "quoted": false
+  },
+  {
+   "id": "dieu-10",
+   "kind": "content",
+   "text": "Nếu đơn vị, cá nhân lợi dụng chính sách ưu đãi của Nhà nước đối với lao động dân tộc thiểu số quy định trong Quyết định số 42/2012/QĐ-TTg ngày 08/10/2012 của Thủ tướng Chính phủ để trục lợi cho đơn vị và cá nhân sẽ bị xử lý theo luật pháp và quy định dưới đây:",
+   "quoted": false
+  },
+  {
+   "id": "dieu-10.khoan-1",
+   "kind": "clause",
+   "text": "1. Báo cáo sai số lượng lao động dân tộc thiểu số để quyết toán kinh phí đào tạo, kinh phí bảo hiểm, định mức lao động chung, dẫn đến việc rút tiền hỗ trợ của Nhà nước cao hơn thực tế được hưởng thì Thủ trưởng đơn vị phải bồi hoàn cho Ngân sách Nhà nước và bị xử lý, kỷ luật theo quy định.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-10.khoan-2",
+   "kind": "clause",
+   "text": "2. Nếu báo cáo sai số lượng lao động đã tuyển dụng đến 31/12 năm trước liền kề năm lập dự toán, trong đó có số lao động dân tộc thiểu số dẫn đến tỷ lệ lao động là người dân tộc thiểu số so với tổng số lao động được tuyển dụng có mặt tại đơn vị để được miễn hoặc giảm tiền thuê đất thì ngoài việc phải truy thu nộp tiền thuê đất, Thủ trưởng đơn vị bị xử lý như trường hợp báo cáo không trung thực tình hình tài chính của đơn vị.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-10.khoan-2",
+   "kind": "content",
+   "text": "Chương III TỔ CHỨC THỨC HIỆN",
+   "quoted": false
+  },
+  {
+   "id": "dieu-11",
+   "kind": "article",
+   "text": "Điều 11. Hiệu lực thi hành",
+   "quoted": false
+  },
+  {
+   "id": "dieu-11.khoan-1",
+   "kind": "clause",
+   "text": "1. Thông tư này có hiệu lực kể từ ngày 18 tháng 06 năm 2013 và thay thế Thông tư số 203/2011/TT-BTC ngày 30/12/2011 của Bộ Tài chính về việc hướng dẫn tổ chức, đơn vị sử dụng lao động là người dân tộc thiểu số cư trú hợp pháp tại các tỉnh Tây Nguyên theo Quyết định số 75//2010/QĐ-TTg ngày 29/11/2010 của Thủ tướng Chính phủ.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-11.khoan-2",
+   "kind": "clause",
+   "text": "2. Trong quá trình thực hiện nếu có vướng mắc, đề nghị các cơ quan, đơn vị phản ánh kịp thời về Bộ Tài chính để nghiên cứu, sửa đổi, bổ sung./.",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Nơi nhận:- Thủ tướng, các Phó Thủ tướng Chính phủ;- Các Bộ, cơ quan ngang Bộ, cơ quan thuộc CP;- HĐND, UBND các tỉnh, TP trực thuộc TW;- Văn phòng TW & các Ban của Đảng;- Văn phòng Quốc hội;- Văn phòng Chủ tịch nước;- Văn phòng Chính phủ;- Văn phòng Tổng Bí thư;- VP ban chỉ đạo TW về phòng, chống tham nhũng;- Toà án nhân dân tối cao;- Viện kiểm sát nhân dân tối cao;- Kiểm toán Nhà nước;- Cơ quan TW của các đoàn thể;- Sở Tài chính các tỉnh, TP trực thuộc TW;- Các tập đoàn kinh tế nhà nước, TCTy Nhà nước;- Cục Kiểm tra văn bản (Bộ Tư pháp);- Công báo;- Website Chính phủ;- Các đơn vị thuộc Bộ Tài chính;- Website Bộ Tài chính;- Lưu: VT, Cục TCDN.",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "KT. BỘ TRƯỞNG THỨ TRƯỞNG(Đã ký) Trần Văn Hiếu",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "DANH SÁCH",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Các địa phương (tỉnh, huyện) được hưởng chính sách hỗ trợ.(Ban hành kèm theo Thông tư số 52/2013/TT-BTC ngày 03 tháng 5 năm 2013 của Bộ",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Tài chính về hướng dẫn hỗ trợ tổ chức, đơn vị sử dụng lao động là người dân tộc",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "thiểu số tại khu vực miền núi, vùng đặc biệt khó khăn theo Quyết định số 42/2012-TTg ngày",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "08/10/2012 của Thủ tướng Chính phủ.",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Các tỉnh Tây nguyên",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "1",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Đắk Lắk",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "2",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Đắk Nông",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "3",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Gia Lai",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "4",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Kon Tum",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "5",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Lâm Đồng",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Các tỉnh miền núi phía Bắc",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "6",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Lai Châu",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "7",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Điện Biên",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "8",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Sơn La",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "9",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Lào Cai",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "10",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Yên Bái",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "11",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Hà Giang",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "12",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Cao Bằng",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "13",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Bắc Kạn",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "14",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Thái Nguyên",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "15",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Bắc Giang",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "16",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Phú Thọ",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Các tỉnh miền núi Đông Nam Bộ",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "17",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Bình Phước",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Các huyện nghèo theo Nghị quyết số 30a/2008/NQ-CP",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "18",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Thanh Hoá",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "7",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Lang Chánh, Thường Xuân, Quan Hoá, Quang Sơn, Mường Lát, Như Xuân, Bá Thước",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "19",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Nghệ An",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "3",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Kỳ Sơn, Tương Dương, Quế Phong",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "20",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Quảng Bình",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "1",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Minh Hoá",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "21",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Quảng Trị",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "1",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Đa Krông",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "22",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Quảng Ngãi",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "6",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Sơn Hà, Trà Bồng, Sơn Tây, Minh Long, Tây Trà, Ba Tơ",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "23",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Quảng Nam",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "3",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Nam Trà My, Tây Giang, Phước Sơn",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "24",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Bình Định",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "3",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "An Lão, Vĩnh Thạnh, Vân canh",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "25",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Ninh Thuận",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "1",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Bác Ái",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Các huyện có tỷ lệ hộ nghèo cao theo Quyết định số 615/QĐ-TTg",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "26",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Hà Tĩnh",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "2",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Vũ Quang, Hương Khê",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "27",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Quảng Nam",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "1",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Bắc Trà My",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "28",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Tiền Giang",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "1",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Tân Phú Đông",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "29",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Trà Vinh",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "1",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Trà Cú",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "(Phụ lục số 01)",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Dự toán kinh phí hỗ trợ đào tạo năm….",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "(Ban hành kèm theo Thông tư số 52/2013/TT-BTC ngày 03 tháng 5 năm 2013 của Bộ Tài chính về hỗ trợ tổ chức, đơn vị sử dụng lao động là người dân tộc thiểu số tại khu vực miền núi, vùng đặc biệt khó khăn theo Quyết định số 42/2012/QĐ-TTg ngày 08/10/2012 của Thủ tướng Chính phủ )",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Đơn vị: ......................",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Thuộc: Tập đoàn, Tổng công ty: ........, Bộ hoặc địa phương:........",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Lao động cần đào tạo",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Ngành nghề đào tạo",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Phương thức đào tạo",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Thời gian đào tạo",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Kinh phí đào tạo",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "1",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "2",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "3",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "4",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "5",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Cộng",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Người lập biểu Kế toán trưởng",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Ngày tháng năm 201...",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Thủ trưởng đơn vị",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "(Phụ lục số 2)",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Dự toán kinh phí hỗ trợ đóng Bảo hiểm",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "cho lao động dân tộc thiểu số, năm….",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "(Ban hành kèm theo Thông tư số 52/2013/TT-BTC ngày 03 tháng 5 năm 2013 của Bộ Tài chính về hỗ trợ tổ chức, đơn vị sử dụng lao động là người dân tộc thiểu số tại khu vực miền núi, vùng đặc biệt khó khăn theo Quyết định số 42/2012/QĐ-TTg ngày 08/10/2012 của Thủ tướng Chính phủ ).",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Đơn vị: ………………………….",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Thuộc: Tập đoàn: ......., Tổng công ty:......., Bộ hoặc địa phương:........",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Lao động",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Số tháng hỗ",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Mức hỗ trợ (người/tháng)",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Tổng kinh",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Được hỗ trợ",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "trợ",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "BHXH",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "……%",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "BHYT",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "……%",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "BHTN",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "……..%",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "phí hỗ trợ",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "1",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "2",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "3",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "4",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "5",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "6",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Cộng",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Người lập biểu Kế toán trưởng",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Ngày tháng năm 201...",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Thủ trưởng đơn vị",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "(Phụ lục số 3)",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Dự toán kinh phí hỗ trợ 20% định mức lao động chung, năm....",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "(Ban hành kèm theo Thông tư số 52/2013/TT-BTC ngày 03 tháng 5 năm 2013 của Bộ Tài chính về hỗ trợ tổ chức, đơn vị sử dụng lao động là người dân tộc thiểu số tại khu vực miền núi, vùng đặc biệt khó khăn theo Quyết định số 42/2012/QĐ-TTg ngày 08/10/2012 của Thủ tướng Chính phủ).",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Đơn vị: ………………………….",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Thuộc: Tập đoàn: ......, Tổng công ty:......, Bộ hoặc địa phương:........",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Lao động được hỗ trợ",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Định mức lao động chung của đơn vị",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Mức hỗ trợ",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "20%",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Tổng số tiền hỗ trợ",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Cộng",
+   "quoted": false
+  }
+ ]
+}

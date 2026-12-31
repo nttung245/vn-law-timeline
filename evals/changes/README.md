@@ -51,5 +51,10 @@ Văn bản không gây ra thay đổi nào vẫn cần nhãn: ghi `reviewed: yes
 
 ## Trạng thái
 
-12 file trong `dev/gold` là bản nháp viết từ nguyên văn, chưa có người duyệt. Đọc lại từng file,
-sửa nếu sai, rồi đổi thành `reviewed: yes`.
+27 file trong `dev/gold` là bản nháp viết từ nguyên văn, chưa có người duyệt. Đọc lại từng file,
+sửa nếu sai, rồi đổi thành `reviewed: yes`. Dòng `CẦN QUYẾT` là chỗ quy ước chưa nói rõ.
+
+23 văn bản `dev` đã tách còn chưa có nhãn. `vnlaw draft` tạo file trống cho chúng, nhưng khi chấm với
+`--include-unreviewed` thì file trống bị tính là "không gây ra thay đổi nào", nên chỉ tạo khi sắp
+gán. 10 văn bản khác trong mẫu chưa tách được: chín văn bản cũ không chia theo Điều, một văn bản
+thiếu ngày ban hành.

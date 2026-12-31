@@ -1,0 +1,11 @@
+// 45/2013/NĐ-CP
+// https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-45-2013-nd-cp-quy-dinh-chi-tiet-mot-so-dieu-cua-bo-luat-lao-dong-ve-thoi-gio-lam-viec-thoi-gio-nghi-ngoi-va-an-toan-lao-dong-ve-sinh-lao-dong--30460
+// có hiệu lực từ 2013-07-01
+// Với 81/2012/NĐ-CP chỉ Điều 2 hết hiệu lực. 68/2008/NĐ-CP chỉ nằm trong tên gọi của 81/2012/NĐ-CP.
+reviewed: no
+
+expire  195/CP                dieu-26.khoan-2
+expire  06/CP                 dieu-26.khoan-2
+expire  109/2002/NĐ-CP        dieu-26.khoan-2
+expire  110/2002/NĐ-CP        dieu-26.khoan-2
+repeal  81/2012/NĐ-CP#dieu-2  dieu-26.khoan-2
