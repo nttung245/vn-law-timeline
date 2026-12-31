@@ -16,6 +16,7 @@ chưa? Nếu đủ thì không cần fine-tune cho việc này.
 | `dags/` | lịch và thứ tự cho Airflow, được đóng vào image cùng với code |
 | `evals/changes` | mẫu văn bản, bản đã tách, và nhãn viết tay |
 | `infra/bootstrap` | Terraform chạy một lần: nơi giữ state, quyền cho GitHub, cảnh báo chi phí |
+| `infra/envs/dev` | Terraform cho kho dữ liệu: S3, Glue, Athena |
 
 ## Chạy
 

@@ -25,7 +25,8 @@ uv run vnlaw daily --root <scratch dir>
 # DAG check. Airflow is not in the dev environment, only in the image.
 docker build -t vnlaw . && docker run --rm -i vnlaw python - < tests/check_dags.py
 
-terraform fmt -check -recursive infra && terraform -chdir=infra/bootstrap validate
+terraform fmt -check -recursive infra
+terraform -chdir=infra/envs/dev init -backend=false -lockfile=readonly && terraform -chdir=infra/envs/dev validate  # same for infra/bootstrap
 ```
 
 `score llm` needs `VNLAW_LLM_BASE_URL` and `VNLAW_LLM_MODEL` pointing at an OpenAI-style API (optional `VNLAW_LLM_API_KEY`).
