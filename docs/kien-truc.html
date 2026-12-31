@@ -203,32 +203,32 @@ footer { margin-top: 72px; padding-top: 20px; border-top: 1px solid var(--line);
   <p>Mỗi luồng có nhịp chạy khác nhau, nên hỏng một luồng không kéo theo luồng khác. Khi việc nạp dữ liệu dừng, người dùng vẫn hỏi được trên dữ liệu của ngày gần nhất.</p>
   <figure>
     <div class="scroll" tabindex="0" role="group" aria-label="Sơ đồ kiến trúc, cuộn ngang trên màn hình nhỏ">
-    <svg viewBox="0 0 1284 612" role="img" aria-label="Luồng dữ liệu đi từ vbpl.vn qua sáu bước tới kho phiên bản. Luồng model, nếu được dựng, đưa bản LoRA đã duyệt vào bước trích thay đổi. Luồng hỏi đáp chỉ đọc kho phiên bản, luôn kèm ngày cần tra.">
+    <svg viewBox="0 0 1284 612" role="img" aria-label="Luồng dữ liệu đi từ vbpl.vn qua sáu bước tới kho phiên bản. Luồng model huấn luyện một bản LoRA và chỉ đưa nó vào bước trích thay đổi khi nó thắng các cách đơn giản hơn và rẻ hơn model lớn. Luồng hỏi đáp chỉ đọc kho phiên bản, luôn kèm ngày cần tra.">
       <defs>
         <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--ink)"/></marker>
       </defs>
       <rect class="band" x="0" y="0" width="1284" height="174"/>
       <rect class="band" x="0" y="186" width="1284" height="172"/>
       <rect class="band" x="0" y="370" width="1284" height="242"/>
-      <text class="l" x="14" y="27">Model: chỉ dựng nếu regex không đủ tốt</text>
+      <text class="l" x="14" y="27">Model: huấn luyện LoRA rồi so với các cách đơn giản hơn</text>
       <text class="l" x="14" y="214">Dữ liệu: Airflow chạy mỗi ngày, mỗi bước là một pod</text>
       <text class="l" x="14" y="398">Hỏi đáp: chạy khi có câu hỏi</text>
 
       <!-- luồng model -->
       <path class="w" d="M830 78 V52 H78 V78" marker-end="url(#ar)"/>
       <text class="e" x="454" y="45" text-anchor="middle">bản sửa tay trở thành nhãn mới</text>
-      <path class="w maybe" d="M142 110 H202" marker-end="url(#ar)"/><text class="e" x="171" y="102" text-anchor="middle">nhãn</text>
-      <path class="w maybe" d="M330 110 H390" marker-end="url(#ar)"/><text class="e" x="359" y="102" text-anchor="middle">model</text>
-      <path class="w maybe" d="M518 110 H578" marker-end="url(#ar)"/><text class="e" x="547" y="102" text-anchor="middle">đạt</text>
-      <path class="w maybe" d="M642 142 V250" marker-end="url(#ar)"/><text class="e" x="652" y="164">nếu thắng regex</text>
+      <path class="w" d="M142 110 H202" marker-end="url(#ar)"/><text class="e" x="171" y="102" text-anchor="middle">nhãn</text>
+      <path class="w" d="M330 110 H390" marker-end="url(#ar)"/><text class="e" x="359" y="102" text-anchor="middle">model</text>
+      <path class="w" d="M518 110 H578" marker-end="url(#ar)"/><text class="e" x="547" y="102" text-anchor="middle">đạt</text>
+      <path class="w maybe" d="M642 142 V250" marker-end="url(#ar)"/><text class="e" x="652" y="164">nếu thắng và rẻ hơn</text>
       <path class="w" d="M830 250 V142" marker-end="url(#ar)"/><text class="e" x="840" y="164">không đạt</text>
       <path class="w" d="M894 110 H1018 V250" marker-end="url(#ar)"/><text class="e" x="956" y="102" text-anchor="middle">đã sửa tay</text>
 
       <g text-anchor="middle">
         <rect class="box" x="14" y="78" width="128" height="64" rx="3"/><text class="t" x="78" y="106">Nhãn đã duyệt</text><text class="s" x="78" y="126">bảng Iceberg</text>
-        <rect class="box maybe" x="202" y="78" width="128" height="64" rx="3"/><text class="t" x="266" y="106">Huấn luyện LoRA</text><text class="s" x="266" y="126">SageMaker, spot</text>
-        <rect class="box maybe" x="390" y="78" width="128" height="64" rx="3"/><text class="t" x="454" y="106">Chấm điểm</text><text class="s" x="454" y="126">trên tập giữ lại</text>
-        <rect class="box maybe" x="578" y="78" width="128" height="64" rx="3"/><text class="t" x="642" y="106">Duyệt model</text><text class="s" x="642" y="126">Model Registry</text>
+        <rect class="box" x="202" y="78" width="128" height="64" rx="3"/><text class="t" x="266" y="106">Huấn luyện LoRA</text><text class="s" x="266" y="126">SageMaker, spot</text>
+        <rect class="box" x="390" y="78" width="128" height="64" rx="3"/><text class="t" x="454" y="106">Chấm điểm</text><text class="s" x="454" y="126">trên tập giữ lại</text>
+        <rect class="box" x="578" y="78" width="128" height="64" rx="3"/><text class="t" x="642" y="106">Duyệt model</text><text class="s" x="642" y="126">Model Registry</text>
         <rect class="box" x="766" y="78" width="128" height="64" rx="3"/><text class="t" x="830" y="106">Người duyệt</text><text class="s" x="830" y="126">hàng chờ</text>
       </g>
 
@@ -243,7 +243,7 @@ footer { margin-top: 72px; padding-top: 20px; border-top: 1px solid var(--line);
         <rect class="box" x="14" y="250" width="128" height="64" rx="3"/><text class="t" x="78" y="278">vbpl.vn</text><text class="s" x="78" y="298">Bộ Tư pháp</text>
         <rect class="box" x="202" y="250" width="128" height="64" rx="3"/><text class="t" x="266" y="278">Lấy văn bản</text><text class="s" x="266" y="298">ghi HTML vào S3</text>
         <rect class="box" x="390" y="250" width="128" height="64" rx="3"/><text class="t" x="454" y="278">Tách điều khoản</text><text class="s" x="454" y="298">bảng Iceberg</text>
-        <rect class="box" x="578" y="250" width="128" height="64" rx="3"/><text class="t" x="642" y="278">Trích thay đổi</text><text class="s" x="642" y="298">regex hoặc LoRA</text>
+        <rect class="box" x="578" y="250" width="128" height="64" rx="3"/><text class="t" x="642" y="278">Trích thay đổi</text><text class="s" x="642" y="298">LLM và regex</text>
         <rect class="box" x="766" y="250" width="128" height="64" rx="3"/><text class="t" x="830" y="278">Kiểm bằng code</text><text class="s" x="830" y="298">không hỏi model</text>
         <rect class="box" x="954" y="250" width="128" height="64" rx="3"/><text class="t" x="1018" y="278">Dựng phiên bản</text><text class="s" x="1018" y="298">dbt trên Athena</text>
         <rect class="box-seal" x="1142" y="250" width="128" height="64" rx="3"/><text class="t on" x="1206" y="278">Kho phiên bản</text><text class="s on" x="1206" y="298">Aurora Postgres</text>
@@ -265,7 +265,7 @@ footer { margin-top: 72px; padding-top: 20px; border-top: 1px solid var(--line);
       </g>
     </svg>
     </div>
-    <figcaption>Nét đứt là phần chỉ dựng khi bước 1 cho thấy regex không đủ. Luồng hỏi đáp nằm ngoài cụm Kubernetes và chỉ đọc kho phiên bản, nên tắt cụm thì người dùng vẫn hỏi được trên dữ liệu gần nhất.</figcaption>
+    <figcaption>Nét đứt là việc chỉ xảy ra khi bản LoRA thắng regex và Qwen3-4B gốc, đồng thời rẻ hơn model lớn trên Bedrock. Luồng hỏi đáp nằm ngoài cụm Kubernetes và chỉ đọc kho phiên bản, nên tắt cụm thì người dùng vẫn hỏi được trên dữ liệu gần nhất.</figcaption>
   </figure>
 </section>
 
@@ -274,7 +274,7 @@ footer { margin-top: 72px; padding-top: 20px; border-top: 1px solid var(--line);
   <ol class="steps">
     <li><strong>Lấy văn bản.</strong> Đọc sitemap của vbpl.vn, chỉ tải những trang có <code>lastmod</code> mới, mỗi 2 giây một trang. HTML gốc lưu nguyên vào S3 và không bao giờ sửa, để sau này chạy lại được từ đầu.</li>
     <li><strong>Tách điều khoản.</strong> HTML của trang đã đánh dấu sẵn điều và khoản (<code>prov-article</code>, <code>prov-clause</code>), nên bước này là code thường. Mỗi điều khoản nhận một mã cố định, ví dụ <code>128/2025/NĐ-CP#dieu-15.khoan-7</code>.</li>
-    <li><strong>Trích thay đổi.</strong> Đọc từng điều và trả về các bản ghi JSON như ví dụ ở trên. Bắt đầu bằng regex, chỉ thay bằng model khi đo được là nó tốt hơn. Phải đọc mọi văn bản, vì tiêu đề không cho biết văn bản nào có thay đổi ẩn bên trong.</li>
+    <li><strong>Trích thay đổi.</strong> Đọc từng điều và trả về các bản ghi JSON như ví dụ ở trên. Hiện dùng regex. Ở bước 3, một model có sẵn trên Bedrock sẽ trích chính nếu điểm cao hơn, còn regex chạy song song để đối chiếu: chỗ nào hai bên khác nhau thì vào hàng chờ duyệt. Phải đọc mọi văn bản, vì tiêu đề không cho biết văn bản nào có thay đổi ẩn bên trong.</li>
     <li><strong>Kiểm bằng code.</strong> Câu trong <code>evidence</code> phải có nguyên văn trong văn bản nguồn. Điều khoản đích phải tồn tại. Nếu thay đổi áp dụng cho cả văn bản, ngày tính ra phải khớp với ngày vbpl.vn ghi. Sai một điều kiện thì bản ghi vào hàng chờ người duyệt.</li>
     <li><strong>Dựng phiên bản.</strong> dbt nối các thay đổi thành lịch sử của từng điều khoản trong bảng Iceberg, rồi nạp phần hiện hành sang Aurora.</li>
   </ol>
@@ -291,7 +291,7 @@ footer { margin-top: 72px; padding-top: 20px; border-top: 1px solid var(--line);
     </tbody>
   </table></div>
   <ul>
-    <li><strong>Chạy lại không sinh bản trùng.</strong> Mỗi bước ghi bằng <code>MERGE</code> theo khóa. Chạy một ngày hai lần phải ra đúng một kết quả, và có test cho việc này.</li>
+    <li><strong>Chạy lại không sinh bản trùng.</strong> Mỗi bước ghi bằng <code>MERGE</code> theo khóa. Chạy một ngày hai lần phải ra đúng một kết quả, và có test cho việc này. LLM có thể trả lời khác nhau giữa hai lần gọi, nên câu trả lời được lưu theo văn bản, model và prompt rồi dùng lại.</li>
     <li><strong>Không làm phiền vbpl.vn.</strong> Bước tải nằm trong một pool chỉ có một chỗ, nên dù nhiều lần chạy cùng lúc vẫn chỉ có một yêu cầu mỗi 2 giây.</li>
     <li><strong>Truy được nguồn gốc.</strong> Mỗi phiên bản điều khoản giữ mã của thay đổi, văn bản nguồn và lần chạy đã tạo ra nó.</li>
   </ul>
@@ -396,17 +396,17 @@ WHERE provision_id = :id AND valid @&gt; CAST(:ngay AS date);</code></pre>
 
 <section id="model">
   <h2>Luồng model</h2>
-  <p>Luồng này chỉ được dựng nếu bước 1 cho thấy regex bỏ sót nhiều. Nếu không, bước trích thay đổi giữ nguyên regex và phần dưới đây dừng ở mức thiết kế.</p>
+  <p>Việc huấn luyện là một bước chắc chắn của dự án, kể cả khi model có sẵn đã đủ tốt, vì kết quả trước và sau khi huấn luyện tự nó đã đáng có. Việc <strong>triển khai</strong> bản huấn luyện thì có điều kiện, ghi ở bảng dưới.</p>
   <p>Model nền là Qwen3-4B, giấy phép Apache 2.0. SFT là huấn luyện trên các cặp văn bản và JSON đúng. LoRA là cách làm việc đó mà chỉ học thêm một phần trọng số nhỏ, nên một GPU là đủ cho cỡ model này.</p>
 
-  <h3>LoRA phải thắng hai cách đơn giản hơn</h3>
+  <h3>LoRA phải thắng các cách đơn giản hơn</h3>
   <p>Nhiều câu trong luật rất đều đặn, như "Sửa đổi, bổ sung Điều 41 như sau", và regex bắt được. Vì vậy mọi kết quả đều được so trên cùng một tập kiểm tra:</p>
   <div class="table"><table>
     <thead><tr><th>Ứng viên</th><th>Vai trò</th></tr></thead>
     <tbody>
-      <tr><td>Regex viết tay</td><td>Mốc thấp nhất. Nếu nó đã đủ tốt thì không cần model.</td></tr>
-      <tr><td>Qwen3-4B, chỉ dùng prompt</td><td>Cho biết fine-tune thật sự thêm được bao nhiêu.</td></tr>
-      <tr><td>Model lớn trên Bedrock, chỉ dùng prompt</td><td>Mốc cao, kèm chi phí cho mỗi 1.000 văn bản.</td></tr>
+      <tr><td>Regex viết tay</td><td>Mốc thấp nhất, và là bên đối chiếu khi LLM trích chính.</td></tr>
+      <tr><td>Qwen3-4B, chỉ dùng prompt</td><td>Cho biết fine-tune thật sự thêm được bao nhiêu. Chạy cùng job GPU với lúc huấn luyện.</td></tr>
+      <tr><td>Model lớn trên Bedrock, chỉ dùng prompt</td><td>Mốc cao, kèm chi phí cho mỗi 1.000 văn bản. Thử Claude Haiku 5.5 và Qwen3 Next 80B.</td></tr>
       <tr><td>Qwen3-4B có LoRA</td><td>Được triển khai khi vượt hai dòng đầu và rẻ hơn dòng thứ ba.</td></tr>
     </tbody>
   </table></div>
@@ -415,14 +415,14 @@ WHERE provision_id = :id AND valid @&gt; CAST(:ngay AS date);</code></pre>
   <ul>
     <li>Tập kiểm tra khoảng 300 văn bản, gán nhãn bằng tay, gồm cả văn bản không có thay đổi nào.</li>
     <li>Tập kiểm tra chỉ lấy văn bản lao động, còn dữ liệu huấn luyện lấy từ các lĩnh vực khác. Chia theo năm không đủ dùng: trong 427 văn bản lao động ở cấp trung ương, chỉ thấy 77 văn bản có năm 2025 hoặc 2026 trong địa chỉ.</li>
-    <li>60 văn bản để sửa regex và prompt, 240 văn bản còn lại chỉ dùng để chấm lần cuối.</li>
-    <li>Nhãn huấn luyện có thể do một model lớn gán trước rồi lọc qua bước kiểm bằng code. Chỉ dùng model có điều khoản cho phép dùng đầu ra để huấn luyện.</li>
+    <li>60 văn bản để sửa regex và prompt, 240 văn bản còn lại chỉ dùng để chấm lần cuối, khi cả bốn ứng viên đã chốt.</li>
+    <li>Nhãn huấn luyện có thể do một model lớn gán trước rồi lọc qua bước kiểm bằng code. Chỉ dùng model có điều khoản cho phép dùng đầu ra để huấn luyện, nên chọn model mở như Qwen và không dùng đầu ra của Claude.</li>
     <li>Thước đo chính là F1 trên bộ ba hành động, điều khoản đích, ngày. Đúng hai trong ba vẫn tính là sai.</li>
     <li>Ngưỡng triển khai đặt sau khi có số của regex và model gốc. Tài liệu này không đoán trước con số nào.</li>
   </ul>
 
   <h3>Một model, hai cách chạy</h3>
-  <p>Lần đầu phải xử lý hàng nghìn văn bản, nên chạy một job GPU trên SageMaker rồi tắt. Văn bản mới hằng ngày ít hơn nhiều, nên gọi qua Bedrock Custom Model Import, nơi model tự về 0 khi không ai gọi. Cả hai dùng chung một bộ trọng số đã gộp LoRA, và tập kiểm tra được chạy trên cả hai để chắc chúng cho cùng kết quả.</p>
+  <p>Phần này chỉ cần khi bản LoRA được chọn để triển khai. Lần đầu phải xử lý hàng nghìn văn bản, nên chạy một job GPU trên SageMaker rồi tắt. Văn bản mới hằng ngày ít hơn nhiều, nên gọi qua Bedrock Custom Model Import, nơi model tự về 0 khi không ai gọi. Cả hai dùng chung một bộ trọng số đã gộp LoRA, và tập kiểm tra được chạy trên cả hai để chắc chúng cho cùng kết quả.</p>
 </section>
 
 <section id="hoi-dap">
@@ -455,6 +455,9 @@ WHERE provision_id = :id AND valid @&gt; CAST(:ngay AS date);</code></pre>
   <div class="table"><table>
     <thead><tr><th>Chọn</th><th>Thay vì</th><th>Lý do</th><th>Xem lại khi</th></tr></thead>
     <tbody>
+      <tr><td>Gọi model có sẵn trên Bedrock để trích thay đổi</td><td>Tự host một model</td><td>Mỗi ngày chỉ có vài văn bản mới, nên trả tiền theo lượng dùng rẻ hơn nhiều so với giữ một GPU.</td><td>Bản LoRA thắng và rẻ hơn, hoặc lượng văn bản tăng mạnh</td></tr>
+      <tr><td>Giữ regex chạy song song với LLM</td><td>Bỏ regex</td><td>Bước kiểm bằng code không thấy được thay đổi bị sót. Hai cách trích độc lập cho kết quả khác nhau là dấu hiệu để người duyệt xem lại.</td><td>Hàng chờ đầy vì regex báo sai</td></tr>
+      <tr><td>Chắc chắn huấn luyện LoRA</td><td>Chỉ huấn luyện khi regex không đủ</td><td>Với lượng văn bản này, xét riêng chi phí thì chưa cần. Vẫn làm vì dự án nhằm thực hành cả ba mảng dữ liệu, AI và cloud.</td><td>Không xin được hạn mức GPU</td></tr>
       <tr><td>Qwen3-4B</td><td>Qwen3.5</td><td>Trang <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-import-model.html">Custom Model Import</a> liệt kê Qwen3, không thấy Qwen3.5.</td><td>AWS thêm Qwen3.5</td></tr>
       <tr><td>Agent dùng model có sẵn trên Bedrock</td><td>Dùng luôn model LoRA</td><td>Qwen3 import vào không gọi được qua Converse API, và model nhỏ học một việc hẹp không hợp để suy luận nhiều bước.</td><td>Không dự kiến</td></tr>
       <tr><td>Aurora PostgreSQL</td><td>OpenSearch</td><td>Một nơi lo được cả khoảng ngày, tra theo mã và tìm theo vector. <a href="https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2-auto-pause.html">Tự dừng khi rảnh</a>, đổi lại lần gọi đầu chờ khoảng 15 giây, hoặc trên 30 giây nếu đã dừng quá một ngày.</td><td>Tìm kiếm chậm khi mở rộng lĩnh vực</td></tr>
@@ -466,7 +469,7 @@ WHERE provision_id = :id AND valid @&gt; CAST(:ngay AS date);</code></pre>
       <tr><td>Cụm kind ở máy</td><td>EKS chạy liên tục</td><td>Riêng phần điều khiển của <a href="https://aws.amazon.com/eks/pricing/">EKS</a> đã khoảng $72 mỗi tháng, gấp hơn ba lần ngân sách.</td><td>Cần chạy không nghỉ</td></tr>
       <tr><td>Repo cấu hình riêng</td><td>Để chung với code</td><td><a href="https://github.com/argoproj/argo-cd/blob/master/docs/user-guide/best_practices.md">Argo CD khuyên tách</a>: ghi phiên bản image mới không kích hoạt lại CI, và lịch sử chỉ còn những lần triển khai. Đổi lại, một thay đổi có thể cần hai pull request.</td><td>Không dự kiến</td></tr>
       <tr><td>Argo CD cho cụm, GitHub Actions cho Terraform</td><td>Một công cụ cho cả hai</td><td>Argo CD chỉ quản được thứ nằm trong Kubernetes. GitHub Actions thì không với tới được cụm ở máy nếu không mở cổng.</td><td>Không dự kiến</td></tr>
-      <tr><td>Import model bằng workflow riêng</td><td>Terraform</td><td>Tài liệu của provider AWS không có resource nào cho Custom Model Import. Chỉ cần tới nếu dùng LoRA. Phiên bản model ghi trong git, quay lui bằng cách revert.</td><td>Provider hỗ trợ</td></tr>
+      <tr><td>Import model bằng workflow riêng</td><td>Terraform</td><td>Tài liệu của provider AWS không có resource nào cho Custom Model Import. Chỉ cần tới nếu triển khai LoRA. Phiên bản model ghi trong git, quay lui bằng cách revert.</td><td>Provider hỗ trợ</td></tr>
       <tr><td>Vùng us-east-1</td><td>Singapore</td><td>Custom Model Import chỉ có ở bốn vùng, không vùng nào ở châu Á. Dữ liệu là văn bản công khai nên đặt ở Mỹ không vướng.</td><td>AWS mở thêm vùng</td></tr>
       <tr><td>Tải trang HTML của vbpl.vn</td><td>Gọi <code>/api/</code> của trang</td><td><a href="https://vbpl.vn/robots.txt">robots.txt</a> cho phép trang văn bản nhưng cấm <code>/api/</code> và <code>/Pages/</code>.</td><td>Có API công khai</td></tr>
       <tr><td>Pháp điển lấy từ <a href="https://huggingface.co/datasets/tmquan/phapdien-moj-gov-vn">bản chụp trên Hugging Face</a></td><td>Tự tải từ phapdien.moj.gov.vn</td><td>robots.txt của trang này cấm toàn bộ. Bản chụp ngày 21/07/2026 có giấy phép CC-BY-4.0 và chỉ dùng để đối chiếu.</td><td>Cần dữ liệu mới hơn</td></tr>
@@ -481,7 +484,7 @@ WHERE provision_id = :id AND valid @&gt; CAST(:ngay AS date);</code></pre>
     <tbody>
       <tr><td>vbpl.vn đổi giao diện</td><td>Số điều tách được trên mỗi văn bản tụt về 0</td><td>Dừng nạp và báo. HTML gốc đã lưu nên sửa bộ tách rồi chạy lại được.</td></tr>
       <tr><td>Model bịa ra một thay đổi</td><td>Câu dẫn chứng không có trong văn bản nguồn</td><td>Vào hàng chờ, không chạm tới kho phiên bản.</td></tr>
-      <tr><td>Model bỏ sót một thay đổi</td><td>Ngày hết hiệu lực trên vbpl.vn không khớp với lịch sử đã dựng; phần còn lại chỉ thấy khi kiểm mẫu hằng tuần</td><td>Thêm vào nhãn. Đây là lỗi khó thấy nhất của hệ thống.</td></tr>
+      <tr><td>Model bỏ sót một thay đổi</td><td>LLM và regex cho kết quả khác nhau; ngày hết hiệu lực trên vbpl.vn không khớp với lịch sử đã dựng; phần còn lại chỉ thấy khi kiểm mẫu hằng tuần</td><td>Thêm vào nhãn. Đây là lỗi khó thấy nhất của hệ thống.</td></tr>
       <tr><td>Cụm tắt vài ngày</td><td>Không có số đo mới, cam kết "kịp" bị vỡ</td><td>Bật lại thì Airflow chạy bù những ngày thiếu. Luồng hỏi đáp không bị ảnh hưởng.</td></tr>
       <tr><td>Một ngày bị chạy hai lần</td><td>Test đếm số dòng trước và sau</td><td>Ghi bằng <code>MERGE</code> nên kết quả không đổi.</td></tr>
       <tr><td>Hai thay đổi chồng ngày</td><td>Ràng buộc trong Aurora từ chối ghi</td><td>Giữ bản cũ, đưa cả hai vào hàng chờ.</td></tr>
@@ -494,31 +497,35 @@ WHERE provision_id = :id AND valid @&gt; CAST(:ngay AS date);</code></pre>
 
 <section id="chi-phi">
   <h2>Chi phí</h2>
-  <p>Nguyên tắc là không để cụm hay GPU nào chạy khi không có việc. Giá dưới đây đọc từ trang của AWS ngày 30/12/2026, vùng us-east-1; cột cuối là phép tính theo giả định ghi kèm.</p>
+  <p>Nguyên tắc là không để cụm hay GPU nào chạy khi không có việc. Giá dưới đây đọc từ trang của AWS ngày 30 và 31/12/2026, vùng us-east-1, riêng giá Claude đọc từ trang của Anthropic; cột cuối là phép tính theo giả định ghi kèm.</p>
   <div class="table"><table>
     <thead><tr><th>Thành phần</th><th>Đơn giá</th><th>Ước tính cho 30 ngày</th></tr></thead>
     <tbody>
       <tr><td>Cụm kind ở máy</td><td>Không tốn tiền cloud</td><td>$0</td></tr>
       <tr><td><a href="https://aws.amazon.com/eks/pricing/">EKS</a> khi trình diễn</td><td class="num">$0,10 mỗi giờ cho phần điều khiển, chưa tính máy chạy</td><td class="num">$0,40 cho một buổi 4 giờ; $72 nếu quên tắt cả tháng</td></tr>
-      <tr><td><a href="https://aws.amazon.com/bedrock/pricing/">Bedrock Custom Model Import</a>, nếu dùng LoRA</td><td class="num">$0,05718 mỗi phút cho một đơn vị model, tính theo cửa sổ 5 phút; $1,95 mỗi tháng để lưu</td><td class="num">Khoảng $10,5 cho mỗi đơn vị, nếu mỗi ngày chạy gọn trong một cửa sổ</td></tr>
+      <tr><td>Trích bằng <a href="https://platform.claude.com/docs/en/about-claude/pricing">Claude Haiku 5.5</a> trên Bedrock</td><td class="num">$0,10 vào và $0,50 ra cho mỗi 1 triệu token; giá theo vùng có thể cao hơn</td><td class="num">Khoảng $0,45 cho 150 văn bản, nếu mỗi văn bản tốn 20.000 token vào và 2.000 token ra</td></tr>
+      <tr><td>Trích bằng <a href="https://aws.amazon.com/bedrock/pricing/">Qwen3 Next 80B</a> trên Bedrock</td><td class="num">$0,15 vào và $1,20 ra cho mỗi 1 triệu token</td><td class="num">Khoảng $0,81 với cùng giả định</td></tr>
+      <tr><td><a href="https://aws.amazon.com/bedrock/pricing/">Bedrock Custom Model Import</a>, nếu triển khai LoRA</td><td class="num">$0,05718 mỗi phút cho một đơn vị model, tính theo cửa sổ 5 phút; $1,95 mỗi tháng để lưu</td><td class="num">Khoảng $10,5 cho mỗi đơn vị, nếu mỗi ngày chạy gọn trong một cửa sổ</td></tr>
       <tr><td><a href="https://aws.amazon.com/rds/aurora/pricing/">Aurora Serverless v2</a></td><td class="num">$0,12 mỗi ACU-giờ, bằng 0 khi dừng</td><td class="num">$3,6 nếu mỗi ngày bật 2 giờ ở mức 0,5 ACU, chưa tính lưu trữ</td></tr>
       <tr><td><a href="https://aws.amazon.com/bedrock/agentcore/pricing/">AgentCore Runtime</a></td><td class="num">$0,1276 mỗi vCPU-giờ và $0,0169 mỗi GB-giờ (ARM)</td><td>Theo lượng câu hỏi, chưa ước tính</td></tr>
       <tr><td>Huấn luyện trên SageMaker</td><td>Chưa có giá. <a href="https://docs.aws.amazon.com/sagemaker/latest/dg/model-managed-spot-training.html">Spot</a> giảm tới 90% so với giá thường</td><td>Chưa ước tính</td></tr>
       <tr><td>Endpoint GPU bật liên tục (không dùng)</td><td class="num">$1,52 mỗi giờ cho <code>ml.g5.2xlarge</code>, theo <a href="https://aws.amazon.com/sagemaker-ai/pricing/">ví dụ của AWS</a></td><td class="num">Khoảng $1.094, là lý do thiết kế tránh cách này</td></tr>
     </tbody>
   </table></div>
-  <p>Bảng chưa gồm token của model có sẵn, S3 và Athena.</p>
+  <p>Bảng chưa gồm token của agent hỏi đáp, S3 và Athena.</p>
 </section>
 
 <section id="lo-trinh">
   <h2>Lộ trình và điểm dừng</h2>
-  <p>Mỗi bước có một câu hỏi phải trả lời được trước khi đi tiếp. Bước 1 quyết định có dựng luồng model hay không; luồng dữ liệu được làm trong cả hai trường hợp.</p>
+  <p>Mỗi bước có một câu hỏi phải trả lời được trước khi đi tiếp. Bước 1 và 2 chạy song song, vì duyệt nhãn không cần cloud và dựng cloud không cần nhãn.</p>
   <ol class="steps">
-    <li><strong>Đo trước khi xây.</strong> Chọn một lĩnh vực, gán nhãn khoảng 300 văn bản, chạy regex và model gốc. Đi tiếp khi có điểm trên tập kiểm tra. Nếu regex đã đủ thì bỏ luồng model.</li>
-    <li><strong>Luồng dữ liệu đầu tiên.</strong> Cụm kind, Argo CD, Airflow, Terraform cho S3 và Athena, dbt, trích bằng regex. Đi tiếp khi ví dụ lương tối thiểu ở đầu trang cho đúng kết quả từ dữ liệu thật, và chạy lại một ngày không làm đổi kết quả.</li>
+    <li><strong>Nhãn và mốc regex.</strong> Gán và duyệt nhãn cho 60 văn bản <code>dev</code>, sửa regex trên đó. Đi tiếp khi mọi văn bản <code>dev</code> tách được đều có nhãn do người duyệt, và có điểm của regex.</li>
+    <li><strong>Lát cắt cloud đầu tiên.</strong> Cụm kind, Argo CD, Airflow và DAG <code>daily</code> đã chạy ở máy. Phần còn lại: Terraform cho S3 và Athena, đưa HTML gốc lên S3, ghi thay đổi vào bảng <code>change_events</code>, rồi dùng dbt dựng <code>provision_versions</code>. Đi tiếp khi ví dụ lương tối thiểu ở đầu trang cho đúng kết quả từ dữ liệu thật bằng một câu SQL, và chạy lại một ngày không làm đổi kết quả.</li>
+    <li><strong>Trích bằng LLM trên Bedrock.</strong> Chấm Claude Haiku 5.5 và Qwen3 Next 80B trên <code>dev</code>, so với regex. Nếu có model thắng regex thì nó trích chính, còn regex đối chiếu. Đi tiếp khi có điểm trên nhãn đã duyệt và chi phí thật cho mỗi 1.000 văn bản.</li>
+    <li><strong>Huấn luyện LoRA.</strong> Gán nhãn 240 văn bản <code>test</code>, chuẩn bị dữ liệu huấn luyện từ lĩnh vực khác, huấn luyện Qwen3-4B trên SageMaker, rồi chấm cả bốn ứng viên đúng một lần trên <code>test</code>. Đi tiếp khi có bảng so sánh trước và sau khi huấn luyện, kể cả khi LoRA thua.</li>
     <li><strong>Cam kết và diễn tập.</strong> Đo bốn cam kết, dựng bảng theo dõi và cảnh báo, làm bốn buổi diễn tập sự cố. Đi tiếp khi cả bốn lần cảnh báo đều tới trước người.</li>
     <li><strong>Hiệu năng.</strong> Nạp 10,5 triệu trích dẫn, đo trước và sau từng thay đổi. Đi tiếp khi có bảng kết quả, kể cả các thử nghiệm thất bại.</li>
-    <li><strong>Người dùng dữ liệu.</strong> Tool đọc, agent, trace và test chèn lệnh. LoRA chỉ vào ở đây nếu bước 1 cho thấy cần.</li>
+    <li><strong>Người dùng dữ liệu.</strong> Kho tra cứu trên Aurora, tool đọc, agent, trace và test chèn lệnh.</li>
   </ol>
 </section>
 
@@ -528,19 +535,21 @@ WHERE provision_id = :id AND valid @&gt; CAST(:ngay AS date);</code></pre>
     <li><strong>Văn bản cũ lấy từ đâu.</strong> Sitemap của vbpl.vn có 20.000 địa chỉ và không thấy Nghị định 74/2024 hay 38/2022. Cần thêm một nguồn chính thức cho lịch sử trước đó.</li>
     <li><strong>Điều khoản sử dụng của vbpl.vn.</strong> Mới đọc robots.txt, chưa đọc điều khoản.</li>
     <li><strong>Quan hệ giữa các văn bản.</strong> Mới xem HTML của ba trang. Trang có mục "Liên kết văn bản liên quan" nhưng nội dung mục đó không nằm trong HTML.</li>
-    <li><strong>Hạn mức GPU của tài khoản AWS.</strong> Chưa kiểm. Chỉ cần tới nếu dùng LoRA.</li>
+    <li><strong>Hạn mức GPU của tài khoản AWS.</strong> Chưa kiểm. Phải xin xong trước bước 4.</li>
     <li><strong>Máy có đủ sức khi thêm Prometheus không.</strong> Đã đo: cụm có Argo CD và Airflow dùng khoảng 2,4 GB lúc rảnh và 3 GB khi chạy một DAG nhỏ. Chưa đo với Prometheus và dữ liệu thật.</li>
     <li><strong>Nhật ký của task.</strong> Pod bị xóa khi task xong và nhật ký mất theo. Phải ghi nhật ký ra S3 trước khi chạy dữ liệu thật.</li>
     <li><strong>Cụm sống ở đâu về lâu dài.</strong> Máy cá nhân không bật cả ngày, nên cam kết 24 giờ chỉ giữ được vào những ngày máy bật. Một máy ảo nhỏ chạy k3s là phương án dự phòng, chưa tính giá.</li>
     <li><strong>Số đơn vị model mà Qwen3-4B cần trên Bedrock.</strong> AWS chỉ cho biết lúc import, nên chi phí ở trên tính cho một đơn vị.</li>
     <li><strong>Model embedding cho tiếng Việt.</strong> Chưa chọn; cột vector 1.024 chiều là giá trị tạm. Bedrock không nhận import model embedding, nên phải dùng loại có sẵn hoặc chạy riêng.</li>
-    <li><strong>Regex có thể đã đủ.</strong> Trên 12 văn bản đầu tiên nó đạt F1 0,965. Con số này lạc quan, vì regex được viết sau khi đọc chính các văn bản đó và nhãn chưa có người duyệt. Tập kiểm tra 240 văn bản mới trả lời được.</li>
-    <li><strong>Ngày hiệu lực trên vbpl.vn không luôn đúng.</strong> Với Thông tư 36/2021/TT-BLĐTBXH, trang ghi 01/01/2022 còn Điều 4 ghi 20/02/2022. Cần đọc thêm ngày từ điều cuối của văn bản và so hai nguồn.</li>
+    <li><strong>Regex kém trên văn bản mới.</strong> Trên 12 văn bản mà nó được viết dựa theo, F1 là 0,965. Trên 15 văn bản <code>dev</code> mới, F1 chỉ còn 0,378, chủ yếu do sót các câu cho văn bản cũ hết hiệu lực. Riêng Nghị định 145/2020 chiếm 13 trong 19 chỗ sót, và nhãn chưa có người duyệt, nên cả hai con số đều là tạm.</li>
+    <li><strong>Điểm của Claude có thể bị thiên vị.</strong> Nhãn nháp do một model Claude viết, nên chấm Claude bằng nhãn chưa duyệt sẽ có lợi cho nó.</li>
+    <li><strong>Văn bản không chia theo Điều.</strong> 10 trong 60 văn bản <code>dev</code> chưa tách được: chín văn bản từ 1978 đến 2007 không có Điều, một văn bản thiếu ngày ban hành.</li>
+    <li><strong>Dữ liệu trên vbpl.vn không luôn đúng.</strong> Với Thông tư 36/2021/TT-BLĐTBXH, trang ghi 01/01/2022 còn Điều 4 ghi 20/02/2022. Cần đọc thêm ngày từ điều cuối của văn bản và so hai nguồn. Nội dung cũng có thể sai: trang của Nghị quyết 89/2025/UBTVQH15 đăng nội dung của Nghị quyết 88/2025.</li>
   </ul>
 </section>
 
 <footer>
-  <p>Bản nháp ngày 30/12/2026. Đã có code cho bước 1 và DAG <code>daily</code> với năm bước đầu, lưu trên ổ đĩa trong cụm; mọi phần khác trong trang này là thiết kế. Mức lương và ngày hiệu lực của Nghị định <a href="https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-293-2025-nd-cp-quy-dinh-muc-luong-toi-thieu-doi-voi-nguoi-lao-dong-lam-viec-theo-hop-dong-lao-dong--183939">293/2025</a> và <a href="https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-399-2026-nd-cp-quy-dinh-muc-luong-toi-thieu-doi-voi-nguoi-lao-dong-lam-viec-theo-hop-dong-lao-dong--2c7794b0-f54c-11f1-b65c-ab10af4be466">399/2026</a> đọc từ vbpl.vn; ba nghị định trước đó lấy từ nguồn thứ cấp và chưa đối chiếu bản gốc.</p>
+  <p>Bản nháp ngày 30/12/2026, lộ trình cập nhật ngày 31/12/2026. Đã có code cho bước 1 và DAG <code>daily</code> với năm bước đầu, lưu trên ổ đĩa trong cụm; mọi phần khác trong trang này là thiết kế. Mức lương và ngày hiệu lực của Nghị định <a href="https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-293-2025-nd-cp-quy-dinh-muc-luong-toi-thieu-doi-voi-nguoi-lao-dong-lam-viec-theo-hop-dong-lao-dong--183939">293/2025</a> và <a href="https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-399-2026-nd-cp-quy-dinh-muc-luong-toi-thieu-doi-voi-nguoi-lao-dong-lam-viec-theo-hop-dong-lao-dong--2c7794b0-f54c-11f1-b65c-ab10af4be466">399/2026</a> đọc từ vbpl.vn; ba nghị định trước đó lấy từ nguồn thứ cấp và chưa đối chiếu bản gốc.</p>
 </footer>
 </main>
 
