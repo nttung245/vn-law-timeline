@@ -1,0 +1,83 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## What this is
+
+Answers "which provision of Vietnamese law was in force on day X?" by reading documents from vbpl.vn and extracting which provisions each document changes, and from when.
+
+The project is at step 1: measure whether regex (or an unmodified base model) already finds the changes well enough, before building anything else. `docs/kien-truc.html` is the full architecture, and most of it (S3, Iceberg, dbt, Aurora, the LoRA flow, the agent) is design, not code. What exists is the `vnlaw` package, the `vbpl_daily` DAG and the Terraform bootstrap. Read that page before adding a component: it records the chosen design, the rejected alternatives and the reasons.
+
+## Commands
+
+```bash
+uv sync
+uv run pytest
+uv run pytest tests/test_pipeline.py::test_running_a_day_twice_changes_nothing
+uv run ruff check . && uv run ruff format --check .
+
+# Extraction quality. Labels are still unreviewed drafts, hence the flag.
+uv run vnlaw score regex dev --mistakes --include-unreviewed
+
+# The whole DAG without Airflow. Makes real, slow requests to vbpl.vn.
+uv run vnlaw daily --root <scratch dir>
+
+# DAG check. Airflow is not in the dev environment, only in the image.
+docker build -t vnlaw . && docker run --rm -i vnlaw python - < tests/check_dags.py
+
+terraform fmt -check -recursive infra && terraform -chdir=infra/bootstrap validate
+```
+
+`score llm` needs `VNLAW_LLM_BASE_URL` and `VNLAW_LLM_MODEL` pointing at an OpenAI-style API (optional `VNLAW_LLM_API_KEY`).
+
+CI does not check F1. After touching `regex_baseline.py`, `refs.py`, `parse.py` or the LLM prompt, compare `score` on `dev` before and after.
+
+`score` reads the parsed JSON in `evals/changes/<set>/docs`, not HTML, so a parser change only shows up after `uv run vnlaw fetch dev` rewrites those files. Pages cached in `data/raw` are re-parsed offline; the rest of the sample is downloaded, so use `--limit` to stay within what is cached.
+
+## Architecture
+
+Two paths share the same parser, extractor and checks:
+
+- **Evaluation** (`cli.py`): `sample` → `fetch` → `draft` → hand labelling → `score`, on files in `evals/changes/{dev,test}`.
+- **Daily run** (`pipeline.py`): `find` → `fetch` → `parse` → `extract` → `check` → `reconcile`, on files under a data root (`VNLAW_DATA` in the cluster, `data/daily` locally). It always uses the regex extractor; the LLM extractor is reachable only through `score`.
+
+The types that connect everything:
+
+- `Document` (`documents.py`) is a flat list of `Paragraph`s, each carrying the ID of the provision it sits in. `quoted` marks new wording being inserted into another law. Extractors skip or trim quoted text, because an instruction-like phrase inside it is not an instruction of this document.
+- **Provision IDs** look like `dieu-15.khoan-7.diem-a`, and a change target is `128/2025/NĐ-CP#dieu-15.khoan-7`. Build each level with `documents.label()`: point "đ" becomes `diem-dd`, while the generic `fold()` would collide it with "d".
+- `ChangeEvent` (`changes/schema.py`) is one change. Extractors copy the date *rule* from the text (`same_as_source`, `on_date`, `days_after_issue`) and only `resolve_date()` turns it into a date, so date errors trace to one place.
+- `problems()` (`changes/check.py`) is the code-only gate. In the pipeline, an event with any problem goes to `review/` instead of `changes/`.
+- `score.py` counts a change as correct only when action, target and date all match.
+
+`regex_baseline.py` depends on nesting: each line leaves a `Context` (target document and provision) that its child lines inherit, since "a) Sửa đổi điểm b" only makes sense under "2. … khoản 2 Điều 7".
+
+### Pipeline invariants
+
+Each step runs in its own pod and communicates only through files. Rerunning a step or a whole day must give the same result, which relies on:
+
+- `found.json` is fixed once written for a day, and fetched pages are not fetched again;
+- `parse`, `extract` and `check` delete their own output and redo it;
+- published files and `state.json` (created by the first `find`) change only in `reconcile`, after every found document has an outcome (`LostDocuments` otherwise);
+- all writes go through `_write`/`_write_text`, which write a temporary file and rename it.
+
+A bad document is recorded under `errors/` and does not stop the batch. `SourceDown` and `SourceChanged` stop the run when the failures look like vbpl.vn itself is down or redesigned.
+
+The DAG file holds only schedule and order, generated from `pipeline.STEPS`, so steps are added or reordered there. `tests/check_dags.py` compares the two.
+
+### Deployment
+
+Package code must run on Python 3.12 (dev, CI) and 3.13 (the Airflow image).
+
+The cluster is configured in a second repository, [vn-law-timeline-gitops](https://github.com/nttung245/vn-law-timeline-gitops), normally checked out beside this one at `../vn-law-timeline-gitops`. Read its `README.md` before changing anything about how the DAG runs in the cluster.
+
+1. A merge to `main` here that touches the image's inputs pushes `ghcr.io/nttung245/vn-law-timeline:<short sha>`. The cluster does not change yet.
+2. Setting `defaultAirflowTag` in the GitOps repo's `apps/airflow/values.yaml` to that sha deploys it. Argo CD applies that repo's `main` automatically, so a merge there is a deployment, and a revert is the rollback.
+
+That same `values.yaml` sets what each step's pod gets: `VNLAW_DATA`, the data volume and the memory limit. A step that needs a new environment variable, secret or more memory needs a pull request in both repos. Cluster changes are made through git, never with `kubectl apply` or `helm install`.
+
+## Rules specific to this project
+
+- **vbpl.vn access** goes through `ingest/vbpl.py`, which enforces robots.txt and the 2-second delay. `/api/` is off limits. Tests use `httpx.MockTransport` or a fake `Site`, never the network.
+- **The `test` set is held out.** Tune regex and prompts on `dev` only; score `test` once tuning is finished, and do not tune from its mistakes.
+- **Gold labels are written by hand** from the source text, never pre-filled from extractor output, which would bias the evaluation. `reviewed: yes` records that a person checked the file, so leave that change to the user. Read `evals/changes/README.md` for the format and labelling conventions before editing a label.
+- **Language:** comments, docstrings, CLI output, error messages and docs are in Vietnamese; identifiers, test names and commit messages are in English.
