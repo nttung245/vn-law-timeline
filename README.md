@@ -3,10 +3,14 @@
 Trả lời câu hỏi "vào ngày X, điều luật nào đang có hiệu lực?" cho văn bản pháp luật Việt Nam.
 Bản kiến trúc đầy đủ nằm ở [`docs/kien-truc.html`](docs/kien-truc.html).
 
-## Đang ở bước 1: đo trước khi xây
+## Đang làm bước 1 và 2 song song
 
-Bước này trả lời một câu hỏi: regex và model gốc đã đủ để tìm ra điều khoản nào bị thay đổi
-chưa? Nếu đủ thì không cần fine-tune cho việc này.
+- **Bước 1:** gán và duyệt nhãn cho tập `dev`, sửa regex, để biết regex tìm ra điều khoản bị thay đổi
+  đúng tới đâu.
+- **Bước 2:** đưa luồng dữ liệu lên AWS: S3, bảng Iceberg trên Athena, dbt.
+
+Sau đó là trích bằng LLM trên Bedrock (bước 3) và huấn luyện LoRA (bước 4). Lộ trình đầy đủ nằm trong
+mục "Lộ trình và điểm dừng" của bản kiến trúc.
 
 | Thư mục | Chứa gì |
 |---|---|
