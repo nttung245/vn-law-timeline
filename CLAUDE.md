@@ -6,7 +6,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Answers "which provision of Vietnamese law was in force on day X?" by reading documents from vbpl.vn and extracting which provisions each document changes, and from when.
 
-The project is at step 1: measure whether regex (or an unmodified base model) already finds the changes well enough, before building anything else. `docs/kien-truc.html` is the full architecture, and most of it (S3, Iceberg, dbt, Aurora, the LoRA flow, the agent) is design, not code. What exists is the `vnlaw` package, the `vbpl_daily` DAG and the Terraform bootstrap. Read that page before adding a component: it records the chosen design, the rejected alternatives and the reasons.
+`docs/kien-truc.html` is the full architecture, and most of it (S3, Iceberg, dbt, Aurora, the Bedrock and LoRA flows, the agent) is design, not code. What exists is the `vnlaw` package, the `vbpl_daily` DAG and the Terraform bootstrap. Read that page before adding a component: it records the chosen design, the rejected alternatives and the reasons.
+
+Its roadmap (section `lo-trinh`) sets the order of work. Steps 1 and 2 are in progress side by side: labelling `dev` and fixing the regex baseline, and moving the data flow to AWS (S3, Iceberg tables on Athena, dbt). Step 3 extracts with an LLM called on Bedrock and keeps regex running as a cross-check. Step 4 fine-tunes Qwen3-4B with LoRA; the training happens even if a ready-made model is already good enough, and only deploying the result is conditional.
 
 ## Commands
 
@@ -78,6 +80,6 @@ That same `values.yaml` sets what each step's pod gets: `VNLAW_DATA`, the data v
 ## Rules specific to this project
 
 - **vbpl.vn access** goes through `ingest/vbpl.py`, which enforces robots.txt and the 2-second delay. `/api/` is off limits. Tests use `httpx.MockTransport` or a fake `Site`, never the network.
-- **The `test` set is held out.** Tune regex and prompts on `dev` only; score `test` once tuning is finished, and do not tune from its mistakes.
+- **The `test` set is held out.** Tune regex and prompts on `dev` only. `test` is scored once, at the end of step 4, for every candidate together, and nothing is tuned from its mistakes.
 - **Gold labels are written by hand** from the source text, never pre-filled from extractor output, which would bias the evaluation. `reviewed: yes` records that a person checked the file, so leave that change to the user. Read `evals/changes/README.md` for the format and labelling conventions before editing a label.
 - **Language:** comments, docstrings, CLI output, error messages and docs are in Vietnamese; identifiers, test names and commit messages are in English.
