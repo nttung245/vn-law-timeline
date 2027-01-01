@@ -2,6 +2,7 @@
 
 import pytest
 
+from vnlaw.changes.check import problems
 from vnlaw.changes.regex_baseline import extract
 
 
@@ -198,3 +199,114 @@ def test_transitional_rules_and_new_wording_are_not_changes(make_doc):
         "Điều 2. Hồ sơ đã nộp thì tiếp tục thực hiện theo Nghị định số 34/2025/NĐ-CP.",
     )
     assert changes(doc) == [("amend", "174/2024/NĐ-CP#dieu-41", "dieu-1")]
+
+
+def test_repealing_a_lettered_form_does_not_end_the_whole_circular(make_doc):  # 17/2026/TT-BTP
+    doc = make_doc(
+        "Điều 7. Thay thế một số cụm từ và một số biểu mẫu của Thông tư số 05/2025/TT-BTP như sau:",
+        "3. Thay thế Mẫu TP-CC-33 và Mẫu TP-CC-34 ban hành kèm theo Thông tư số 05/2025/TT-BTP "
+        "bằng Mẫu TP-CC-33-sđ và Mẫu TP-CC-34-sđ tại Phụ lục ban hành kèm theo Thông tư này.",
+        "Điều 8. Bãi bỏ các quy định có liên quan sau đây:",
+        "Bãi bỏ Mẫu TP-CC-35 ban hành kèm theo Thông tư số 05/2025/TT-BTP.",
+    )
+    assert changes(doc) == [
+        ("amend", "05/2025/TT-BTP#mau-tp-cc-33", "dieu-7.khoan-3"),
+        ("amend", "05/2025/TT-BTP#mau-tp-cc-34", "dieu-7.khoan-3"),
+        ("repeal", "05/2025/TT-BTP#mau-tp-cc-35", "dieu-8"),
+    ]
+
+
+def test_an_unreadable_part_goes_to_review_instead_of_ending_the_document(make_doc):
+    doc = make_doc(
+        "Điều 1. Hiệu lực thi hành",
+        "1. Bãi bỏ Danh mục vị trí việc làm ban hành kèm theo Thông tư số 1/2020/TT-BNV.",
+        "2. Bãi bỏ Thông tư số 2/2020/TT-BNV của Bộ trưởng Bộ Nội vụ và Thông tư số 3/2020/TT-BNV.",
+    )
+    assert changes(doc) == [
+        ("repeal", "1/2020/TT-BNV", "dieu-1.khoan-1"),
+        ("expire", "2/2020/TT-BNV", "dieu-1.khoan-2"),
+        ("expire", "3/2020/TT-BNV", "dieu-1.khoan-2"),
+    ]
+    assert problems(extract(doc)[0], doc) == ["mã điều khoản đích không hợp lệ: (trống)"]
+
+
+def test_a_chapter_title_switches_to_another_document(make_doc):  # 17/2026/TT-BTP, 18/2026/NĐ-CP
+    doc = make_doc(
+        "Điều 1. Sửa đổi, bổ sung một số điều của Thông tư số 05/2025/TT-BTP",
+        "1. Sửa đổi, bổ sung Điều 23 như sau:",
+        "Chương II",
+        "SỬA ĐỔI, BỔ SUNG MỘT SỐ ĐIỀU CỦA THÔNG TƯ SỐ 06/2025/TT-BTP NGÀY 15 THÁNG 5 NĂM 2025",
+        "Điều 9. Sửa đổi, bổ sung khoản 2 Điều 15 như sau:",
+        "Chương III",
+        "SỬA ĐỔI, BỔ SUNG CÁC NGHỊ ĐỊNH TRONG",
+        "LĨNH VỰC THI HÀNH ÁN DÂN SỰ",
+        "Điều 10. Sửa đổi, bổ sung Điều 9 Nghị định số 55/2019/NĐ-CP như sau:",
+        "Điều 11. Sửa đổi, bổ sung Điều 3 như sau:",
+    )
+    assert changes(doc) == [
+        ("amend", "05/2025/TT-BTP#dieu-23", "dieu-1.khoan-1"),
+        ("amend", "06/2025/TT-BTP#dieu-15.khoan-2", "dieu-9"),
+        ("amend", "55/2019/NĐ-CP#dieu-9", "dieu-10"),
+        # Điều 11 không nói sửa văn bản nào, nên không được đoán là thông tư ở chương trước.
+    ]
+
+
+@pytest.mark.parametrize(
+    ("line", "expected"),
+    [
+        (
+            "Sửa đổi, bổ sung khoản 8 Điều 25 được sửa đổi, bổ sung bởi khoản 1 Điều 2 "
+            "Thông tư số 18/2025/TT-BTC",
+            [("amend", "96/2020/TT-BTC#dieu-25.khoan-8")],
+        ),
+        (
+            "Bổ sung khoản 1a vào sau khoản 1 Điều 9a được bổ sung bởi khoản 2 Điều 1 "
+            "Thông tư số 68/2024/TT-BTC",
+            [("insert", "96/2020/TT-BTC#dieu-9a.khoan-1a")],
+        ),
+        (
+            "Bãi bỏ khoản 1 Điều 2 được sửa đổi bởi Thông tư số 18/2025/TT-BTC; khoản 3 Điều 5.",
+            [
+                ("repeal", "96/2020/TT-BTC#dieu-2.khoan-1"),
+                ("repeal", "96/2020/TT-BTC#dieu-5.khoan-3"),
+            ],
+        ),
+    ],
+)
+def test_the_document_that_amended_a_provision_before_is_not_the_target(make_doc, line, expected):
+    # 08/2026/TT-BTC
+    doc = make_doc("Điều 1. Sửa đổi một số điều của Thông tư số 96/2020/TT-BTC", f"1. {line}")
+    assert [c[:2] for c in changes(doc)] == expected
+
+
+def test_a_form_code_is_not_a_document_number(make_doc):  # 04/2026/TT-BNG
+    doc = make_doc(
+        "Điều 1. Sửa đổi một số điều của Thông tư số 01/2011/TT-BNG",
+        "1. Thay thế mẫu Đơn xin phép mang thi hài về chôn cất tại địa phương (Mẫu số 02/NG-LS)",
+    )
+    assert [c[:2] for c in changes(doc)] == [("amend", "01/2011/TT-BNG#mau-02")]
+
+
+@pytest.mark.parametrize(
+    ("line", "expected"),
+    [
+        (  # 119/2026/TT-BTC
+            "Bãi bỏ công thức tính “10 = 2 + 4 - 6” thuộc cột 10 mẫu Báo cáo các dự án (Mẫu B03-Q) "
+            "tại Phụ lục 4 ban hành kèm theo Thông tư số 109/2018/TT-BTC.",
+            ["109/2018/TT-BTC#phu-luc-4"],
+        ),
+        (  # 82/2026/TT-BCT
+            "Bãi bỏ các cụm từ sau: “(mã số 21.187)” tại điểm a khoản 1 Điều 10 của Thông tư số "
+            "02/2022/TT-BCT.",
+            ["02/2022/TT-BCT#dieu-10.khoan-1.diem-a"],
+        ),
+    ],
+)
+def test_removing_some_words_does_not_repeal_what_contains_them(make_doc, line, expected):
+    doc = make_doc("Điều 1. Hiệu lực thi hành", f"1. {line}")
+    assert [c[:2] for c in changes(doc)] == [("replace_text", t) for t in expected]
+
+
+def test_a_number_split_by_a_stray_space_is_read_whole(make_doc):  # 08/2026/TT-BTC
+    doc = make_doc("Điều 3. Thay thế Phụ lục XVII kèm theo Thông tư số 96/2020/TT- BTC.")
+    assert [c[:2] for c in changes(doc)] == [("amend", "96/2020/TT-BTC#phu-luc-xvii")]

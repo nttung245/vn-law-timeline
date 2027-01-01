@@ -18,9 +18,21 @@ from vnlaw.documents import DOC_NUMBER, Document, Paragraph
 _LABEL = re.compile(r"^(?:Điều\s+\d+[a-zđ]?\.|\d+[a-zđ]?[.)]|[a-zđ]{1,2}\d?[.)])\s*")
 _COMMAND = re.compile(r"^(Sửa đổi|Bổ sung|Thay thế|Thay cụm từ|Bãi bỏ|Hủy bỏ|Huỷ bỏ|Bỏ)\b")
 _QUOTED = re.compile(r"“[^”]*”|\"[^\"]*\"")
-_PHRASE = re.compile(r"\b(?:cụm từ|từ|chữ)\s*(?:“|\"|\x00)")
+_PHRASE = re.compile(
+    r"\b(?:cụm từ|từ|chữ|nội dung|quy định|công thức tính)(?: sau)?\s*:?\s*(?:“|\"|\x00)"
+)
+# "96/2020/TT- BTC": số hiệu bị gõ thừa dấu cách.
+_SPLIT_NUMBER = re.compile(r"(\b\d+/\d{4}/[A-ZĐ]+)\s*[-–]\s*(?=[A-ZĐ]{2})")
+# "Mẫu số 02/NG-LS" trông giống số hiệu văn bản.
+_FORM_CODE = re.compile(r"(?i:mẫu)(?: số)? \d+/\S+")
 _REPLACES = re.compile(r"\b(?:thay thế|bãi bỏ) (?=(?:các )?(?:Nghị định|Thông tư|Quyết định))")
 _DESCRIPTION = re.compile(r"\b(?:hướng dẫn|quy định|sửa đổi|về)\b")
+# "khoản 8 Điều 25 được sửa đổi bởi khoản 1 Điều 2 Thông tư số B": phần sau chỉ kể lịch sử.
+_HISTORY = re.compile(r"\b(?:đã )?được (?:sửa đổi|bổ sung|thay thế)\b")
+# Bãi bỏ một phần: "Danh mục … ban hành kèm theo Thông tư số ", "Phần B của Nghị định số ".
+_PART_OF = re.compile(r"\b(?:kèm theo|của|tại|trong)\b")
+# Tên chương, khi chương đó chuyển sang sửa một văn bản khác.
+_CHAPTER_TITLE = re.compile(r"^(?:SỬA ĐỔI|BỔ SUNG|THAY THẾ|BÃI BỎ)\b")
 _ENDS = re.compile(r"\bhết hiệu lực\b")
 # Dòng dẫn của một danh sách: "các Nghị định sau đây hết hiệu lực:", "…, bãi bỏ các văn bản sau:".
 _LIST_VERB = re.compile(r"\b(?:hết hiệu lực|bãi bỏ)\b", re.I)
@@ -59,6 +71,10 @@ def extract(doc: Document) -> list[ChangeEvent]:
     for p in doc.body:
         if p.quoted:
             continue
+        if p.kind == "content" and p.text.isupper() and _CHAPTER_TITLE.match(p.text):
+            # Không đọc được số hiệu thì để trống: bỏ sót còn hơn gán cho văn bản ở chương trước.
+            contexts = {"": Context(_amended_document(doc, p.text))}
+            continue
         parent = _nearest(contexts, p)
         found, context = _read(doc, p, parent)
         events += found
@@ -68,18 +84,19 @@ def extract(doc: Document) -> list[ChangeEvent]:
 
 
 def _read(doc: Document, p: Paragraph, parent: Context) -> tuple[list[ChangeEvent], Context]:
-    text = _LABEL.sub("", p.text)
+    text = _SPLIT_NUMBER.sub(r"\1-", _LABEL.sub("", p.text))
     # Xóa chữ trong ngoặc kép để không đọc nhầm điều khoản nằm trong lời văn mới.
     bare = _QUOTED.sub("\x00", text)
-    document = _amended_document(doc, bare) or parent.document
-
     command = _COMMAND.match(bare)
     if not command:
+        document = _amended_document(doc, bare) or parent.document
         expiring = bool(_LIST_VERB.search(bare)) and _heads_a_list(bare)
         return _expiries(doc, p, bare, parent.expiring), Context(document, parent.ref, expiring)
 
     head = re.split(r"\bnhư sau\b", bare)[0]
-    refs = [r.within(parent.ref) for r in _targets(head)]
+    current = ";".join(_HISTORY.split(part)[0] for part in head.split(";"))
+    document = _amended_document(doc, current) or parent.document
+    refs = [r.within(parent.ref) for r in _targets(current)]
     context = Context(document, refs[0] if refs else parent.ref)
     # "một số điều" sau số hiệu là tên của văn bản đích, không phải của dòng dẫn.
     if re.search(r"\bmột số\b", DOC_NUMBER.split(head)[0]) and not _PHRASE.search(head):
@@ -87,14 +104,27 @@ def _read(doc: Document, p: Paragraph, parent: Context) -> tuple[list[ChangeEven
 
     action = _action(head)
     if not refs and action is Action.REPEAL:
-        # Số hiệu sau "hướng dẫn", "quy định" chỉ mô tả văn bản bị bãi bỏ.
-        names = [_DESCRIPTION.split(part)[0] for part in head.split(";")]
-        numbers = _other_numbers(doc, ";".join(names))
         context = replace(context, expiring=_heads_a_list(bare))
-        return [_event(p, Action.EXPIRE, n) for n in numbers], context
+        return _repeals(doc, p, head), context
     if not document:
         return [], context
     return [_event(p, action, f"{document}#{r.id}") for r in refs if r.id], context
+
+
+def _repeals(doc: Document, p: Paragraph, head: str) -> list[ChangeEvent]:
+    """Lệnh bãi bỏ không nêu điều khoản nào đọc được.
+
+    Nếu câu nói tới một phần của văn bản thì để đích thiếu điều khoản. Bước kiểm sẽ đưa nó cho người
+    duyệt, thay vì cả văn bản bị coi là hết hiệu lực.
+    """
+    found: dict[str, Action] = {}
+    for part in head.split(";"):
+        # Số hiệu sau "hướng dẫn", "quy định" chỉ mô tả văn bản bị bãi bỏ.
+        names = _DESCRIPTION.split(part)[0]
+        partial = _PART_OF.search(DOC_NUMBER.split(names)[0])
+        for number in _other_numbers(doc, names):
+            found.setdefault(number, Action.REPEAL if partial else Action.EXPIRE)
+    return [_event(p, action, number) for number, action in found.items()]
 
 
 def _action(head: str) -> Action:
@@ -222,6 +252,7 @@ def _amended_document(doc: Document, text: str) -> str | None:
 
 
 def _other_numbers(doc: Document, text: str) -> list[str]:
+    text = _FORM_CODE.sub("", _SPLIT_NUMBER.sub(r"\1-", text))
     return [n for n in dict.fromkeys(DOC_NUMBER.findall(text)) if n != doc.number]
 
 
