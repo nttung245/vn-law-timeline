@@ -1,5 +1,6 @@
 # Một bucket cho cả kho dữ liệu:
 #   raw/             HTML gốc của vbpl.vn, không bao giờ sửa
+#   pipeline/        trí nhớ của pipeline và kết quả từng ngày, để cụm xóa đi dựng lại được
 #   warehouse/       dữ liệu của các bảng Iceberg
 #   athena-results/  kết quả truy vấn, tự xóa
 

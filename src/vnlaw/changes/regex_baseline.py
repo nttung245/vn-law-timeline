@@ -7,7 +7,10 @@ ngữ cảnh gồm văn bản đích và điều khoản cho các dòng bên tro
 
 import re
 from dataclasses import dataclass, replace
+from hashlib import sha256
+from pathlib import Path
 
+from vnlaw.changes import refs as refs_module
 from vnlaw.changes.refs import Ref, only_refs, parse_refs
 from vnlaw.changes.schema import Action, ChangeEvent
 from vnlaw.documents import DOC_NUMBER, Document, Paragraph
@@ -39,6 +42,15 @@ class Context:
     ref: Ref | None = None
     expiring: bool = False
     """Đúng khi đây là dòng dẫn của một danh sách văn bản hết hiệu lực."""
+
+
+def version() -> str:
+    """Tên kèm băm của chính code này, để biết một thay đổi do bản nào trích ra.
+
+    Không dùng mã commit: mỗi lần triển khai việc khác sẽ thành một "phiên bản" mới dù regex y hệt.
+    """
+    code = b"".join(Path(f).read_bytes() for f in (__file__, refs_module.__file__))
+    return f"regex@{sha256(code).hexdigest()[:7]}"
 
 
 def extract(doc: Document) -> list[ChangeEvent]:
