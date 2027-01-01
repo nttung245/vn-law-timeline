@@ -17,6 +17,7 @@ mục "Lộ trình và điểm dừng" của bản kiến trúc.
 | `src/vnlaw/ingest` | tải trang từ vbpl.vn, tách thành điều, khoản, điểm |
 | `src/vnlaw/changes` | định dạng một thay đổi, mốc regex, gọi model, kiểm bằng code, chấm điểm |
 | `src/vnlaw/pipeline.py` | sáu bước chạy hằng ngày, đọc và ghi trên ổ đĩa |
+| `src/vnlaw/lake.py` | đưa kết quả một ngày lên S3 và bảng Iceberg |
 | `dags/` | lịch và thứ tự cho Airflow, được đóng vào image cùng với code |
 | `evals/changes` | mẫu văn bản, bản đã tách, và nhãn viết tay |
 | `infra/bootstrap` | Terraform chạy một lần: nơi giữ state, quyền cho GitHub, cảnh báo chi phí |
@@ -63,6 +64,18 @@ uv run vnlaw daily            # kết quả ở data/daily
 
 Khi merge vào `main`, CI đẩy image lên `ghcr.io/nttung245/vn-law-timeline:<mã commit>`. Cụm chỉ đổi
 khi phiên bản trong [vn-law-timeline-gitops](https://github.com/nttung245/vn-law-timeline-gitops) đổi.
+
+## Nạp lên AWS
+
+Sau khi dựng [`infra/envs/dev`](infra/README.md) và đăng nhập bằng `aws login`:
+
+```bash
+uv run --extra lake vnlaw load --day 2026-12-31 --extractor regex@<mã commit> \
+  --bucket "$(terraform -chdir=infra/envs/dev output -raw data_bucket)"
+```
+
+HTML gốc vào `raw/` trên S3, thay đổi vào bảng `change_events`. Nạp lại một ngày không sinh dòng trùng.
+`--extractor` phải đúng phiên bản code đã trích ra dữ liệu, vì mỗi phiên bản giữ các dòng riêng.
 
 ## Nguồn dữ liệu
 

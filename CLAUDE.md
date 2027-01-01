@@ -54,6 +54,8 @@ The types that connect everything:
 
 `regex_baseline.py` depends on nesting: each line leaves a `Context` (target document and provision) that its child lines inherit, since "a) Sửa đổi điểm b" only makes sense under "2. … khoản 2 Điều 7".
 
+**Loading to AWS** (`lake.py`, `vnlaw load`) is run by hand for now, not by the DAG. It takes one reconciled day from a data root, copies the HTML to S3 and writes `change_events` with a single `MERGE` that also deletes changes a document no longer makes. Rows are keyed by document, extractor, action and target, so results of different extractor versions sit side by side: always filter on `extractor`. The unit tests fake AWS and do not check the SQL itself, so run a changed query against a temporary table (`Lake.table`) before loading real data.
+
 ### Pipeline invariants
 
 Each step runs in its own pod and communicates only through files. Rerunning a step or a whole day must give the same result, which relies on:

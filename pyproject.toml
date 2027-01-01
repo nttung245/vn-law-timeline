@@ -13,6 +13,10 @@ dependencies = [
   "selectolax>=1.0,<2",
 ]
 
+# Chỉ `vnlaw load` cần. Phần crt để dùng được phiên đăng nhập của `aws login`.
+[project.optional-dependencies]
+lake = ["boto3[crt]>=1.43,<2"]
+
 [project.scripts]
 vnlaw = "vnlaw.cli:main"
 
