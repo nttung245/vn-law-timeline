@@ -1,4 +1,4 @@
-"""Đưa kết quả của một ngày lên kho dữ liệu: HTML gốc vào S3, thay đổi vào bảng Iceberg.
+"""Đưa kết quả của một ngày lên kho dữ liệu: HTML gốc vào S3, văn bản và thay đổi vào bảng Iceberg.
 
 Nạp lại một ngày phải cho đúng kết quả cũ:
 
@@ -8,9 +8,11 @@ Nạp lại một ngày phải cho đúng kết quả cũ:
 - ghi xong thì đếm lại trên bảng, lệch thì báo lỗi.
 
 Mỗi bộ trích giữ các dòng riêng của mình, nên nạp kết quả của bản mới không xóa kết quả của bản cũ.
+Bảng `documents` thì mỗi văn bản một dòng. Cột `extractor` của nó cho biết đang dùng kết quả của bản
+nào, tức là bản được nạp sau cùng. Dòng này ghi sau khi đã đếm lại, nên nạp dở thì vẫn dùng bản cũ.
 
     raw/<mã>/<băm>.html          HTML gốc, cùng tên với file trên ổ đĩa
-    warehouse/change_events/     dữ liệu của bảng
+    warehouse/<bảng>/            dữ liệu của bảng
     athena-results/staging/      bản trung gian để MERGE, tự xóa cùng kết quả truy vấn
 
 `daily.py` dùng chung bucket này để giữ trí nhớ của pipeline trong `pipeline/`.
@@ -39,6 +41,8 @@ _DOCUMENT = {
     "issued": "date",
     "raw_key": "string",
 }
+# Do vbpl.vn công bố cho cả văn bản. Chỉ nằm ở bảng `documents`, khác với ngày của từng thay đổi.
+_IN_FORCE = {"effective_from": "date", "effective_to": "date"}
 _EVENT = {
     "source_provision": "string",
     "action": "string",
@@ -53,6 +57,7 @@ _EVENT = {
 }
 _KEY = ("document_id", "extractor", "action", "target")
 _CONTENT = [c for c in (*_DOCUMENT, *_EVENT) if c not in _KEY]
+_NOW = "CAST(current_timestamp AT TIME ZONE 'UTC' AS timestamp(6))"
 
 
 class Unfinished(Exception):
@@ -77,6 +82,7 @@ class Lake:
     database: str
     workgroup: str
     table: str = "change_events"
+    documents: str = "documents"
     sleep: Callable[[float], None] = time.sleep
 
     def query(self, sql: str) -> list[list[str | None]]:
@@ -167,6 +173,8 @@ def _documents(run: Run) -> Iterator[dict]:
             "url": doc.url,
             "issued": doc.issued.isoformat(),
             "raw_key": pages[doc_id]["raw"],
+            "effective_from": doc.effective_from and doc.effective_from.isoformat(),
+            "effective_to": doc.effective_to and doc.effective_to.isoformat(),
             "events": [
                 _event(event, doc, status)
                 for status, events in (
@@ -197,7 +205,8 @@ def _event(saved: dict, doc: Document, status: str) -> dict:
 
 
 def _merge(documents: list[dict], day: date, extractor: str, lake: Lake) -> None:
-    lake.query(_create_table(lake))
+    lake.query(_create_table(lake, lake.table, _DOCUMENT | _EVENT))
+    lake.query(_create_table(lake, lake.documents, _DOCUMENT | _IN_FORCE))
     if not documents:
         return
     load_id = uuid.uuid4().hex
@@ -211,29 +220,30 @@ def _merge(documents: list[dict], day: date, extractor: str, lake: Lake) -> None
             f"SELECT count(*) FROM {lake.table} WHERE extractor = '{extractor}' "
             f"AND document_id IN (SELECT document_id FROM {staging})"
         )
+        expected = sum(len(d["events"]) for d in documents)
+        if int(found[-1][0]) != expected:
+            raise LoadMismatch(f"bảng có {found[-1][0]} dòng, cần {expected}")
+        lake.query(_merge_documents_sql(lake.documents, staging, day, extractor))
     finally:
         lake.query(f"DROP TABLE {staging}")
-    expected = sum(len(d["events"]) for d in documents)
-    if int(found[-1][0]) != expected:
-        raise LoadMismatch(f"bảng có {found[-1][0]} dòng, cần {expected}")
 
 
-def _create_table(lake: Lake) -> str:
-    columns = _DOCUMENT | _EVENT | {"extractor": "string", "run_day": "date"}
-    columns |= {"recorded_at": "timestamp"}
+def _create_table(lake: Lake, name: str, columns: dict[str, str]) -> str:
+    columns = columns | {"extractor": "string", "run_day": "date", "recorded_at": "timestamp"}
     return (
-        f"CREATE TABLE IF NOT EXISTS {lake.table} ({_typed(columns)}) "
-        f"LOCATION 's3://{lake.bucket}/warehouse/{lake.table}/' "
+        f"CREATE TABLE IF NOT EXISTS {name} ({_typed(columns)}) "
+        f"LOCATION 's3://{lake.bucket}/warehouse/{name}/' "
         "TBLPROPERTIES ('table_type' = 'ICEBERG', 'format' = 'parquet')"
     )
 
 
 def _create_staging(name: str, location: str) -> str:
     # Ngày để dạng chữ ở bảng trung gian, rồi MERGE mới đổi sang kiểu ngày.
-    text = {c: "string" for c, kind in _DOCUMENT.items() if kind == "date"}
+    document = _DOCUMENT | _IN_FORCE
+    text = {c: "string" for c, kind in document.items() if kind == "date"}
     event = ",".join(f"{c}:{'string' if k == 'date' else k}" for c, k in _EVENT.items())
     return (
-        f"CREATE EXTERNAL TABLE {name} ({_typed(_DOCUMENT | text)}, "
+        f"CREATE EXTERNAL TABLE {name} ({_typed(document | text)}, "
         f"events array<struct<{event}>>) "
         f"ROW FORMAT SERDE 'org.openx.data.jsonserde.JsonSerDe' LOCATION '{location}'"
     )
@@ -248,8 +258,7 @@ def _merge_sql(table: str, staging: str, day: date, extractor: str) -> str:
         for c, kind in kinds.items()
     )
     columns = ", ".join(kinds)
-    now = "CAST(current_timestamp AT TIME ZONE 'UTC' AS timestamp(6))"
-    stamps = f"DATE '{day}', {now}"
+    stamps = f"DATE '{day}', {_NOW}"
     changed = " OR ".join(f"t.{c} IS DISTINCT FROM s.{c}" for c in _CONTENT)
     return f"""
 MERGE INTO {table} t
@@ -273,9 +282,27 @@ ON t.extractor = '{extractor}' AND t.document_id = s.document_id
   AND t.action = s.action AND t.target = s.target
 WHEN MATCHED AND s.gone THEN DELETE
 WHEN MATCHED AND ({changed}) THEN UPDATE SET
-  {", ".join(f"{c} = s.{c}" for c in _CONTENT)}, run_day = DATE '{day}', recorded_at = {now}
+  {", ".join(f"{c} = s.{c}" for c in _CONTENT)}, run_day = DATE '{day}', recorded_at = {_NOW}
 WHEN NOT MATCHED THEN INSERT ({columns}, extractor, run_day, recorded_at)
   VALUES ({", ".join(f"s.{c}" for c in kinds)}, '{extractor}', {stamps})
+"""
+
+
+def _merge_documents_sql(table: str, staging: str, day: date, extractor: str) -> str:
+    kinds = _DOCUMENT | _IN_FORCE
+    fresh = ", ".join(
+        f"CAST({c} AS date) AS {c}" if kind == "date" else c for c, kind in kinds.items()
+    )
+    columns = [*kinds, "extractor"]
+    content = [c for c in columns if c != "document_id"]
+    return f"""
+MERGE INTO {table} t
+USING (SELECT {fresh}, '{extractor}' AS extractor FROM {staging}) s
+ON t.document_id = s.document_id
+WHEN MATCHED AND ({" OR ".join(f"t.{c} IS DISTINCT FROM s.{c}" for c in content)}) THEN UPDATE SET
+  {", ".join(f"{c} = s.{c}" for c in content)}, run_day = DATE '{day}', recorded_at = {_NOW}
+WHEN NOT MATCHED THEN INSERT ({", ".join(columns)}, run_day, recorded_at)
+  VALUES ({", ".join(f"s.{c}" for c in columns)}, DATE '{day}', {_NOW})
 """
 
 

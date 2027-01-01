@@ -1,0 +1,51 @@
+version: 2
+
+models:
+  - name: current_changes
+    description: Các thay đổi đã đạt bước kiểm, cộng với ngày hết hiệu lực do vbpl.vn công bố.
+    columns:
+      - name: day
+        description: Ngày đầu tiên thay đổi có tác dụng.
+        data_tests: [not_null]
+      - name: action
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [amend, insert, replace_text, repeal, expire]
+
+  - name: provision_versions
+    description: >
+      Một dòng là một phiên bản của một điều khoản trong một khoảng ngày. Chỉ có điều khoản từng bị đổi, các
+      cấp chứa nó, và các văn bản đã tải. Không thấy dòng nào của một điều khoản nghĩa là chưa biết thay đổi
+      nào tới nó; có dòng nhưng không dòng nào chứa ngày cần tra nghĩa là ngày đó nó không có hiệu lực.
+    config:
+      contract: {enforced: true}
+    columns:
+      - name: provision_id
+        data_type: varchar
+        description: Ví dụ `121/2025/NĐ-CP#dieu-26`. Không có phần sau dấu `#` là cả văn bản.
+        data_tests: [not_null]
+      - name: document
+        data_type: varchar
+      - name: provision
+        data_type: varchar
+        description: Trống nếu là cả văn bản.
+      - name: valid_from
+        data_type: date
+        description: Ngày đầu có hiệu lực. Trống nếu chưa biết, vì chưa tải văn bản gốc.
+      - name: valid_to
+        data_type: date
+        description: Ngày đầu không còn là phiên bản này. Trống nếu chưa biết ngày kết thúc.
+      - name: started_by
+        data_type: array(varchar)
+        description: Các điều khoản tạo ra phiên bản này. Rỗng nếu là bản gốc.
+      - name: start_actions
+        data_type: array(varchar)
+      - name: ended_by
+        data_type: array(varchar)
+        description: Các điều khoản kết thúc phiên bản này, hoặc `vbpl.vn` nếu theo ngày trang đó công bố.
+      - name: end_actions
+        data_type: array(varchar)
+      - name: recorded_at
+        data_type: timestamp(6)
+        description: Lúc hệ thống biết tới thông tin muộn nhất trong dòng này, theo giờ UTC.

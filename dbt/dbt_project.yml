@@ -1,0 +1,14 @@
+name: vnlaw
+version: "1.0"
+config-version: 2
+profile: vnlaw
+
+model-paths: [models]
+test-paths: [tests]
+
+vars:
+  # Số hiệu của tỉnh. Lý do để ngoài nằm ở `current_changes`.
+  local_number: "-(UBND|HĐND)$"
+
+flags:
+  send_anonymous_usage_stats: false

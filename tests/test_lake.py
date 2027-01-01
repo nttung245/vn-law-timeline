@@ -96,6 +96,10 @@ def test_a_day_is_staged_with_resolved_dates_and_split_targets(tmp_path):
     )
     assert (event["status"], event["effective_from"]) == ("accepted", "2026-07-01")
     assert documents["a"]["raw_key"] in target.s3.objects
+    assert (documents["a"]["effective_from"], documents["a"]["effective_to"]) == (
+        "2026-07-01",
+        None,
+    )
 
 
 def test_events_waiting_for_review_keep_their_problems(tmp_path):
@@ -134,10 +138,13 @@ def test_an_unfinished_day_is_refused(tmp_path):
     assert not target.s3.objects and not target.athena.queries
 
 
-def test_a_wrong_row_count_is_reported(tmp_path):
+def test_a_wrong_row_count_is_reported_and_keeps_the_previous_extractor_in_use(tmp_path):
     run_day(tmp_path, Site(a=(DAY, page())))
+    target = warehouse(count=0)
     with pytest.raises(lake.LoadMismatch):
-        lake.load(tmp_path, DAY, warehouse(count=0))
+        lake.load(tmp_path, DAY, target)
+    assert not [q for q in target.athena.queries if q.startswith("MERGE INTO documents")]
+    assert target.athena.queries[-1].startswith("DROP TABLE staging_")
 
 
 def test_staging_is_dropped_even_when_the_merge_fails(tmp_path):
@@ -160,5 +167,7 @@ def test_rows_carry_the_version_that_extracted_them(tmp_path):
     run_day(tmp_path, Site(a=(DAY, page())))
     target = warehouse(count=1)
     lake.load(tmp_path, DAY, target, "regex@khac")
-    merge = next(q for q in target.athena.queries if q.startswith("MERGE"))
-    assert regex_baseline.version() in merge and "regex@khac" not in merge
+    merges = [q for q in target.athena.queries if q.startswith("MERGE")]
+    assert [m.split()[2] for m in merges] == ["change_events", "documents"]
+    for merge in merges:
+        assert regex_baseline.version() in merge and "regex@khac" not in merge

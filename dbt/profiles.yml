@@ -1,0 +1,16 @@
+# Không có bí mật nào: AWS đăng nhập theo cách mặc định của boto3, giống `vnlaw load`. Tên các biến cũng
+# là tên mà DAG dùng.
+vnlaw:
+  target: dev
+  outputs:
+    dev:
+      type: athena
+      database: awsdatacatalog
+      schema: "{{ env_var('VNLAW_DATABASE', 'vnlaw_dev') }}"
+      work_group: "{{ env_var('VNLAW_WORKGROUP', 'vn-law-timeline-dev') }}"
+      region_name: "{{ env_var('AWS_REGION', 'us-east-1') }}"
+      # Bảng phải nằm trong warehouse/. Mọi thứ trong athena-results/ tự xóa sau 7 ngày.
+      s3_staging_dir: "s3://{{ env_var('VNLAW_BUCKET') }}/athena-results/"
+      s3_data_dir: "s3://{{ env_var('VNLAW_BUCKET') }}/warehouse/"
+      s3_data_naming: table_unique
+      threads: 4

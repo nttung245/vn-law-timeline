@@ -22,6 +22,8 @@ vnlaw = "vnlaw.cli:main"
 
 [dependency-groups]
 dev = ["pytest>=8.4", "ruff>=0.12"]
+# Dựng bảng trên Athena từ thư mục dbt/. Phần crt để dùng được phiên đăng nhập của `aws login`.
+dbt = ["boto3[crt]>=1.43,<2", "dbt-athena>=1.11,<2", "dbt-core>=1.12,<2"]
 
 [build-system]
 requires = ["hatchling"]

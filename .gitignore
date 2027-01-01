@@ -8,6 +8,11 @@ __pycache__/
 data/
 runs/
 
+# dbt
+dbt/target/
+dbt/logs/
+dbt/.user.yml
+
 # Terraform
 .terraform/
 *.tfstate
