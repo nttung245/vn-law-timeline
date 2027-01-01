@@ -6,9 +6,9 @@ ngữ cảnh gồm văn bản đích và điều khoản cho các dòng bên tro
 """
 
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
-from vnlaw.changes.refs import Ref, parse_refs
+from vnlaw.changes.refs import Ref, only_refs, parse_refs
 from vnlaw.changes.schema import Action, ChangeEvent
 from vnlaw.documents import DOC_NUMBER, Document, Paragraph
 
@@ -16,8 +16,20 @@ _LABEL = re.compile(r"^(?:Điều\s+\d+[a-zđ]?\.|\d+[a-zđ]?[.)]|[a-zđ]{1,2}\d
 _COMMAND = re.compile(r"^(Sửa đổi|Bổ sung|Thay thế|Thay cụm từ|Bãi bỏ|Hủy bỏ|Huỷ bỏ|Bỏ)\b")
 _QUOTED = re.compile(r"“[^”]*”|\"[^\"]*\"")
 _PHRASE = re.compile(r"\b(?:cụm từ|từ|chữ)\s*(?:“|\"|\x00)")
-_REPLACES = re.compile(r"\bthay thế (?=(?:các )?(?:Nghị định|Thông tư|Quyết định))")
+_REPLACES = re.compile(r"\b(?:thay thế|bãi bỏ) (?=(?:các )?(?:Nghị định|Thông tư|Quyết định))")
 _DESCRIPTION = re.compile(r"\b(?:hướng dẫn|quy định|sửa đổi|về)\b")
+_ENDS = re.compile(r"\bhết hiệu lực\b")
+# Dòng dẫn của một danh sách: "các Nghị định sau đây hết hiệu lực:", "…, bãi bỏ các văn bản sau:".
+_LIST_VERB = re.compile(r"\b(?:hết hiệu lực|bãi bỏ)\b", re.I)
+_LIST_HEAD = re.compile(r"\bsau đây\b|:\s*$")
+# Phần đứng trước số hiệu khi gọi tên một văn bản: "khoản 2 Điều 43 của Nghị định số ".
+_NAME = re.compile(
+    r"^\s*(?:-\s*)?(?:[Cc]ác\s+)?(?P<refs>.*?)\s*(?:\bcủa\s+)?"
+    r"(?:Bộ luật|Luật|Pháp lệnh|Nghị quyết|Nghị định|Thông tư|Quyết định|Chỉ thị)\b"
+    r"(?P<rest>[^;,]*)$"
+)
+_JOINED = re.compile(r",\s|\bvà\s(?:bãi bỏ\s)?")
+_DAY = re.compile(r"ngày \d+(?:/\d+/\d+| tháng \d+ năm \d+)")
 _NAMED_LAW = re.compile(r"\bcủa ((?:Bộ luật|Luật|Pháp lệnh) [^“”\"\d]+?)\s*(?:$|như sau|số )")
 
 
@@ -25,6 +37,8 @@ _NAMED_LAW = re.compile(r"\bcủa ((?:Bộ luật|Luật|Pháp lệnh) [^“”\
 class Context:
     document: str | None = None
     ref: Ref | None = None
+    expiring: bool = False
+    """Đúng khi đây là dòng dẫn của một danh sách văn bản hết hiệu lực."""
 
 
 def extract(doc: Document) -> list[ChangeEvent]:
@@ -49,7 +63,8 @@ def _read(doc: Document, p: Paragraph, parent: Context) -> tuple[list[ChangeEven
 
     command = _COMMAND.match(bare)
     if not command:
-        return _expiries(doc, p, bare), Context(document, parent.ref)
+        expiring = bool(_LIST_VERB.search(bare)) and _heads_a_list(bare)
+        return _expiries(doc, p, bare, parent.expiring), Context(document, parent.ref, expiring)
 
     head = re.split(r"\bnhư sau\b", bare)[0]
     refs = [r.within(parent.ref) for r in _targets(head)]
@@ -63,6 +78,7 @@ def _read(doc: Document, p: Paragraph, parent: Context) -> tuple[list[ChangeEven
         # Số hiệu sau "hướng dẫn", "quy định" chỉ mô tả văn bản bị bãi bỏ.
         names = [_DESCRIPTION.split(part)[0] for part in head.split(";")]
         numbers = _other_numbers(doc, ";".join(names))
+        context = replace(context, expiring=_heads_a_list(bare))
         return [_event(p, Action.EXPIRE, n) for n in numbers], context
     if not document:
         return [], context
@@ -89,29 +105,96 @@ def _targets(head: str) -> list[Ref]:
     return parse_refs(re.split(r"\bbằng\b", head, maxsplit=1)[0])
 
 
-def _expiries(doc: Document, p: Paragraph, bare: str) -> list[ChangeEvent]:
-    """Câu cho văn bản cũ hết hiệu lực, thường ở điều cuối cùng."""
-    events = []
-    for sentence in re.split(r"(?<=[.;])\s+", bare):
-        ending = re.search(r"\bhết hiệu lực\b", sentence)
-        replacing = _REPLACES.search(sentence)
-        if ending:
-            scope = sentence[: ending.start()]
-        elif replacing:
-            scope = sentence[replacing.end() :]
-        else:
-            continue
-        # Điều khoản đứng ngay trước số hiệu nào thì thuộc văn bản đó.
-        before = 0
-        for number in DOC_NUMBER.finditer(scope):
-            ids = [r.id for r in parse_refs(scope[before : number.start()]) if r.id]
-            before = number.end()
-            if number[0] == doc.number:
+def _heads_a_list(bare: str) -> bool:
+    return bool(_LIST_HEAD.search(bare)) and not DOC_NUMBER.search(bare)
+
+
+def _expiries(doc: Document, p: Paragraph, bare: str, listed: bool) -> list[ChangeEvent]:
+    """Câu cho văn bản cũ hết hiệu lực, thường ở điều cuối cùng.
+
+    `listed` đúng khi dòng dẫn bên trên đã nói "sau đây hết hiệu lực", nên dòng này chỉ còn tên.
+    """
+    found: list[tuple[str, list[str]]] = []
+    for sentence in re.split(r"(?<=\.)\s+", bare):
+        # "A; B; C hết hiệu lực": A và B chờ tới khi thấy động từ ở cuối.
+        # "thay thế A; B; C": động từ ở đầu, các tên theo sau dùng chung.
+        waiting: list[str] = []
+        taking = listed
+        for part in sentence.split(";"):
+            ending, replacing = _ENDS.search(part), _REPLACES.search(part)
+            if ending:
+                scopes, waiting = [*waiting, part[: ending.start()]], []
+            elif replacing:
+                scopes, taking = [part[replacing.end() :]], True
+            elif not _starts_with_a_name(part):
+                waiting, taking = [], listed
                 continue
-            events += [_event(p, Action.REPEAL, f"{number[0]}#{i}") for i in ids] or [
-                _event(p, Action.EXPIRE, number[0])
-            ]
-    return events
+            elif taking:
+                scopes = [part]
+            else:
+                waiting.append(part)
+                continue
+            found += [name for scope in scopes for name in _names(scope)]
+    return [
+        event
+        for number, ids in found
+        if number != doc.number
+        for event in (
+            [_event(p, Action.REPEAL, f"{number}#{i}") for i in ids]
+            or [_event(p, Action.EXPIRE, number)]
+        )
+    ]
+
+
+def _names(scope: str) -> list[tuple[str, list[str]]]:
+    """Các văn bản được gọi tên trong một phần câu, kèm điều khoản nếu chỉ nói tới một phần.
+
+    Số hiệu nằm trong tên của văn bản khác thì bỏ: "Thông tư số A hướng dẫn Nghị định số B" chỉ
+    gọi tên A.
+    """
+    out: list[tuple[str, list[str]]] = []
+    before, inside = 0, False  # inside: số hiệu vừa qua nằm trong tên của văn bản khác
+    for number in DOC_NUMBER.finditer(scope):
+        between = scope[before : number.start()]
+        lead = _next_name(between, inside) if out else between
+        before, inside = number.end(), lead is None
+        if lead is not None:
+            out.append((number[0], [r.id for r in parse_refs(lead) if r.id]))
+    return out
+
+
+def _next_name(between: str, inside: bool) -> str | None:
+    """Phần đứng trước số hiệu kế tiếp, nếu nó mở đầu một tên mới chứ không thuộc tên cũ."""
+    for joint in _JOINED.finditer(between):
+        described, lead = between[: joint.start()], between[joint.end() :]
+        if not _is_name(lead):
+            continue
+        if inside:
+            # "A được sửa đổi theo Luật số B, Luật số C": C đứng ngay sau B nên cùng nằm trong tên
+            # của A. Có lời mô tả xen giữa, hoặc gọi hẳn tên luật, thì mới là văn bản khác.
+            if lead.strip() == "Luật số":
+                return None
+            named_law = lead.startswith(("Luật", "Bộ luật", "Pháp lệnh"))
+            words = re.search(r"[^\W\d_]|\)", _DAY.sub("", described))
+            return lead if named_law or words else None
+        # "quy định chi tiết khoản 3 Điều 37 và Điều 39 của Luật số B" vẫn đang mô tả văn bản A.
+        return None if parse_refs(described) and parse_refs(lead) else lead
+    return None
+
+
+def _starts_with_a_name(part: str) -> bool:
+    number = DOC_NUMBER.search(part)
+    return bool(number) and _is_name(part[: number.start()])
+
+
+def _is_name(lead: str) -> bool:
+    name = _NAME.match(lead)
+    return (
+        bool(name)
+        and only_refs(name["refs"])
+        and not _DESCRIPTION.search(name["rest"])
+        and "của" not in name["rest"].split()
+    )
 
 
 def _amended_document(doc: Document, text: str) -> str | None:

@@ -82,6 +82,11 @@ def parse_refs(text: str) -> list[Ref]:
     return out + waiting + [Ref(diem=p) for p in points]
 
 
+def only_refs(text: str) -> bool:
+    """Đúng khi đoạn chữ chỉ gồm các điều khoản và từ nối, hoặc rỗng."""
+    return not re.sub(r"[\s,]|\bvà\b", "", _TOKEN.sub("", text))
+
+
 def _values(level: str, token: str) -> list[str]:
     word, value = _LEVELS[level]
     return re.findall(rf"(?<!\w)(?:{value})(?!\w)", re.sub(rf"^{word}\s+", "", token))
