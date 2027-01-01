@@ -3,7 +3,8 @@
 | Thư mục | Chứa gì |
 |---|---|
 | `bootstrap/` | chạy một lần: nơi giữ state, quyền cho GitHub, cảnh báo chi phí |
-| `envs/dev/` | kho dữ liệu: bucket S3, database Glue, workgroup Athena |
+| `envs/dev/` | kho dữ liệu: bucket S3, database Glue, workgroup Athena, và danh tính AWS cho Airflow |
+| `cluster-cert.sh` | cấp chứng chỉ để Airflow trong cụm đăng nhập AWS |
 
 ## Chạy bootstrap
 
@@ -48,3 +49,15 @@ terraform apply dev.tfplan
 Terraform không tạo bảng. Pipeline và dbt tự tạo bảng của mình trong database `vnlaw_dev`.
 
 Bucket dữ liệu có `prevent_destroy`, nên `terraform destroy` sẽ báo lỗi và không xóa gì. Đây là chủ ý.
+
+## Danh tính AWS cho cụm
+
+Cụm kind nằm ngoài AWS nên Airflow đăng nhập bằng chứng chỉ, qua IAM Roles Anywhere. AWS chỉ giữ phần
+công khai của nơi cấp (`envs/dev/cluster-ca.pem`). Khóa bí mật nằm ở `~/.config/vn-law-timeline`, không
+vào git và không vào state.
+
+- **Dựng lần đầu:** `./cluster-cert.sh`, apply `envs/dev`, chạy lại `./cluster-cert.sh`, rồi chạy
+  `bootstrap/up.sh` ở repo gitops.
+- **Gia hạn mỗi năm:** xóa `~/.config/vn-law-timeline/airflow.pem`, chạy lại hai script.
+- **Lộ khóa:** đặt `enabled = false` cho trust anchor trong `envs/dev/cluster.tf` rồi apply. Không ai xin
+  được quyền mới nữa; quyền đã cấp tự hết sau tối đa một giờ.
