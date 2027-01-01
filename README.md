@@ -19,6 +19,7 @@ mục "Lộ trình và điểm dừng" của bản kiến trúc.
 | `src/vnlaw/pipeline.py` | sáu bước chạy hằng ngày, đọc và ghi trên ổ đĩa |
 | `src/vnlaw/lake.py` | đưa kết quả một ngày lên S3 và bảng Iceberg |
 | `src/vnlaw/daily.py` | một lượt chạy trọn vẹn: kéo trí nhớ từ S3, chạy sáu bước, đẩy kết quả lên |
+| `dbt/` | SQL dựng lịch sử từng điều khoản từ các thay đổi đã nạp |
 | `dags/` | lịch và thứ tự cho Airflow, được đóng vào image cùng với code |
 | `evals/changes` | mẫu văn bản, bản đã tách, và nhãn viết tay |
 | `infra/bootstrap` | Terraform chạy một lần: nơi giữ state, quyền cho GitHub, cảnh báo chi phí |
@@ -86,10 +87,41 @@ uv run --extra lake vnlaw daily
 Có ba biến này thì bước đầu và bước cuối của lượt chạy dùng AWS, không có thì mọi thứ chỉ nằm trên ổ
 đĩa. Muốn nạp riêng một ngày đã chạy xong thì dùng `vnlaw load --day <ngày> --bucket <bucket>`.
 
-HTML gốc vào `raw/` trên S3, thay đổi vào bảng `change_events`, trí nhớ của pipeline vào `pipeline/`.
+HTML gốc vào `raw/` trên S3, văn bản và thay đổi vào hai bảng `documents` và `change_events`, trí nhớ
+của pipeline vào `pipeline/`.
 Nhờ vậy xóa cụm rồi dựng lại vẫn chạy tiếp được. Nạp lại một ngày không sinh dòng trùng.
 
 Mỗi phiên bản regex giữ các dòng riêng trong `change_events`, nên khi truy vấn phải lọc theo `extractor`.
+View `current_changes` ở dưới đã lọc sẵn.
+
+## Tra một điều khoản theo ngày
+
+dbt đổi các thay đổi thành bảng `provision_versions`: mỗi dòng là một điều khoản trong một khoảng ngày. Hiện
+phải dựng bằng tay sau khi nạp, DAG chưa làm việc này:
+
+```bash
+export VNLAW_BUCKET="$(terraform -chdir=infra/envs/dev output -raw data_bucket)"
+uv run --group dbt dbt build --project-dir dbt --profiles-dir dbt
+```
+
+Lệnh này chạy cả test, mất khoảng hai phút. Thêm `--exclude-resource-type unit_test` khi SQL không đổi.
+
+Điều 26 của Nghị định 121/2025 vào ngày 1/6/2026:
+
+```sql
+SELECT valid_from, valid_to, started_by, ended_by
+FROM provision_versions
+WHERE provision_id = '121/2025/NĐ-CP#dieu-26'
+  AND coalesce(valid_from, DATE '0001-01-01') <= DATE '2026-06-01'
+  AND coalesce(valid_to, DATE '9999-12-31') > DATE '2026-06-01'
+```
+
+- Có một dòng: điều khoản có hiệu lực, và `started_by` cho biết văn bản nào sửa nó gần nhất.
+- Không có dòng nào, nhưng bỏ điều kiện ngày thì có: ngày đó điều khoản không có hiệu lực.
+- Bỏ điều kiện ngày vẫn không có: chưa biết thay đổi nào tới điều khoản này.
+
+Bảng chưa có lời văn của từng phiên bản, chưa gồm văn bản của tỉnh, và chỉ biết những thay đổi nằm trong
+các văn bản đã tải.
 
 ## Nguồn dữ liệu
 

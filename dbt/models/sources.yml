@@ -1,0 +1,29 @@
+version: 2
+
+sources:
+  - name: lake
+    description: Hai bảng do `vnlaw.lake` ghi mỗi khi nạp một ngày.
+    schema: "{{ target.schema }}"
+    tables:
+      - name: change_events
+        description: Một dòng là một thay đổi do một phiên bản bộ trích tìm ra.
+        columns:
+          - name: document_id
+            data_tests:
+              # Thiếu ở `documents` thì mọi thay đổi của văn bản đó lặng lẽ biến mất khỏi các bảng sau.
+              - relationships:
+                  arguments:
+                    to: source('lake', 'documents')
+                    field: document_id
+      - name: documents
+        description: Một dòng là một văn bản, kèm ngày hiệu lực do vbpl.vn công bố.
+        columns:
+          - name: document_id
+            data_tests: [not_null, unique]
+          - name: source_document
+            description: Số hiệu. Không dùng làm khóa được với văn bản của tỉnh, xem `current_changes`.
+            data_tests:
+              - not_null
+              - unique:
+                  config:
+                    where: "not regexp_like(source_document, '{{ var('local_number') }}')"

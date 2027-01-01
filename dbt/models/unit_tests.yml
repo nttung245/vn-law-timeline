@@ -1,0 +1,116 @@
+# Mỗi test là một quy tắc của `provision_versions`. Chạy trên Athena bằng dữ liệu giả, không đọc bảng thật.
+version: 2
+
+unit_tests:
+  - name: each_change_closes_one_version_and_opens_the_next
+    model: provision_versions
+    given:
+      - input: ref('current_changes')
+        rows:
+          - {document: A, provision: dieu-26, action: replace_text, day: 2026-01-15, source: B#dieu-1}
+          - {document: A, provision: dieu-26, action: repeal, day: 2027-01-01, source: C#dieu-2}
+      - input: source('lake', 'documents')
+        rows:
+          - {source_document: A, effective_from: 2025-07-01}
+    expect:
+      rows:
+        # Cả văn bản có phiên bản mới mỗi khi một điều bên trong đổi, và không hết hiệu lực theo điều đó.
+        - {provision_id: A, valid_from: 2025-07-01, valid_to: 2026-01-15}
+        - {provision_id: A, valid_from: 2026-01-15, valid_to: 2027-01-01}
+        - {provision_id: A, valid_from: 2027-01-01, valid_to: null}
+        - {provision_id: A#dieu-26, valid_from: 2025-07-01, valid_to: 2026-01-15}
+        - {provision_id: A#dieu-26, valid_from: 2026-01-15, valid_to: 2027-01-01}
+
+  - name: the_start_is_unknown_without_the_original_document
+    model: provision_versions
+    given:
+      - input: ref('current_changes')
+        rows:
+          - {document: A, provision: '', action: expire, day: 2026-01-01, source: B#dieu-1}
+      - input: source('lake', 'documents')
+        rows: []
+    expect:
+      rows:
+        - {provision_id: A, valid_from: null, valid_to: 2026-01-01}
+
+  - name: an_inserted_provision_has_no_version_before_it_was_added
+    model: provision_versions
+    given:
+      - input: ref('current_changes')
+        rows:
+          - {document: A, provision: dieu-5a, action: insert, day: 2026-01-01, source: B#dieu-1}
+          - {document: A, provision: dieu-5a.khoan-1, action: amend, day: 2026-06-01, source: C#dieu-1}
+      - input: source('lake', 'documents')
+        rows: []
+    expect:
+      rows:
+        - {provision_id: A, valid_from: null, valid_to: 2026-01-01}
+        - {provision_id: A, valid_from: 2026-01-01, valid_to: 2026-06-01}
+        - {provision_id: A, valid_from: 2026-06-01, valid_to: null}
+        - {provision_id: A#dieu-5a, valid_from: 2026-01-01, valid_to: 2026-06-01}
+        - {provision_id: A#dieu-5a, valid_from: 2026-06-01, valid_to: null}
+        # Khoản 1 có từ lúc cả điều được thêm vào.
+        - {provision_id: A#dieu-5a.khoan-1, valid_from: 2026-01-01, valid_to: 2026-06-01}
+        - {provision_id: A#dieu-5a.khoan-1, valid_from: 2026-06-01, valid_to: null}
+
+  - name: repealing_an_article_ends_its_clauses_but_not_its_neighbours
+    model: provision_versions
+    given:
+      - input: ref('current_changes')
+        rows:
+          - {document: A, provision: dieu-1, action: repeal, day: 2026-06-01, source: C#dieu-1}
+          - {document: A, provision: dieu-1.khoan-2, action: amend, day: 2026-01-01, source: B#dieu-1}
+          # Cùng bắt đầu bằng "dieu-1" nhưng là điều khác.
+          - {document: A, provision: dieu-10, action: amend, day: 2026-01-01, source: B#dieu-2}
+      - input: source('lake', 'documents')
+        rows:
+          - {source_document: A, effective_from: 2025-01-01}
+    expect:
+      rows:
+        - {provision_id: A, valid_from: 2025-01-01, valid_to: 2026-01-01}
+        - {provision_id: A, valid_from: 2026-01-01, valid_to: 2026-06-01}
+        - {provision_id: A, valid_from: 2026-06-01, valid_to: null}
+        - {provision_id: A#dieu-1, valid_from: 2025-01-01, valid_to: 2026-01-01}
+        - {provision_id: A#dieu-1, valid_from: 2026-01-01, valid_to: 2026-06-01}
+        - {provision_id: A#dieu-1.khoan-2, valid_from: 2025-01-01, valid_to: 2026-01-01}
+        - {provision_id: A#dieu-1.khoan-2, valid_from: 2026-01-01, valid_to: 2026-06-01}
+        - {provision_id: A#dieu-10, valid_from: 2025-01-01, valid_to: 2026-01-01}
+        - {provision_id: A#dieu-10, valid_from: 2026-01-01, valid_to: null}
+
+  - name: nothing_outlives_its_document_and_only_an_insertion_brings_a_provision_back
+    model: provision_versions
+    given:
+      - input: ref('current_changes')
+        rows:
+          # Sửa đúng ngày cả văn bản hết hiệu lực thì không có phiên bản mới.
+          - {document: A, provision: dieu-1, action: amend, day: 2026-06-01, source: B#dieu-1}
+          - {document: A, provision: '', action: expire, day: 2026-06-01, source: C#dieu-1}
+          - {document: D, provision: dieu-1, action: repeal, day: 2026-01-01, source: E#dieu-1}
+          - {document: D, provision: dieu-1, action: amend, day: 2026-02-01, source: F#dieu-1}
+          - {document: D, provision: dieu-1, action: insert, day: 2026-03-01, source: G#dieu-1}
+      - input: source('lake', 'documents')
+        rows: []
+    expect:
+      rows:
+        - {provision_id: A, valid_from: null, valid_to: 2026-06-01}
+        - {provision_id: A#dieu-1, valid_from: null, valid_to: 2026-06-01}
+        - {provision_id: D, valid_from: null, valid_to: 2026-01-01}
+        - {provision_id: D, valid_from: 2026-01-01, valid_to: 2026-02-01}
+        - {provision_id: D, valid_from: 2026-02-01, valid_to: 2026-03-01}
+        - {provision_id: D, valid_from: 2026-03-01, valid_to: null}
+        - {provision_id: D#dieu-1, valid_from: null, valid_to: 2026-01-01}
+        - {provision_id: D#dieu-1, valid_from: 2026-03-01, valid_to: null}
+
+  - name: a_change_made_before_the_document_took_effect_starts_with_the_document
+    model: provision_versions
+    given:
+      - input: ref('current_changes')
+        rows:
+          - {document: A, provision: dieu-1, action: amend, day: 2026-01-01, source: B#dieu-1}
+      - input: source('lake', 'documents')
+        rows:
+          - {source_document: A, effective_from: 2026-07-01}
+    expect:
+      rows:
+        - {provision_id: A, valid_from: 2026-07-01, valid_to: null}
+        - {provision_id: A#dieu-1, valid_from: 2026-07-01, valid_to: null}
