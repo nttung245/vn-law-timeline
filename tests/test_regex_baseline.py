@@ -71,6 +71,117 @@ def test_whole_and_partial_expiry_in_one_sentence(make_doc):  # 424/2026/NĐ-CP
     ]
 
 
+def test_a_heading_line_expires_every_document_listed_below_it(make_doc):  # 145/2020/NĐ-CP
+    doc = make_doc(
+        "Điều 114. Hiệu lực thi hành",
+        "2. Kể từ ngày Nghị định này có hiệu lực thi hành, các Nghị định sau đây hết hiệu lực "
+        "thi hành:",
+        "a) Nghị định số 03/2014/NĐ-CP của Chính phủ quy định chi tiết một số điều của Bộ luật "
+        "Lao động về việc làm;",
+        "b) Nghị định số 05/2015/NĐ-CP của Chính phủ hướng dẫn Bộ luật Lao động; Nghị định số "
+        "148/2018/NĐ-CP sửa đổi, bổ sung một số điều của Nghị định số 05/2015/NĐ-CP.",
+        "3. Doanh nghiệp đã nộp hồ sơ theo Nghị định số 29/2019/NĐ-CP thì được tiếp tục.",
+    )
+    assert changes(doc) == [
+        ("expire", "03/2014/NĐ-CP", "dieu-114.khoan-2.diem-a"),
+        ("expire", "05/2015/NĐ-CP", "dieu-114.khoan-2.diem-b"),
+        ("expire", "148/2018/NĐ-CP", "dieu-114.khoan-2.diem-b"),
+    ]
+
+
+def test_repealing_the_documents_listed_below(make_doc):
+    doc = make_doc(
+        "Điều 1. Bãi bỏ các văn bản sau đây:",
+        "1. Thông tư số 1/2015/TT-BTC hướng dẫn Nghị định số 9/2014/NĐ-CP.",
+        "2. Điều 3 Thông tư số 2/2016/TT-BTC.",
+        "Điều 2. Thông tư số 7/2020/TT-BTC tiếp tục được áp dụng.",
+    )
+    assert [c[:2] for c in changes(doc)] == [
+        ("expire", "1/2015/TT-BTC"),
+        ("repeal", "2/2016/TT-BTC#dieu-3"),
+    ]
+
+
+def test_semicolons_join_one_list_before_or_after_the_verb(make_doc):  # 45/2013, 30/2013
+    doc = make_doc(
+        "Điều 26. Hiệu lực thi hành",
+        "2. Nghị định số 195/CP về thời giờ làm việc; Nghị định số 110/2002/NĐ-CP sửa đổi, bổ sung "
+        "một số điều của Nghị định số 06/CP; Điều 2 Nghị định số 81/2012/NĐ-CP sửa đổi, bổ sung "
+        "một số điều của Nghị định số 68/2008/NĐ-CP và Nghị định số 109/2002/NĐ-CP hết hiệu lực "
+        "thi hành.",
+        "3. Nghị định này thay thế Thông tư số 21/2003/TT-BLĐTBXH hướng dẫn Nghị định số "
+        "44/2003/NĐ-CP; Thông tư số 17/2009/TT-BLĐTBXH sửa đổi Thông tư số 21/2003/TT-BLĐTBXH.",
+    )
+    assert [c[:2] for c in changes(doc)] == [
+        ("expire", "195/CP"),
+        ("expire", "110/2002/NĐ-CP"),
+        ("repeal", "81/2012/NĐ-CP#dieu-2"),
+        ("expire", "21/2003/TT-BLĐTBXH"),
+        ("expire", "17/2009/TT-BLĐTBXH"),
+    ]
+
+
+def test_amending_laws_named_in_passing_are_not_expired(make_doc):  # 59/2026/QH16
+    doc = make_doc(
+        "Điều 100. Hiệu lực thi hành",
+        "3. Luật Ngân sách nhà nước số 89/2025/QH15 đã được sửa đổi, bổ sung một số điều theo "
+        "Luật số 145/2025/QH15, Luật Đầu tư công số 58/2024/QH15 đã được sửa đổi, bổ sung một số "
+        "điều theo Luật số 90/2025/QH15 và Luật số 135/2025/QH15 hết hiệu lực.",
+    )
+    assert [c[:2] for c in changes(doc)] == [
+        ("expire", "89/2025/QH15"),
+        ("expire", "58/2024/QH15"),
+    ]
+
+
+def test_a_name_that_mentions_another_document_does_not_hide_the_next(make_doc):  # 144/2017
+    doc = make_doc(
+        "Điều 20. Hiệu lực thi hành",
+        "2. Nghị định này thay thế Nghị định số 14/2013/NĐ-CP sửa đổi, bổ sung một số điều của "
+        "Nghị định số 07/2007/NĐ-CP ngày 12 tháng 01 năm 2007 của Chính phủ hướng dẫn Luật Trợ "
+        "giúp pháp lý, Nghị định số 80/2015/NĐ-CP của Chính phủ và bãi bỏ Điều 2 Nghị định số "
+        "05/2012/NĐ-CP.",
+    )
+    assert [c[:2] for c in changes(doc)] == [
+        ("expire", "14/2013/NĐ-CP"),
+        ("expire", "80/2015/NĐ-CP"),
+        ("repeal", "05/2012/NĐ-CP#dieu-2"),
+    ]
+
+
+def test_repeal_in_the_middle_of_a_sentence(make_doc):  # 09/2017/TT-BCT, 06/2024/TT-BLĐTBXH
+    doc = make_doc(
+        "Điều 3. Hiệu lực thi hành",
+        "1. Thông tư này có hiệu lực từ ngày 31 tháng 8 năm 2017 và bãi bỏ Thông tư số "
+        "35/2009/TT-BCT.",
+        "2. Kể từ ngày Thông tư này có hiệu lực, bãi bỏ các quy định sau:",
+        "a) Khoản 3 Điều 3 Thông tư số 26/2016/TT-BLĐTBXH.",
+        "b) Thông tư số 31/2016/TT-BLĐTBXH hướng dẫn quản lý lao động.",
+    )
+    assert [c[:2] for c in changes(doc)] == [
+        ("expire", "35/2009/TT-BCT"),
+        ("repeal", "26/2016/TT-BLĐTBXH#dieu-3.khoan-3"),
+        ("expire", "31/2016/TT-BLĐTBXH"),
+    ]
+
+
+def test_numbers_inside_a_documents_name_are_not_changes(make_doc):  # 52/2013, 352/2025
+    doc = make_doc(
+        "Điều 11. Hiệu lực thi hành",
+        "1. Thông tư này thay thế Thông tư số 203/2011/TT-BTC về lao động là người dân tộc theo "
+        "Quyết định số 75/2010/QĐ-TTg của Thủ tướng Chính phủ.",
+        "2. Nghị định số 23/2021/NĐ-CP quy định chi tiết khoản 3 Điều 37 và Điều 39 của Luật Việc "
+        "làm số 38/2013/QH13 hết hiệu lực.",
+        "3. Hồ sơ nộp theo Nghị định số 5/2010/NĐ-CP thì được tiếp tục; Nghị định số 6/2011/NĐ-CP "
+        "hết hiệu lực.",
+    )
+    assert [c[:2] for c in changes(doc)] == [
+        ("expire", "203/2011/TT-BTC"),
+        ("expire", "23/2021/NĐ-CP"),
+        ("expire", "6/2011/NĐ-CP"),
+    ]
+
+
 def test_repealing_a_document_whose_name_says_mot_so_dieu(make_doc):  # 18/2018/TT-BLĐTBXH
     doc = make_doc(
         "Điều 6. Bãi bỏ Thông tư số 23/2013/TT-BLĐTBXH hướng dẫn một số điều "
