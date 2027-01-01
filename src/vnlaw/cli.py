@@ -9,7 +9,7 @@ from collections.abc import Callable
 from datetime import date
 from pathlib import Path
 
-from vnlaw import pipeline
+from vnlaw import lake, pipeline
 from vnlaw.changes import regex_baseline
 from vnlaw.changes.check import problems
 from vnlaw.changes.gold import draft, load_gold
@@ -56,6 +56,16 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--day", type=date.fromisoformat, default=date.today())
     p.add_argument("--root", type=Path, default=Path("data/daily"))
     p.set_defaults(run=daily)
+
+    p = commands.add_parser("load", help="đưa một ngày đã chạy xong lên S3 và Athena")
+    p.add_argument("--day", type=date.fromisoformat, required=True)
+    p.add_argument("--root", type=Path, default=Path("data/daily"))
+    p.add_argument("--extractor", required=True, help="tên và phiên bản, ví dụ regex@5dd018e")
+    p.add_argument("--bucket", required=True, help="data_bucket ở output của infra/envs/dev")
+    p.add_argument("--database", default="vnlaw_dev")
+    p.add_argument("--workgroup", default="vn-law-timeline-dev")
+    p.add_argument("--region", default="us-east-1")
+    p.set_defaults(run=load_day)
 
     args = parser.parse_args(argv)
     return args.run(args)
@@ -151,6 +161,12 @@ def score(args: argparse.Namespace) -> int:
 def daily(args: argparse.Namespace) -> int:
     for step in pipeline.STEPS:
         print(f"{step}: {pipeline.run(step, args.day, args.root)}")
+    return 0
+
+
+def load_day(args: argparse.Namespace) -> int:
+    warehouse = lake.connect(args.bucket, args.database, args.workgroup, args.region)
+    print(f"{args.day}: {lake.load(args.root, args.day, args.extractor, warehouse)}")
     return 0
 
 
