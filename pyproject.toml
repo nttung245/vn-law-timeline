@@ -13,7 +13,7 @@ dependencies = [
   "selectolax>=1.0,<2",
 ]
 
-# Chỉ `vnlaw load` cần. Phần crt để dùng được phiên đăng nhập của `aws login`.
+# Cho `vnlaw load`, `vnlaw score bedrock` và các bước đẩy lên AWS. Phần crt để dùng được phiên đăng nhập của `aws login`.
 [project.optional-dependencies]
 lake = ["boto3[crt]>=1.43,<2"]
 

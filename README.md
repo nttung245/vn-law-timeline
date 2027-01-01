@@ -47,6 +47,12 @@ uv run vnlaw sample --match 'lao-dong|tien-luong|bao-hiem-xa-hoi|viec-lam|cong-d
 
 Cách gán nhãn: [`evals/changes/README.md`](evals/changes/README.md).
 
+Chấm một model trên Bedrock (cần đăng nhập AWS, tốn khoảng $0,2 mỗi lần với DeepSeek V3.2):
+
+```bash
+uv run --extra lake vnlaw score bedrock dev --model deepseek.v3.2 --mistakes --include-unreviewed
+```
+
 Để chấm model gốc, chạy Qwen3-4B sau một API kiểu OpenAI (ví dụ vLLM) rồi:
 
 ```bash

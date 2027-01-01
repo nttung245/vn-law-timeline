@@ -5,7 +5,7 @@ import os
 import random
 import re
 import sys
-from collections.abc import Callable
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 from pathlib import Path
 
@@ -14,16 +14,17 @@ from vnlaw import lake
 from vnlaw.changes import regex_baseline
 from vnlaw.changes.check import problems
 from vnlaw.changes.gold import draft, load_gold
-from vnlaw.changes.llm import LlmExtractor
-from vnlaw.changes.schema import ChangeEvent
+from vnlaw.changes.llm import LlmExtractor, bedrock, openai_style
 from vnlaw.changes.score import Report, Tally
-from vnlaw.documents import Document, load, save
+from vnlaw.documents import load, save
 from vnlaw.ingest.parse import ParseError, parse_page
 from vnlaw.ingest.vbpl import Vbpl
 
 EVALS = Path("evals/changes")
 SETS = ("dev", "test")
 RAW = Path("data/raw")
+WORKERS = 16
+"""Số văn bản được trích cùng lúc khi chấm."""
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -47,8 +48,10 @@ def main(argv: list[str] | None = None) -> int:
     p.set_defaults(run=make_drafts)
 
     p = commands.add_parser("score", help="trích rồi chấm trên các văn bản đã có nhãn")
-    p.add_argument("extractor", choices=["regex", "llm"])
+    p.add_argument("extractor", choices=["regex", "llm", "bedrock"])
     p.add_argument("set", choices=SETS)
+    p.add_argument("--model", help="mã model trên Bedrock, ví dụ deepseek.v3.2")
+    p.add_argument("--region", default="us-east-1")
     p.add_argument("--include-unreviewed", action="store_true")
     p.add_argument("--mistakes", action="store_true", help="in từng chỗ sai")
     p.set_defaults(run=score)
@@ -129,17 +132,23 @@ def make_drafts(args: argparse.Namespace) -> int:
 
 
 def score(args: argparse.Namespace) -> int:
-    extract, rejected = _extractor(args.extractor)
-    report, flagged, skipped = Report(), 0, 0
+    llm = _llm(args)
+    chosen, skipped = [], 0
     for path in sorted((EVALS / args.set / "gold").glob("*.txt")):
         gold = load_gold(path)
-        if not (gold.reviewed or args.include_unreviewed):
+        if gold.reviewed or args.include_unreviewed:
+            chosen.append((load(EVALS / args.set / "docs" / f"{path.stem}.json"), gold))
+        else:
             skipped += 1
-            continue
-        doc = load(EVALS / args.set / "docs" / f"{path.stem}.json")
-        events = extract(doc)
-        flagged += sum(bool(problems(e, doc)) for e in events)
-        report.add(doc, gold, events)
+
+    report, accepted, flagged = Report(), Report(), 0
+    with ThreadPoolExecutor(WORKERS) as pool:
+        found = pool.map(llm.extract if llm else regex_baseline.extract, [d for d, _ in chosen])
+        for (doc, gold), events in zip(chosen, found, strict=True):
+            passed = [e for e in events if not problems(e, doc)]
+            flagged += len(events) - len(passed)
+            report.add(doc, gold, events)
+            accepted.add(doc, gold, passed)
 
     if not report.documents:
         print(f"Chưa có nhãn nào được duyệt ({skipped} file đang chờ).", file=sys.stderr)
@@ -147,11 +156,15 @@ def score(args: argparse.Namespace) -> int:
     print(f"{report.documents} văn bản, đúng trọn vẹn {report.exact_documents}")
     print(f"Báo nhầm ở {report.false_alarms}/{report.unchanged} văn bản không có thay đổi")
     print(f"{flagged} bản ghi không qua bước kiểm bằng code")
-    if rejected:
-        print(f"{len(rejected)} câu trả lời của model không đọc được")
+    if llm:
+        tokens_in = sum(a.tokens_in for a in llm.answers)
+        tokens_out = sum(a.tokens_out for a in llm.answers)
+        print(f"Hỏi model {len(llm.answers)} lần, {tokens_in} token vào, {tokens_out} token ra")
+        print(f"{len(llm.rejected)} câu trả lời của model không đọc được")
     print(f"\n{'':14}{'đúng':>6}{'thừa':>6}{'sót':>6}{'P':>8}{'R':>8}{'F1':>8}")
     for name, tally in [("tất cả", report.total), *sorted(report.by_action.items())]:
         print(_row(name, tally))
+    print(_row("sau khi kiểm", accepted.total))
     if args.mistakes:
         names = {"extra": "THỪA", "missed": "SÓT"}
         for number, kind, (action, target, when) in report.mistakes:
@@ -171,20 +184,22 @@ def load_day(args: argparse.Namespace) -> int:
     return 0
 
 
-def _extractor(
-    name: str,
-) -> tuple[Callable[[Document], list[ChangeEvent]], list[tuple[str, str]]]:
-    if name == "regex":
-        return regex_baseline.extract, []
+def _llm(args: argparse.Namespace) -> LlmExtractor | None:
+    if args.extractor == "regex":
+        return None
+    if args.extractor == "bedrock":
+        if not args.model:
+            sys.exit("Thiếu --model")
+        return LlmExtractor(bedrock(args.model, args.region))
     try:
-        llm = LlmExtractor(
+        ask = openai_style(
             base_url=os.environ["VNLAW_LLM_BASE_URL"],
             model=os.environ["VNLAW_LLM_MODEL"],
             api_key=os.environ.get("VNLAW_LLM_API_KEY", ""),
         )
     except KeyError as missing:
         sys.exit(f"Thiếu biến môi trường {missing.args[0]}")
-    return llm.extract, llm.rejected
+    return LlmExtractor(ask)
 
 
 def _row(name: str, tally: Tally) -> str:

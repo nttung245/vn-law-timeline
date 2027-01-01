@@ -274,7 +274,7 @@ footer { margin-top: 72px; padding-top: 20px; border-top: 1px solid var(--line);
   <ol class="steps">
     <li><strong>Lấy văn bản.</strong> Đọc sitemap của vbpl.vn, chỉ tải những trang có <code>lastmod</code> mới, mỗi 2 giây một trang. HTML gốc lưu nguyên vào S3 và không bao giờ sửa, để sau này chạy lại được từ đầu.</li>
     <li><strong>Tách điều khoản.</strong> HTML của trang đã đánh dấu sẵn điều và khoản (<code>prov-article</code>, <code>prov-clause</code>), nên bước này là code thường. Mỗi điều khoản nhận một mã cố định, ví dụ <code>128/2025/NĐ-CP#dieu-15.khoan-7</code>.</li>
-    <li><strong>Trích thay đổi.</strong> Đọc từng điều và trả về các bản ghi JSON như ví dụ ở trên. Hiện dùng regex. Ở bước 3, một model có sẵn trên Bedrock sẽ trích chính nếu điểm cao hơn, còn regex chạy song song để đối chiếu: chỗ nào hai bên khác nhau thì vào hàng chờ duyệt. Phải đọc mọi văn bản, vì tiêu đề không cho biết văn bản nào có thay đổi ẩn bên trong.</li>
+    <li><strong>Trích thay đổi.</strong> Đọc từng điều và trả về các bản ghi JSON như ví dụ ở trên. Hiện dùng regex. Ở bước 3, một model có sẵn trên Bedrock chạy song song để đối chiếu: chỗ nào hai bên khác nhau thì vào hàng chờ duyệt. Bên có điểm cao hơn trích chính; theo kết quả tạm ở <a href="#lo-trinh">bước 3</a> thì đó vẫn là regex. Phải đọc mọi văn bản, vì tiêu đề không cho biết văn bản nào có thay đổi ẩn bên trong.</li>
     <li><strong>Kiểm bằng code.</strong> Câu trong <code>evidence</code> phải có nguyên văn trong văn bản nguồn. Điều khoản đích phải tồn tại. Nếu thay đổi áp dụng cho cả văn bản, ngày tính ra phải khớp với ngày vbpl.vn ghi. Sai một điều kiện thì bản ghi vào hàng chờ người duyệt.</li>
     <li><strong>Dựng phiên bản.</strong> dbt nối các thay đổi thành lịch sử của từng điều khoản trong bảng Iceberg, rồi nạp phần hiện hành sang Aurora.</li>
   </ol>
@@ -378,7 +378,7 @@ WHERE provision_id = :id AND valid @&gt; CAST(:ngay AS date);</code></pre>
     </div>
     <figcaption>Nét đứt là bước còn làm bằng tay, sẽ tự động hóa khi luồng chạy ổn. Argo CD kéo từ git về chứ không ai đẩy vào cụm, nên cụm chạy ở máy cá nhân cũng không phải mở cổng ra ngoài. Mỗi đêm một workflow chạy lại <code>terraform plan</code> và mở issue nếu AWS khác với git.</figcaption>
   </figure>
-  <p style="margin-top:20px">Cụm chạy bằng <a href="https://kind.sigs.k8s.io/">kind</a> ở máy trong lúc phát triển. Cùng một bộ cấu hình được chạy trên EKS khi cần trình diễn, rồi xóa bằng Terraform ngay sau đó.</p>
+  <p style="margin-top:20px">Cụm chạy bằng <a href="https://kind.sigs.k8s.io/">kind</a> ở máy cá nhân và ở lại đó, không chuyển lên EKS. Lý do chính là vbpl.vn từ chối địa chỉ của AWS: ngày 01/01/2027, cùng một yêu cầu gửi từ máy cá nhân thì được trả trang, gửi từ AWS thì nhận lỗi 403. Dự án không tìm cách lách chặn đó, nên bước tải phải chạy ngoài AWS. Kết quả và trí nhớ của pipeline thì vẫn lên S3 và Athena mỗi ngày; pod đăng nhập AWS bằng chứng chỉ qua IAM Roles Anywhere, không giữ khóa dài hạn.</p>
 </section>
 
 <section id="hieu-nang">
@@ -407,7 +407,7 @@ WHERE provision_id = :id AND valid @&gt; CAST(:ngay AS date);</code></pre>
     <tbody>
       <tr><td>Regex viết tay</td><td>Mốc thấp nhất, và là bên đối chiếu khi LLM trích chính.</td></tr>
       <tr><td>Qwen3-4B, chỉ dùng prompt</td><td>Cho biết fine-tune thật sự thêm được bao nhiêu. Chạy cùng job GPU với lúc huấn luyện.</td></tr>
-      <tr><td>Model lớn trên Bedrock, chỉ dùng prompt</td><td>Mốc cao, kèm chi phí cho mỗi 1.000 văn bản. Thử Claude Haiku 5.5 và Qwen3 Next 80B.</td></tr>
+      <tr><td>Model lớn trên Bedrock, chỉ dùng prompt</td><td>Mốc cao, kèm chi phí cho mỗi 1.000 văn bản. Đã thử bốn model mở, tốt nhất là DeepSeek V3.2; Claude Haiku 5.5 chưa thử được.</td></tr>
       <tr><td>Qwen3-4B có LoRA</td><td>Được triển khai khi vượt hai dòng đầu và rẻ hơn dòng thứ ba.</td></tr>
     </tbody>
   </table></div>
@@ -468,7 +468,7 @@ WHERE provision_id = :id AND valid @&gt; CAST(:ngay AS date);</code></pre>
       <tr><td>AgentCore Runtime</td><td>Bedrock Agents đời cũ</td><td>Bản đời cũ <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/agents-classic-maintenance-mode.html">đã đóng với khách hàng mới</a>.</td><td>Không dự kiến</td></tr>
       <tr><td>Airflow trên Kubernetes</td><td>Step Functions</td><td>Step Functions rẻ hơn và đủ dùng cho lịch chạy mỗi ngày. Chọn Airflow vì việc chạy lại và nạp bù theo khoảng ngày có sẵn, và vì dự án này còn để thực hành vận hành nó.</td><td>Giữ cụm tốn công hơn lợi ích</td></tr>
       <tr><td>Mỗi việc một pod (KubernetesExecutor)</td><td>Worker chạy sẵn</td><td>Không có worker ngồi chờ, mỗi việc có giới hạn bộ nhớ riêng. Đổi lại, mỗi việc chờ thêm 5 đến 16 giây để pod khởi động, đo trên cụm ở máy.</td><td>Nhiều việc rất ngắn</td></tr>
-      <tr><td>Cụm kind ở máy</td><td>EKS chạy liên tục</td><td>Riêng phần điều khiển của <a href="https://aws.amazon.com/eks/pricing/">EKS</a> đã khoảng $72 mỗi tháng, gấp hơn ba lần ngân sách.</td><td>Cần chạy không nghỉ</td></tr>
+      <tr><td>Cụm kind ở máy</td><td>EKS, chạy liên tục hoặc chỉ bật khi trình diễn</td><td>vbpl.vn trả lỗi 403 cho địa chỉ AWS, nên bước tải không chạy được ở đó. Ngoài ra, riêng phần điều khiển của <a href="https://aws.amazon.com/eks/pricing/">EKS</a> đã khoảng $72 mỗi tháng, gấp hơn ba lần ngân sách.</td><td>vbpl.vn cho phép truy cập từ AWS</td></tr>
       <tr><td>Repo cấu hình riêng</td><td>Để chung với code</td><td><a href="https://github.com/argoproj/argo-cd/blob/master/docs/user-guide/best_practices.md">Argo CD khuyên tách</a>: ghi phiên bản image mới không kích hoạt lại CI, và lịch sử chỉ còn những lần triển khai. Đổi lại, một thay đổi có thể cần hai pull request.</td><td>Không dự kiến</td></tr>
       <tr><td>Argo CD cho cụm, GitHub Actions cho Terraform</td><td>Một công cụ cho cả hai</td><td>Argo CD chỉ quản được thứ nằm trong Kubernetes. GitHub Actions thì không với tới được cụm ở máy nếu không mở cổng.</td><td>Không dự kiến</td></tr>
       <tr><td>Import model bằng workflow riêng</td><td>Terraform</td><td>Tài liệu của provider AWS không có resource nào cho Custom Model Import. Chỉ cần tới nếu triển khai LoRA. Phiên bản model ghi trong git, quay lui bằng cách revert.</td><td>Provider hỗ trợ</td></tr>
@@ -504,9 +504,9 @@ WHERE provision_id = :id AND valid @&gt; CAST(:ngay AS date);</code></pre>
     <thead><tr><th>Thành phần</th><th>Đơn giá</th><th>Ước tính cho 30 ngày</th></tr></thead>
     <tbody>
       <tr><td>Cụm kind ở máy</td><td>Không tốn tiền cloud</td><td>$0</td></tr>
-      <tr><td><a href="https://aws.amazon.com/eks/pricing/">EKS</a> khi trình diễn</td><td class="num">$0,10 mỗi giờ cho phần điều khiển, chưa tính máy chạy</td><td class="num">$0,40 cho một buổi 4 giờ; $72 nếu quên tắt cả tháng</td></tr>
       <tr><td>Trích bằng <a href="https://platform.claude.com/docs/en/about-claude/pricing">Claude Haiku 5.5</a> trên Bedrock</td><td class="num">$0,10 vào và $0,50 ra cho mỗi 1 triệu token; giá theo vùng có thể cao hơn</td><td class="num">Khoảng $0,45 cho 150 văn bản, nếu mỗi văn bản tốn 20.000 token vào và 2.000 token ra</td></tr>
-      <tr><td>Trích bằng <a href="https://aws.amazon.com/bedrock/pricing/">Qwen3 Next 80B</a> trên Bedrock</td><td class="num">$0,15 vào và $1,20 ra cho mỗi 1 triệu token</td><td class="num">Khoảng $0,81 với cùng giả định</td></tr>
+      <tr><td>Trích bằng <a href="https://aws.amazon.com/bedrock/pricing/">Qwen3 Next 80B</a> trên Bedrock</td><td class="num">$0,14 vào và $1,20 ra cho mỗi 1 triệu token</td><td class="num">Khoảng $0,78 với cùng giả định</td></tr>
+      <tr><td>Trích bằng <a href="https://aws.amazon.com/bedrock/pricing/">DeepSeek V3.2</a> trên Bedrock</td><td class="num">$0,62 vào và $1,85 ra cho mỗi 1 triệu token</td><td class="num">Đo trên <code>dev</code>: khoảng $7 cho 1.000 văn bản. Ước tính $10 với văn bản tải về hằng ngày, vì chúng dài hơn</td></tr>
       <tr><td><a href="https://aws.amazon.com/bedrock/pricing/">Bedrock Custom Model Import</a>, nếu triển khai LoRA</td><td class="num">$0,05718 mỗi phút cho một đơn vị model, tính theo cửa sổ 5 phút; $1,95 mỗi tháng để lưu</td><td class="num">Khoảng $10,5 cho mỗi đơn vị, nếu mỗi ngày chạy gọn trong một cửa sổ</td></tr>
       <tr><td><a href="https://aws.amazon.com/rds/aurora/pricing/">Aurora Serverless v2</a></td><td class="num">$0,12 mỗi ACU-giờ, bằng 0 khi dừng</td><td class="num">$3,6 nếu mỗi ngày bật 2 giờ ở mức 0,5 ACU, chưa tính lưu trữ</td></tr>
       <tr><td><a href="https://aws.amazon.com/bedrock/agentcore/pricing/">AgentCore Runtime</a></td><td class="num">$0,1276 mỗi vCPU-giờ và $0,0169 mỗi GB-giờ (ARM)</td><td>Theo lượng câu hỏi, chưa ước tính</td></tr>
@@ -523,8 +523,8 @@ WHERE provision_id = :id AND valid @&gt; CAST(:ngay AS date);</code></pre>
   <p>Mỗi bước có một câu hỏi phải trả lời được trước khi đi tiếp. Bước 1 và 2 chạy song song, vì duyệt nhãn không cần cloud và dựng cloud không cần nhãn.</p>
   <ol class="steps">
     <li><strong>Nhãn và mốc regex.</strong> Gán và duyệt nhãn cho 60 văn bản <code>dev</code>, sửa regex trên đó. Đi tiếp khi mọi văn bản <code>dev</code> tách được đều có nhãn do người duyệt, và có điểm của regex.</li>
-    <li><strong>Lát cắt cloud đầu tiên.</strong> Cụm kind, Argo CD, Airflow và DAG <code>daily</code> đã chạy ở máy. Phần còn lại: Terraform cho S3 và Athena, đưa HTML gốc lên S3, ghi thay đổi vào bảng <code>change_events</code>, rồi dùng dbt dựng <code>provision_versions</code>. Đi tiếp khi ví dụ lương tối thiểu ở đầu trang cho đúng kết quả từ dữ liệu thật bằng một câu SQL, và chạy lại một ngày không làm đổi kết quả.</li>
-    <li><strong>Trích bằng LLM trên Bedrock.</strong> Chấm Claude Haiku 5.5 và Qwen3 Next 80B trên <code>dev</code>, so với regex. Nếu có model thắng regex thì nó trích chính, còn regex đối chiếu. Đi tiếp khi có điểm trên nhãn đã duyệt và chi phí thật cho mỗi 1.000 văn bản.</li>
+    <li><strong>Lát cắt cloud đầu tiên.</strong> Cụm kind, Argo CD, Airflow và DAG <code>daily</code> đã chạy ở máy. HTML gốc đã lên S3 và thay đổi đã vào bảng <code>change_events</code> mỗi ngày. Phần còn lại: dùng dbt dựng <code>provision_versions</code>. Đi tiếp khi ví dụ lương tối thiểu ở đầu trang cho đúng kết quả từ dữ liệu thật bằng một câu SQL, và chạy lại một ngày không làm đổi kết quả.</li>
+    <li><strong>Trích bằng LLM trên Bedrock.</strong> Chấm các model có sẵn trên <code>dev</code>, so với regex. Nếu có model thắng regex thì nó trích chính, còn regex đối chiếu; nếu không thì ngược lại. Kết quả tạm ngày 01/01/2027, trên 27 văn bản có nhãn chưa duyệt: regex đạt F1 0,951; DeepSeek V3.2 đạt 0,908 đến 0,930 qua ba lần chạy; Qwen3 32B, gpt-oss-120b và Qwen3 Next 80B đạt 0,56 đến 0,67. Khi regex và DeepSeek cho cùng kết quả thì 98% là đúng, và chúng chỉ khác nhau ở 5 văn bản. Đi tiếp khi có điểm trên nhãn đã duyệt và chi phí thật cho mỗi 1.000 văn bản.</li>
     <li><strong>Huấn luyện LoRA.</strong> Gán nhãn 240 văn bản <code>test</code>, chuẩn bị dữ liệu huấn luyện từ lĩnh vực khác, huấn luyện Qwen3-4B trên SageMaker, rồi chấm cả bốn ứng viên đúng một lần trên <code>test</code>. Đi tiếp khi có bảng so sánh trước và sau khi huấn luyện, kể cả khi LoRA thua.</li>
     <li><strong>Cam kết và diễn tập.</strong> Đo bốn cam kết, dựng bảng theo dõi và cảnh báo, làm bốn buổi diễn tập sự cố. Đi tiếp khi cả bốn lần cảnh báo đều tới trước người.</li>
     <li><strong>Hiệu năng.</strong> Nạp 10,5 triệu trích dẫn, đo trước và sau từng thay đổi, rồi so dbt trên Athena với Spark trên Glue ETL. Đi tiếp khi có bảng kết quả, kể cả các thử nghiệm thất bại.</li>
@@ -541,10 +541,11 @@ WHERE provision_id = :id AND valid @&gt; CAST(:ngay AS date);</code></pre>
     <li><strong>Hạn mức GPU của tài khoản AWS.</strong> Chưa kiểm. Phải xin xong trước bước 4.</li>
     <li><strong>Máy có đủ sức khi thêm Prometheus không.</strong> Đã đo: cụm có Argo CD và Airflow dùng khoảng 2,4 GB lúc rảnh và 3 GB khi chạy một DAG nhỏ. Chưa đo với Prometheus và dữ liệu thật.</li>
     <li><strong>Nhật ký của task.</strong> Pod bị xóa khi task xong và nhật ký mất theo. Phải ghi nhật ký ra S3 trước khi chạy dữ liệu thật.</li>
-    <li><strong>Cụm sống ở đâu về lâu dài.</strong> Máy cá nhân không bật cả ngày, nên cam kết 24 giờ chỉ giữ được vào những ngày máy bật. Một máy ảo nhỏ chạy k3s là phương án dự phòng, chưa tính giá.</li>
+    <li><strong>Cụm sống ở đâu về lâu dài.</strong> Máy cá nhân không bật cả ngày, nên cam kết 24 giờ chỉ giữ được vào những ngày máy bật. Một máy ảo nhỏ chạy k3s là phương án dự phòng, chưa tính giá; máy đó phải nằm ngoài AWS, và phải thử xem vbpl.vn có nhận địa chỉ của nó không.</li>
     <li><strong>Số đơn vị model mà Qwen3-4B cần trên Bedrock.</strong> AWS chỉ cho biết lúc import, nên chi phí ở trên tính cho một đơn vị.</li>
     <li><strong>Model embedding cho tiếng Việt.</strong> Chưa chọn; cột vector 1.024 chiều là giá trị tạm. Bedrock không nhận import model embedding, nên phải dùng loại có sẵn hoặc chạy riêng.</li>
-    <li><strong>Regex kém trên văn bản mới.</strong> Trên 12 văn bản mà nó được viết dựa theo, F1 là 0,965. Trên 15 văn bản <code>dev</code> mới, F1 chỉ còn 0,378, chủ yếu do sót các câu cho văn bản cũ hết hiệu lực. Riêng Nghị định 145/2020 chiếm 13 trong 19 chỗ sót, và nhãn chưa có người duyệt, nên cả hai con số đều là tạm.</li>
+    <li><strong>Điểm trên <code>dev</code> cao hơn thực tế.</strong> Cả regex lẫn prompt đều đã được sửa theo lỗi trên <code>dev</code>, và nhãn chưa có người duyệt. Lần đầu gặp 15 văn bản <code>dev</code> mới, F1 của regex chỉ là 0,378 trước khi sửa. Chỉ tập <code>test</code> mới cho biết điểm thật.</li>
+    <li><strong>LLM trả lời không ổn định.</strong> Cùng prompt, cùng văn bản, <code>temperature</code> bằng 0, DeepSeek vẫn cho kết quả khác nhau giữa các lần gọi. Chạy lại một ngày phải dùng câu trả lời đã lưu, nếu không sẽ trái với cam kết chạy lại cho cùng kết quả.</li>
     <li><strong>Điểm của Claude có thể bị thiên vị.</strong> Nhãn nháp do một model Claude viết, nên chấm Claude bằng nhãn chưa duyệt sẽ có lợi cho nó.</li>
     <li><strong>Văn bản không chia theo Điều.</strong> 10 trong 60 văn bản <code>dev</code> chưa tách được: chín văn bản từ 1978 đến 2007 không có Điều, một văn bản thiếu ngày ban hành.</li>
     <li><strong>Dữ liệu trên vbpl.vn không luôn đúng.</strong> Với Thông tư 36/2021/TT-BLĐTBXH, trang ghi 01/01/2022 còn Điều 4 ghi 20/02/2022. Cần đọc thêm ngày từ điều cuối của văn bản và so hai nguồn. Nội dung cũng có thể sai: trang của Nghị quyết 89/2025/UBTVQH15 đăng nội dung của Nghị quyết 88/2025.</li>
@@ -552,7 +553,7 @@ WHERE provision_id = :id AND valid @&gt; CAST(:ngay AS date);</code></pre>
 </section>
 
 <footer>
-  <p>Bản nháp ngày 30/12/2026, lộ trình cập nhật ngày 01/01/2027. Đã có code cho bước 1 và DAG <code>daily</code> với năm bước đầu, lưu trên ổ đĩa trong cụm; mọi phần khác trong trang này là thiết kế. Mức lương và ngày hiệu lực của Nghị định <a href="https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-293-2025-nd-cp-quy-dinh-muc-luong-toi-thieu-doi-voi-nguoi-lao-dong-lam-viec-theo-hop-dong-lao-dong--183939">293/2025</a> và <a href="https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-399-2026-nd-cp-quy-dinh-muc-luong-toi-thieu-doi-voi-nguoi-lao-dong-lam-viec-theo-hop-dong-lao-dong--2c7794b0-f54c-11f1-b65c-ab10af4be466">399/2026</a> đọc từ vbpl.vn; ba nghị định trước đó lấy từ nguồn thứ cấp và chưa đối chiếu bản gốc.</p>
+  <p>Bản nháp ngày 30/12/2026, lộ trình cập nhật ngày 01/01/2027. Đã có code cho bước 1, DAG <code>daily</code> từ tìm văn bản mới đến bảng <code>change_events</code> trên Athena, và lệnh chấm model trên Bedrock; mọi phần khác trong trang này là thiết kế. Mức lương và ngày hiệu lực của Nghị định <a href="https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-293-2025-nd-cp-quy-dinh-muc-luong-toi-thieu-doi-voi-nguoi-lao-dong-lam-viec-theo-hop-dong-lao-dong--183939">293/2025</a> và <a href="https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-399-2026-nd-cp-quy-dinh-muc-luong-toi-thieu-doi-voi-nguoi-lao-dong-lam-viec-theo-hop-dong-lao-dong--2c7794b0-f54c-11f1-b65c-ab10af4be466">399/2026</a> đọc từ vbpl.vn; ba nghị định trước đó lấy từ nguồn thứ cấp và chưa đối chiếu bản gốc.</p>
 </footer>
 </main>
 
