@@ -52,7 +52,7 @@ resource "aws_rolesanywhere_profile" "airflow" {
   duration_seconds = 3600
 }
 
-# Đúng những gì bước restore và publish cần, không hơn.
+# Đúng những gì các bước restore, publish và versions (dbt) cần, không hơn.
 data "aws_iam_policy_document" "airflow" {
   statement {
     sid       = "ListBucket"
@@ -106,6 +106,7 @@ data "aws_iam_policy_document" "airflow" {
       "athena:StartQueryExecution",
       "athena:GetQueryExecution",
       "athena:GetQueryResults",
+      "athena:GetWorkGroup",
     ]
     resources = [aws_athena_workgroup.lake.arn]
   }
@@ -116,6 +117,7 @@ data "aws_iam_policy_document" "airflow" {
       "glue:GetDatabase",
       "glue:GetTable",
       "glue:GetTables",
+      "glue:GetTableVersions",
       "glue:CreateTable",
       "glue:UpdateTable",
     ]
@@ -126,15 +128,38 @@ data "aws_iam_policy_document" "airflow" {
     ]
   }
 
-  # Chỉ xóa được bảng trung gian, không xóa được change_events.
+  # dbt liệt kê các database trước khi dựng. Chỉ đọc tên và mô tả.
   statement {
-    sid     = "DropStagingTables"
+    sid       = "ListDatabases"
+    actions   = ["glue:GetDatabases"]
+    resources = [local.glue_catalog, "${local.glue_prefix}:database/*"]
+  }
+
+  # Chỉ xóa được bảng trung gian và bảng do dbt dựng lại mỗi ngày (kèm hai tên tạm của nó, đuôi __ha và
+  # __bkp). Không xóa được change_events và documents.
+  statement {
+    sid     = "DropRebuiltTables"
     actions = ["glue:DeleteTable"]
     resources = [
       local.glue_catalog,
       aws_glue_catalog_database.lake.arn,
       "${local.glue_tables}/staging_*",
+      "${local.glue_tables}/provision_versions*",
     ]
+  }
+
+  # dbt giữ bốn phiên bản gần nhất của định nghĩa bảng và dọn các bản cũ hơn.
+  statement {
+    sid     = "ExpireTableVersions"
+    actions = ["glue:DeleteTableVersion"]
+    resources = flatten([
+      local.glue_catalog,
+      aws_glue_catalog_database.lake.arn,
+      [for t in ["current_changes", "provision_versions"] : [
+        "${local.glue_tables}/${t}",
+        "${local.glue_prefix}:tableVersion/${aws_glue_catalog_database.lake.name}/${t}/*",
+      ]],
+    ])
   }
 }
 

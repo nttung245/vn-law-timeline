@@ -5,7 +5,7 @@ name: image
 on:
   push:
     branches: [main]
-    paths: [Dockerfile, .dockerignore, pyproject.toml, src/**, dags/**, .github/workflows/image.yml]
+    paths: [Dockerfile, .dockerignore, pyproject.toml, uv.lock, src/**, dags/**, dbt/**, .github/workflows/image.yml]
 
 permissions:
   contents: read

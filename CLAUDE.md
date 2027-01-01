@@ -24,7 +24,7 @@ uv run vnlaw score regex dev --mistakes --include-unreviewed
 # The whole DAG without Airflow. Makes real, slow requests to vbpl.vn.
 uv run vnlaw daily --root <scratch dir>
 
-# DAG check. Airflow is not in the dev environment, only in the image.
+# DAG and dbt check. Airflow is not in the dev environment, only in the image.
 docker build -t vnlaw . && docker run --rm -i vnlaw python - < tests/check_dags.py
 
 # Rebuild provision_versions on Athena and run its tests. Needs AWS and VNLAW_BUCKET; CI only runs `dbt parse`.
@@ -47,7 +47,7 @@ CI does not check F1. After touching `regex_baseline.py`, `refs.py`, `parse.py` 
 Two paths share the same parser, extractor and checks:
 
 - **Evaluation** (`cli.py`): `sample` → `fetch` → `draft` → hand labelling → `score`, on files in `evals/changes/{dev,test}`.
-- **Daily run** (`daily.py`): `restore`, then the six steps of `pipeline.py` (`find` → `fetch` → `parse` → `extract` → `check` → `reconcile`), then `publish`, on files under a data root (`VNLAW_DATA` in the cluster, `data/daily` locally). It always uses the regex extractor; the LLM extractor is reachable only through `score`.
+- **Daily run** (`daily.py`): `restore`, then the six steps of `pipeline.py` (`find` → `fetch` → `parse` → `extract` → `check` → `reconcile`), then `publish` and `versions`, on files under a data root (`VNLAW_DATA` in the cluster, `data/daily` locally). It always uses the regex extractor; the LLM extractor is reachable only through `score`.
 
 The types that connect everything:
 
@@ -59,9 +59,9 @@ The types that connect everything:
 
 `regex_baseline.py` depends on nesting: each line leaves a `Context` (target document and provision) that its child lines inherit, since "a) Sửa đổi điểm b" only makes sense under "2. … khoản 2 Điều 7".
 
-**AWS** is touched only by `restore` and `publish`, and only when `VNLAW_BUCKET` is set; otherwise both steps skip. In the cluster they sign in through IAM Roles Anywhere with the role in `infra/envs/dev/cluster.tf`, which allows only what these steps need: a step that calls a new AWS API needs that permission added there. `publish` calls `lake.py`, which copies the HTML to S3 and writes `change_events` with a single `MERGE` that also deletes changes a document no longer makes. Rows are keyed by document, extractor, action and target, so results of different extractor versions sit side by side: always filter on `extractor`, or read the dbt view `current_changes`, which takes the version named in that document's `documents` row (the one loaded last). The version is a hash of `regex_baseline.py` and `refs.py`, recorded by `extract`, so even a comment edit there starts a new set of rows. The unit tests fake AWS and do not check the SQL itself, so run a changed query against a temporary table (`Lake.table`, `Lake.documents`) before loading real data.
+**AWS** is touched only by `restore`, `publish` and `versions`, and only when `VNLAW_BUCKET` is set; otherwise these steps skip. In the cluster they sign in through IAM Roles Anywhere with the role in `infra/envs/dev/cluster.tf`, which allows only what these steps need: a step that calls a new AWS API needs that permission added there. `publish` calls `lake.py`, which copies the HTML to S3 and writes `change_events` with a single `MERGE` that also deletes changes a document no longer makes. Rows are keyed by document, extractor, action and target, so results of different extractor versions sit side by side: always filter on `extractor`, or read the dbt view `current_changes`, which takes the version named in that document's `documents` row (the one loaded last). The version is a hash of `regex_baseline.py` and `refs.py`, recorded by `extract`, so even a comment edit there starts a new set of rows. The unit tests fake AWS and do not check the SQL itself, so run a changed query against a temporary table (`Lake.table`, `Lake.documents`) before loading real data.
 
-**dbt** (`dbt/`) turns those two tables into `provision_versions`, one row per provision per date range, with `valid_to` exclusive. The DAG does not run it yet: the image has no dbt and the cluster's role may not replace tables. A change reaches every provision it contains (repealing an article ends its clauses) and every level above it (an amended clause gives its article a new version, without ending it). Each rule has a unit test in `models/unit_tests.yml`; change them together. `changes_contradict` warns instead of failing, because a hit usually means the extractor misread a document. Provincial documents are left out, since their numbers repeat between provinces.
+**dbt** (`dbt/`) turns those two tables into `provision_versions`, one row per provision per date range, with `valid_to` exclusive. The DAG's last step, `versions`, rebuilds it with the data tests but without the unit tests, so run those yourself after changing the SQL. In the image dbt has its own Python 3.12 environment (`VNLAW_DBT`), installed from `uv.lock`. A new table or a renamed model also needs the role in `cluster.tf` to allow deleting it. A change reaches every provision it contains (repealing an article ends its clauses) and every level above it (an amended clause gives its article a new version, without ending it). Each rule has a unit test in `models/unit_tests.yml`; change them together. `changes_contradict` warns instead of failing, because a hit usually means the extractor misread a document. Provincial documents are left out, since their numbers repeat between provinces.
 
 **The cluster's disk is scratch space.** What must survive a deleted cluster is under `pipeline/` in the bucket: `state.json` (which documents were processed) and one archive per day. Without `state.json` a new cluster looks only at yesterday and silently misses the days it was off. `publish` writes it last, and with an S3 condition on the version that `restore` read, so two clusters running at once get a `StateConflict` instead of overwriting each other.
 
