@@ -1,4 +1,5 @@
-"""Một lượt chạy hằng ngày: sáu bước của `pipeline`, kèm kéo trí nhớ từ S3 về và đẩy kết quả lên.
+"""Một lượt chạy hằng ngày: kéo trí nhớ từ S3 về, chạy sáu bước của `pipeline`, đẩy kết quả lên, rồi
+để dbt dựng lại lịch sử các điều khoản.
 
 Ổ đĩa của cụm chỉ là chỗ làm việc tạm. Cụm bị xóa rồi dựng lại vẫn chạy tiếp được, vì những gì cần
 nhớ nằm trên S3:
@@ -8,25 +9,29 @@ nhớ nằm trên S3:
     raw/<mã>/<băm>.html          HTML gốc
 
 `state.json` được ghi sau cùng, nên một lượt đẩy hỏng giữa chừng không làm mất văn bản nào: lượt sau
-thấy chúng chưa được ghi nhớ và xử lý lại.
+thấy chúng chưa được ghi nhớ và xử lý lại. dbt chạy sau đó và lần nào cũng dựng lại cả bảng, nên một
+lần hỏng được lần sau bù.
 
-Không đặt `VNLAW_BUCKET` thì hai bước này không làm gì, và mọi thứ chỉ nằm trên ổ đĩa.
+Không đặt `VNLAW_BUCKET` thì các bước dùng AWS không làm gì, và mọi thứ chỉ nằm trên ổ đĩa.
 """
 
 import io
 import json
 import os
 import shutil
+import subprocess
 import tarfile
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from vnlaw import lake, pipeline
 from vnlaw.lake import Lake
 from vnlaw.pipeline import Run
 
-STEPS = ("restore", *pipeline.STEPS, "publish")
+STEPS = ("restore", *pipeline.STEPS, "publish", "versions")
 _STATE = "pipeline/state.json"
 
 
@@ -34,11 +39,17 @@ class StateConflict(Exception):
     """Một cụm khác đã ghi trí nhớ mới trong lúc lượt này đang chạy."""
 
 
+class VersionsFailed(Exception):
+    """dbt không dựng được bảng, hoặc bảng dựng ra không qua test."""
+
+
 def run(step: str, day: date, root: Path) -> dict[str, int]:
     if step in pipeline.STEPS:
         return pipeline.run(step, day, root)
     if "VNLAW_BUCKET" not in os.environ:
         return {"skipped": 1}
+    if step == "versions":
+        return versions()
     warehouse = lake.connect(
         os.environ["VNLAW_BUCKET"],
         os.environ["VNLAW_DATABASE"],
@@ -80,6 +91,28 @@ def publish(root: Path, day: date, warehouse: Lake, extractor: str | None = None
     warehouse.s3.put_object(Bucket=warehouse.bucket, Key=_archive(day), Body=packed.getvalue())
     _put_state(root, warehouse)
     return result
+
+
+def versions() -> dict[str, int]:
+    """Dựng lại `provision_versions` từ mọi thay đổi đã nạp, rồi chạy các test dữ liệu.
+
+    Unit test của dbt không chạy ở đây: chúng kiểm SQL chứ không kiểm dữ liệu, và tốn hơn một phút.
+    """
+    project = os.environ.get("VNLAW_DBT_PROJECT", "dbt")
+    with TemporaryDirectory() as out:
+        command = [os.environ.get("VNLAW_DBT", "dbt"), "--no-use-colors", "build"]
+        command += ["--exclude-resource-type", "unit_test"]
+        command += ["--project-dir", project, "--profiles-dir", project]
+        command += ["--target-path", out, "--log-path", out]
+        done = subprocess.run(command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+        print(done.stdout)
+        report = Path(out) / "run_results.json"
+        results = json.loads(report.read_text())["results"] if report.exists() else []
+    bad = [r["unique_id"] for r in results if r["status"] in ("error", "fail")]
+    if done.returncode or bad:
+        raise VersionsFailed(", ".join(bad) or done.stdout[-500:])
+    count = Counter(r["status"] for r in results)
+    return {"built": count["success"], "passed": count["pass"], "warnings": count["warn"]}
 
 
 def _put_state(root: Path, warehouse: Lake) -> None:

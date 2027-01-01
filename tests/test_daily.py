@@ -1,5 +1,6 @@
 import json
 import shutil
+import sys
 
 import pytest
 from test_lake import warehouse
@@ -95,8 +96,52 @@ def test_without_a_bucket_everything_stays_on_disk(tmp_path, monkeypatch):
     monkeypatch.delenv("VNLAW_BUCKET", raising=False)
     assert daily.run("restore", DAY, tmp_path) == {"skipped": 1}
     assert daily.run("publish", DAY, tmp_path) == {"skipped": 1}
+    assert daily.run("versions", DAY, tmp_path) == {"skipped": 1}
     assert list(tmp_path.iterdir()) == []
 
 
-def test_the_dag_restores_first_and_publishes_last():
-    assert (daily.STEPS[0], daily.STEPS[-1]) == ("restore", "publish")
+def test_the_dag_restores_first_and_builds_versions_from_what_it_published():
+    assert (daily.STEPS[0], *daily.STEPS[-2:]) == ("restore", "publish", "versions")
+
+
+@pytest.fixture
+def dbt(tmp_path, monkeypatch):
+    """Một lệnh `dbt` giả, trả về kết quả đặt trước và ghi lại cách nó được gọi."""
+
+    def make(statuses, code=0):
+        results = [{"unique_id": f"n{i}", "status": s} for i, s in enumerate(statuses)]
+        script = tmp_path / "dbt"
+        script.write_text(
+            f"#!{sys.executable}\n"
+            "import json, pathlib, sys\n"
+            f"pathlib.Path({str(tmp_path / 'args')!r}).write_text(' '.join(sys.argv[1:]))\n"
+            "out = pathlib.Path(sys.argv[sys.argv.index('--target-path') + 1])\n"
+            f"if {bool(statuses)}:\n"
+            f"    (out / 'run_results.json').write_text({json.dumps({'results': results})!r})\n"
+            "print('lời của dbt')\n"
+            f"sys.exit({code})\n"
+        )
+        script.chmod(0o755)
+        monkeypatch.setenv("VNLAW_BUCKET", "kho")
+        monkeypatch.setenv("VNLAW_DBT", str(script))
+        monkeypatch.setenv("VNLAW_DBT_PROJECT", "/noi/chua/dbt")
+        return tmp_path / "args"
+
+    return make
+
+
+def test_versions_reports_what_dbt_built_and_warned_about(tmp_path, dbt, capfd):
+    args = dbt(["success", "success", "pass", "warn"])
+    result = daily.run("versions", DAY, tmp_path)
+    assert result == {"built": 2, "passed": 1, "warnings": 1}
+    assert "--project-dir /noi/chua/dbt" in args.read_text()
+    assert "lời của dbt" in capfd.readouterr().out
+
+
+@pytest.mark.parametrize(
+    ("statuses", "message"), [(["success", "fail"], "n1"), ([], "lời của dbt")]
+)
+def test_a_failed_dbt_test_or_a_crash_fails_the_step(tmp_path, dbt, statuses, message):
+    dbt(statuses, code=1)
+    with pytest.raises(daily.VersionsFailed, match=message):
+        daily.run("versions", DAY, tmp_path)

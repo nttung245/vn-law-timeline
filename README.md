@@ -18,7 +18,7 @@ mục "Lộ trình và điểm dừng" của bản kiến trúc.
 | `src/vnlaw/changes` | định dạng một thay đổi, mốc regex, gọi model, kiểm bằng code, chấm điểm |
 | `src/vnlaw/pipeline.py` | sáu bước chạy hằng ngày, đọc và ghi trên ổ đĩa |
 | `src/vnlaw/lake.py` | đưa kết quả một ngày lên S3 và bảng Iceberg |
-| `src/vnlaw/daily.py` | một lượt chạy trọn vẹn: kéo trí nhớ từ S3, chạy sáu bước, đẩy kết quả lên |
+| `src/vnlaw/daily.py` | một lượt chạy trọn vẹn: kéo trí nhớ từ S3, chạy sáu bước, đẩy kết quả lên, gọi dbt |
 | `dbt/` | SQL dựng lịch sử từng điều khoản từ các thay đổi đã nạp |
 | `dags/` | lịch và thứ tự cho Airflow, được đóng vào image cùng với code |
 | `evals/changes` | mẫu văn bản, bản đã tách, và nhãn viết tay |
@@ -64,8 +64,8 @@ uv run vnlaw score llm dev --mistakes --include-unreviewed
 
 ## DAG `vbpl_daily`
 
-Mỗi sáng lúc 6 giờ: kéo trí nhớ từ S3, tìm mới, tải, tách, trích, kiểm, đối soát, đẩy lên AWS. Chạy thử
-tại máy, không cần Airflow:
+Mỗi sáng lúc 6 giờ: kéo trí nhớ từ S3, tìm mới, tải, tách, trích, kiểm, đối soát, đẩy lên AWS, dựng lại
+lịch sử các điều khoản bằng dbt. Chạy thử tại máy, không cần Airflow:
 
 ```bash
 uv run vnlaw daily            # kết quả ở data/daily
@@ -81,10 +81,10 @@ Sau khi dựng [`infra/envs/dev`](infra/README.md) và đăng nhập bằng `aws
 ```bash
 export VNLAW_BUCKET="$(terraform -chdir=infra/envs/dev output -raw data_bucket)"
 export VNLAW_DATABASE=vnlaw_dev VNLAW_WORKGROUP=vn-law-timeline-dev
-uv run --extra lake vnlaw daily
+uv run --extra lake --group dbt vnlaw daily
 ```
 
-Có ba biến này thì bước đầu và bước cuối của lượt chạy dùng AWS, không có thì mọi thứ chỉ nằm trên ổ
+Có ba biến này thì bước đầu và hai bước cuối của lượt chạy dùng AWS, không có thì mọi thứ chỉ nằm trên ổ
 đĩa. Muốn nạp riêng một ngày đã chạy xong thì dùng `vnlaw load --day <ngày> --bucket <bucket>`.
 
 HTML gốc vào `raw/` trên S3, văn bản và thay đổi vào hai bảng `documents` và `change_events`, trí nhớ
@@ -96,15 +96,16 @@ View `current_changes` ở dưới đã lọc sẵn.
 
 ## Tra một điều khoản theo ngày
 
-dbt đổi các thay đổi thành bảng `provision_versions`: mỗi dòng là một điều khoản trong một khoảng ngày. Hiện
-phải dựng bằng tay sau khi nạp, DAG chưa làm việc này:
+dbt đổi các thay đổi thành bảng `provision_versions`: mỗi dòng là một điều khoản trong một khoảng ngày. DAG
+dựng lại bảng này mỗi ngày. Dựng bằng tay, ví dụ sau `vnlaw load` hoặc khi sửa SQL:
 
 ```bash
 export VNLAW_BUCKET="$(terraform -chdir=infra/envs/dev output -raw data_bucket)"
 uv run --group dbt dbt build --project-dir dbt --profiles-dir dbt
 ```
 
-Lệnh này chạy cả test, mất khoảng hai phút. Thêm `--exclude-resource-type unit_test` khi SQL không đổi.
+Lệnh này chạy cả test, mất khoảng hai phút. Thêm `--exclude-resource-type unit_test` khi SQL không đổi, như
+DAG vẫn làm.
 
 Điều 26 của Nghị định 121/2025 vào ngày 1/6/2026:
 
