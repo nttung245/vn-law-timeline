@@ -9,7 +9,8 @@ from collections.abc import Callable
 from datetime import date
 from pathlib import Path
 
-from vnlaw import lake, pipeline
+from vnlaw import daily as daily_run
+from vnlaw import lake
 from vnlaw.changes import regex_baseline
 from vnlaw.changes.check import problems
 from vnlaw.changes.gold import draft, load_gold
@@ -52,7 +53,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--mistakes", action="store_true", help="in từng chỗ sai")
     p.set_defaults(run=score)
 
-    p = commands.add_parser("daily", help="chạy sáu bước của DAG vbpl_daily ngay tại máy")
+    p = commands.add_parser("daily", help="chạy các bước của DAG vbpl_daily ngay tại máy")
     p.add_argument("--day", type=date.fromisoformat, default=date.today())
     p.add_argument("--root", type=Path, default=Path("data/daily"))
     p.set_defaults(run=daily)
@@ -60,7 +61,7 @@ def main(argv: list[str] | None = None) -> int:
     p = commands.add_parser("load", help="đưa một ngày đã chạy xong lên S3 và Athena")
     p.add_argument("--day", type=date.fromisoformat, required=True)
     p.add_argument("--root", type=Path, default=Path("data/daily"))
-    p.add_argument("--extractor", required=True, help="tên và phiên bản, ví dụ regex@5dd018e")
+    p.add_argument("--extractor", help="chỉ cho ngày chưa tự ghi phiên bản, ví dụ regex@5dd018e")
     p.add_argument("--bucket", required=True, help="data_bucket ở output của infra/envs/dev")
     p.add_argument("--database", default="vnlaw_dev")
     p.add_argument("--workgroup", default="vn-law-timeline-dev")
@@ -159,14 +160,14 @@ def score(args: argparse.Namespace) -> int:
 
 
 def daily(args: argparse.Namespace) -> int:
-    for step in pipeline.STEPS:
-        print(f"{step}: {pipeline.run(step, args.day, args.root)}")
+    for step in daily_run.STEPS:
+        print(f"{step}: {daily_run.run(step, args.day, args.root)}")
     return 0
 
 
 def load_day(args: argparse.Namespace) -> int:
     warehouse = lake.connect(args.bucket, args.database, args.workgroup, args.region)
-    print(f"{args.day}: {lake.load(args.root, args.day, args.extractor, warehouse)}")
+    print(f"{args.day}: {lake.load(args.root, args.day, warehouse, args.extractor)}")
     return 0
 
 

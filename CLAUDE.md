@@ -42,7 +42,7 @@ CI does not check F1. After touching `regex_baseline.py`, `refs.py`, `parse.py` 
 Two paths share the same parser, extractor and checks:
 
 - **Evaluation** (`cli.py`): `sample` → `fetch` → `draft` → hand labelling → `score`, on files in `evals/changes/{dev,test}`.
-- **Daily run** (`pipeline.py`): `find` → `fetch` → `parse` → `extract` → `check` → `reconcile`, on files under a data root (`VNLAW_DATA` in the cluster, `data/daily` locally). It always uses the regex extractor; the LLM extractor is reachable only through `score`.
+- **Daily run** (`daily.py`): `restore`, then the six steps of `pipeline.py` (`find` → `fetch` → `parse` → `extract` → `check` → `reconcile`), then `publish`, on files under a data root (`VNLAW_DATA` in the cluster, `data/daily` locally). It always uses the regex extractor; the LLM extractor is reachable only through `score`.
 
 The types that connect everything:
 
@@ -54,7 +54,9 @@ The types that connect everything:
 
 `regex_baseline.py` depends on nesting: each line leaves a `Context` (target document and provision) that its child lines inherit, since "a) Sửa đổi điểm b" only makes sense under "2. … khoản 2 Điều 7".
 
-**Loading to AWS** (`lake.py`, `vnlaw load`) is run by hand for now, not by the DAG. It takes one reconciled day from a data root, copies the HTML to S3 and writes `change_events` with a single `MERGE` that also deletes changes a document no longer makes. Rows are keyed by document, extractor, action and target, so results of different extractor versions sit side by side: always filter on `extractor`. The unit tests fake AWS and do not check the SQL itself, so run a changed query against a temporary table (`Lake.table`) before loading real data.
+**AWS** is touched only by `restore` and `publish`, and only when `VNLAW_BUCKET` is set; otherwise both steps skip. `publish` calls `lake.py`, which copies the HTML to S3 and writes `change_events` with a single `MERGE` that also deletes changes a document no longer makes. Rows are keyed by document, extractor, action and target, so results of different extractor versions sit side by side: always filter on `extractor`. The version is a hash of `regex_baseline.py` and `refs.py`, recorded by `extract`, so even a comment edit there starts a new set of rows. The unit tests fake AWS and do not check the SQL itself, so run a changed query against a temporary table (`Lake.table`) before loading real data.
+
+**The cluster's disk is scratch space.** What must survive a deleted cluster is under `pipeline/` in the bucket: `state.json` (which documents were processed) and one archive per day. Without `state.json` a new cluster looks only at yesterday and silently misses the days it was off. `publish` writes it last, and with an S3 condition on the version that `restore` read, so two clusters running at once get a `StateConflict` instead of overwriting each other.
 
 ### Pipeline invariants
 
@@ -63,11 +65,11 @@ Each step runs in its own pod and communicates only through files. Rerunning a s
 - `found.json` is fixed once written for a day, and fetched pages are not fetched again;
 - `parse`, `extract` and `check` delete their own output and redo it;
 - published files and `state.json` (created by the first `find`) change only in `reconcile`, after every found document has an outcome (`LostDocuments` otherwise);
-- all writes go through `_write`/`_write_text`, which write a temporary file and rename it.
+- all writes go through `_write`/`write_text`, which write a temporary file and rename it.
 
 A bad document is recorded under `errors/` and does not stop the batch. `SourceDown` and `SourceChanged` stop the run when the failures look like vbpl.vn itself is down or redesigned.
 
-The DAG file holds only schedule and order, generated from `pipeline.STEPS`, so steps are added or reordered there. `tests/check_dags.py` compares the two.
+The DAG file holds only schedule and order, generated from `daily.STEPS`, so steps are added or reordered there. `tests/check_dags.py` compares the two.
 
 ### Deployment
 

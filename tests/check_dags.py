@@ -7,7 +7,7 @@ import sys
 
 from airflow.dag_processing.dagbag import DagBag
 
-from vnlaw import pipeline
+from vnlaw import daily
 
 bag = DagBag("/opt/airflow/dags", include_examples=False)
 if bag.import_errors:
@@ -19,6 +19,6 @@ while step:
     order.append(step.task_id)
     following = list(step.downstream_task_ids)
     step = dag.get_task(following[0]) if following else None
-if order != list(pipeline.STEPS):
+if order != list(daily.STEPS):
     sys.exit(f"thứ tự các bước không đúng: {order}")
 print(f"{len(bag.dags)} DAG nạp được, vbpl_daily: {' > '.join(order)}")

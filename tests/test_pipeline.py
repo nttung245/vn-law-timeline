@@ -150,3 +150,13 @@ def test_a_document_without_an_outcome_fails_the_run(tmp_path):
     (tmp_path / "runs/2026-12-31/check/b.json").unlink()
     with pytest.raises(pipeline.LostDocuments, match="b"):
         pipeline.run("reconcile", DAY, tmp_path, site)
+
+
+def test_rerunning_an_old_day_keeps_newer_results(tmp_path):
+    site = Site(a=(DAY, page()))
+    run_day(tmp_path, site)
+    site.pages["a"] = (NEXT, page("Điều 1. Bãi bỏ Điều 9 Nghị định số 1/2020/NĐ-CP."))
+    run_day(tmp_path, site, NEXT)
+    after = published(tmp_path)
+    run_day(tmp_path, site, DAY)
+    assert published(tmp_path) == after

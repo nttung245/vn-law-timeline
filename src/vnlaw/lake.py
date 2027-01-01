@@ -12,6 +12,8 @@ Mỗi bộ trích giữ các dòng riêng của mình, nên nạp kết quả c�
     raw/<mã>/<băm>.html          HTML gốc, cùng tên với file trên ổ đĩa
     warehouse/change_events/     dữ liệu của bảng
     athena-results/staging/      bản trung gian để MERGE, tự xóa cùng kết quả truy vấn
+
+`daily.py` dùng chung bucket này để giữ trí nhớ của pipeline trong `pipeline/`.
 """
 
 import json
@@ -104,13 +106,20 @@ def connect(bucket: str, database: str, workgroup: str, region: str) -> Lake:
     return Lake(session.client("s3"), session.client("athena"), bucket, database, workgroup)
 
 
-def load(root: Path, day: date, extractor: str, lake: Lake) -> dict[str, int]:
-    """Nạp một ngày đã đối soát xong. `extractor` là tên và phiên bản, ví dụ `regex@5dd018e`."""
-    if not re.fullmatch(r"[\w.-]+@[\w.-]+", extractor):
-        raise ValueError(f"bộ trích phải có dạng tên@phiên-bản: {extractor}")
+def load(root: Path, day: date, lake: Lake, extractor: str | None = None) -> dict[str, int]:
+    """Nạp một ngày đã đối soát xong.
+
+    Phiên bản bộ trích do bước `extract` ghi lại. Chỉ cần truyền `extractor` cho những ngày chạy
+    trước khi có bản ghi đó.
+    """
     run = Run(root, day)
     if not (run.folder / "summary.json").exists():
         raise Unfinished(f"{day} chưa có summary.json")
+    recorded = run.folder / "extractor.json"
+    if recorded.exists():
+        extractor = json.loads(recorded.read_text(encoding="utf-8"))
+    if not re.fullmatch(r"[\w.-]+@[\w.-]+", extractor or ""):
+        raise ValueError(f"bộ trích phải có dạng tên@phiên-bản: {extractor}")
     uploaded = _upload_raw(run, lake)
     documents = list(_documents(run))
     _merge(documents, day, extractor, lake)

@@ -18,6 +18,7 @@ mục "Lộ trình và điểm dừng" của bản kiến trúc.
 | `src/vnlaw/changes` | định dạng một thay đổi, mốc regex, gọi model, kiểm bằng code, chấm điểm |
 | `src/vnlaw/pipeline.py` | sáu bước chạy hằng ngày, đọc và ghi trên ổ đĩa |
 | `src/vnlaw/lake.py` | đưa kết quả một ngày lên S3 và bảng Iceberg |
+| `src/vnlaw/daily.py` | một lượt chạy trọn vẹn: kéo trí nhớ từ S3, chạy sáu bước, đẩy kết quả lên |
 | `dags/` | lịch và thứ tự cho Airflow, được đóng vào image cùng với code |
 | `evals/changes` | mẫu văn bản, bản đã tách, và nhãn viết tay |
 | `infra/bootstrap` | Terraform chạy một lần: nơi giữ state, quyền cho GitHub, cảnh báo chi phí |
@@ -56,7 +57,8 @@ uv run vnlaw score llm dev --mistakes --include-unreviewed
 
 ## DAG `vbpl_daily`
 
-Mỗi sáng lúc 6 giờ: tìm mới, tải, tách, trích, kiểm, đối soát. Chạy thử tại máy, không cần Airflow:
+Mỗi sáng lúc 6 giờ: kéo trí nhớ từ S3, tìm mới, tải, tách, trích, kiểm, đối soát, đẩy lên AWS. Chạy thử
+tại máy, không cần Airflow:
 
 ```bash
 uv run vnlaw daily            # kết quả ở data/daily
@@ -70,12 +72,18 @@ khi phiên bản trong [vn-law-timeline-gitops](https://github.com/nttung245/vn-
 Sau khi dựng [`infra/envs/dev`](infra/README.md) và đăng nhập bằng `aws login`:
 
 ```bash
-uv run --extra lake vnlaw load --day 2026-12-31 --extractor regex@<mã commit> \
-  --bucket "$(terraform -chdir=infra/envs/dev output -raw data_bucket)"
+export VNLAW_BUCKET="$(terraform -chdir=infra/envs/dev output -raw data_bucket)"
+export VNLAW_DATABASE=vnlaw_dev VNLAW_WORKGROUP=vn-law-timeline-dev
+uv run --extra lake vnlaw daily
 ```
 
-HTML gốc vào `raw/` trên S3, thay đổi vào bảng `change_events`. Nạp lại một ngày không sinh dòng trùng.
-`--extractor` phải đúng phiên bản code đã trích ra dữ liệu, vì mỗi phiên bản giữ các dòng riêng.
+Có ba biến này thì bước đầu và bước cuối của lượt chạy dùng AWS, không có thì mọi thứ chỉ nằm trên ổ
+đĩa. Muốn nạp riêng một ngày đã chạy xong thì dùng `vnlaw load --day <ngày> --bucket <bucket>`.
+
+HTML gốc vào `raw/` trên S3, thay đổi vào bảng `change_events`, trí nhớ của pipeline vào `pipeline/`.
+Nhờ vậy xóa cụm rồi dựng lại vẫn chạy tiếp được. Nạp lại một ngày không sinh dòng trùng.
+
+Mỗi phiên bản regex giữ các dòng riêng trong `change_events`, nên khi truy vấn phải lọc theo `extractor`.
 
 ## Nguồn dữ liệu
 
