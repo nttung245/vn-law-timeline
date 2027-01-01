@@ -22,19 +22,17 @@ Làm một lần, sau khi đã tạo repo trên GitHub.
    terraform apply bootstrap.tfplan
    ```
 
-5. Chuyển state của chính bootstrap lên bucket vừa tạo: thêm file `backend.tf` như dưới, rồi chạy
-   `terraform init -migrate-state`.
+5. Chuyển state của bootstrap lên bucket vừa tạo:
 
-   ```hcl
-   terraform {
-     backend "s3" {
-       bucket       = "<state_bucket ở output>"
-       key          = "bootstrap.tfstate"
-       region       = "us-east-1"
-       use_lockfile = true
-     }
-   }
+   ```bash
+   terraform init -migrate-state -backend-config="bucket=$(terraform output -raw state_bucket)"
    ```
+
+Tài khoản hiện tại đã làm xong cả năm bước, state nằm trên S3. Ở máy khác chỉ cần
+`terraform init -backend-config="bucket=vn-law-timeline-tfstate-<mã tài khoản AWS>"`.
+
+Với một tài khoản AWS mới thì chưa có bucket, nên cất `backend.tf` ra chỗ khác trước bước 4 và đặt lại
+trước bước 5.
 
 ## Chạy envs/dev
 

@@ -389,8 +389,9 @@ WHERE provision_id = :id AND valid @&gt; CAST(:ngay AS date);</code></pre>
     <li>chia bảng theo năm ban hành so với theo loại văn bản;</li>
     <li>gộp nhiều file nhỏ thành ít file lớn;</li>
     <li>sắp xếp dữ liệu theo văn bản đích;</li>
-    <li>cùng một việc trên dbt với Athena và trên Spark, để biết từ cỡ nào Spark mới đáng dùng.</li>
+    <li>cùng một việc trên dbt với Athena và trên Spark với Glue ETL, để biết từ cỡ nào Spark mới đáng dùng.</li>
   </ul>
+  <p>Glue ETL chạy Spark mà không phải dựng cụm, và <a href="https://docs.aws.amazon.com/glue/latest/dg/aws-glue-programming-etl-format-iceberg.html">đọc ghi được bảng Iceberg</a> trong cùng danh mục Glue mà Athena đang dùng. Hai bên đọc cùng một bảng nguồn và phải ra cùng một kết quả; mỗi lần chạy ghi cả thời gian lẫn số tiền.</p>
   <p>Kết quả là một bảng trước và sau, kể cả những thay đổi không giúp gì.</p>
 </section>
 
@@ -463,6 +464,7 @@ WHERE provision_id = :id AND valid @&gt; CAST(:ngay AS date);</code></pre>
       <tr><td>Aurora PostgreSQL</td><td>OpenSearch</td><td>Một nơi lo được cả khoảng ngày, tra theo mã và tìm theo vector. <a href="https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2-auto-pause.html">Tự dừng khi rảnh</a>, đổi lại lần gọi đầu chờ khoảng 15 giây, hoặc trên 30 giây nếu đã dừng quá một ngày.</td><td>Tìm kiếm chậm khi mở rộng lĩnh vực</td></tr>
       <tr><td>RDS Data API</td><td>Kết nối trực tiếp trong VPC</td><td>Lambda và pod gọi qua HTTPS nên không cần NAT gateway, và không có kết nối treo làm Aurora không dừng được.</td><td>Cần độ trễ thấp hơn</td></tr>
       <tr><td>Iceberg, Athena, dbt</td><td>Chỉ dùng Postgres</td><td>Với vài chục nghìn văn bản thì Postgres là đủ. Chọn lakehouse để giữ được cả hai trục thời gian, dựng lại được dữ liệu của một ngày bất kỳ, và để dự án mở rộng tới hàng triệu dòng ở phần hiệu năng.</td><td>Không dự kiến</td></tr>
+      <tr><td>Glue ETL chỉ ở phần hiệu năng</td><td>Glue ETL cho cả luồng hằng ngày</td><td>Mỗi ngày chỉ có vài văn bản, một tiến trình Python trong Airflow là đủ và chạy thử được ngay ở máy. Danh mục Glue thì dùng ở mọi bước.</td><td>Số đo ở bước 6 cho thấy Spark đáng dùng</td></tr>
       <tr><td>AgentCore Runtime</td><td>Bedrock Agents đời cũ</td><td>Bản đời cũ <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/agents-classic-maintenance-mode.html">đã đóng với khách hàng mới</a>.</td><td>Không dự kiến</td></tr>
       <tr><td>Airflow trên Kubernetes</td><td>Step Functions</td><td>Step Functions rẻ hơn và đủ dùng cho lịch chạy mỗi ngày. Chọn Airflow vì việc chạy lại và nạp bù theo khoảng ngày có sẵn, và vì dự án này còn để thực hành vận hành nó.</td><td>Giữ cụm tốn công hơn lợi ích</td></tr>
       <tr><td>Mỗi việc một pod (KubernetesExecutor)</td><td>Worker chạy sẵn</td><td>Không có worker ngồi chờ, mỗi việc có giới hạn bộ nhớ riêng. Đổi lại, mỗi việc chờ thêm 5 đến 16 giây để pod khởi động, đo trên cụm ở máy.</td><td>Nhiều việc rất ngắn</td></tr>
@@ -497,7 +499,7 @@ WHERE provision_id = :id AND valid @&gt; CAST(:ngay AS date);</code></pre>
 
 <section id="chi-phi">
   <h2>Chi phí</h2>
-  <p>Nguyên tắc là không để cụm hay GPU nào chạy khi không có việc. Giá dưới đây đọc từ trang của AWS ngày 30 và 31/12/2026, vùng us-east-1, riêng giá Claude đọc từ trang của Anthropic; cột cuối là phép tính theo giả định ghi kèm.</p>
+  <p>Nguyên tắc là không để cụm hay GPU nào chạy khi không có việc. Giá dưới đây đọc từ trang và API giá của AWS từ ngày 30/12/2026 đến 01/01/2027, vùng us-east-1, riêng giá Claude đọc từ trang của Anthropic; cột cuối là phép tính theo giả định ghi kèm.</p>
   <div class="table"><table>
     <thead><tr><th>Thành phần</th><th>Đơn giá</th><th>Ước tính cho 30 ngày</th></tr></thead>
     <tbody>
@@ -509,6 +511,7 @@ WHERE provision_id = :id AND valid @&gt; CAST(:ngay AS date);</code></pre>
       <tr><td><a href="https://aws.amazon.com/rds/aurora/pricing/">Aurora Serverless v2</a></td><td class="num">$0,12 mỗi ACU-giờ, bằng 0 khi dừng</td><td class="num">$3,6 nếu mỗi ngày bật 2 giờ ở mức 0,5 ACU, chưa tính lưu trữ</td></tr>
       <tr><td><a href="https://aws.amazon.com/bedrock/agentcore/pricing/">AgentCore Runtime</a></td><td class="num">$0,1276 mỗi vCPU-giờ và $0,0169 mỗi GB-giờ (ARM)</td><td>Theo lượng câu hỏi, chưa ước tính</td></tr>
       <tr><td>Huấn luyện trên SageMaker</td><td>Chưa có giá. <a href="https://docs.aws.amazon.com/sagemaker/latest/dg/model-managed-spot-training.html">Spot</a> giảm tới 90% so với giá thường</td><td>Chưa ước tính</td></tr>
+      <tr><td><a href="https://aws.amazon.com/glue/pricing/">Glue ETL</a> ở bước 6</td><td class="num">$0,308 mỗi DPU-giờ từ Glue 6.0, tính theo giây, tối thiểu 1 phút và 2 DPU</td><td class="num">Khoảng $0,10 cho một lần chạy 10 phút với 2 DPU. Mặc định là 10 DPU, nên phải đặt tay</td></tr>
       <tr><td>Endpoint GPU bật liên tục (không dùng)</td><td class="num">$1,52 mỗi giờ cho <code>ml.g5.2xlarge</code>, theo <a href="https://aws.amazon.com/sagemaker-ai/pricing/">ví dụ của AWS</a></td><td class="num">Khoảng $1.094, là lý do thiết kế tránh cách này</td></tr>
     </tbody>
   </table></div>
@@ -524,7 +527,7 @@ WHERE provision_id = :id AND valid @&gt; CAST(:ngay AS date);</code></pre>
     <li><strong>Trích bằng LLM trên Bedrock.</strong> Chấm Claude Haiku 5.5 và Qwen3 Next 80B trên <code>dev</code>, so với regex. Nếu có model thắng regex thì nó trích chính, còn regex đối chiếu. Đi tiếp khi có điểm trên nhãn đã duyệt và chi phí thật cho mỗi 1.000 văn bản.</li>
     <li><strong>Huấn luyện LoRA.</strong> Gán nhãn 240 văn bản <code>test</code>, chuẩn bị dữ liệu huấn luyện từ lĩnh vực khác, huấn luyện Qwen3-4B trên SageMaker, rồi chấm cả bốn ứng viên đúng một lần trên <code>test</code>. Đi tiếp khi có bảng so sánh trước và sau khi huấn luyện, kể cả khi LoRA thua.</li>
     <li><strong>Cam kết và diễn tập.</strong> Đo bốn cam kết, dựng bảng theo dõi và cảnh báo, làm bốn buổi diễn tập sự cố. Đi tiếp khi cả bốn lần cảnh báo đều tới trước người.</li>
-    <li><strong>Hiệu năng.</strong> Nạp 10,5 triệu trích dẫn, đo trước và sau từng thay đổi. Đi tiếp khi có bảng kết quả, kể cả các thử nghiệm thất bại.</li>
+    <li><strong>Hiệu năng.</strong> Nạp 10,5 triệu trích dẫn, đo trước và sau từng thay đổi, rồi so dbt trên Athena với Spark trên Glue ETL. Đi tiếp khi có bảng kết quả, kể cả các thử nghiệm thất bại.</li>
     <li><strong>Người dùng dữ liệu.</strong> Kho tra cứu trên Aurora, tool đọc, agent, trace và test chèn lệnh.</li>
   </ol>
 </section>
@@ -549,7 +552,7 @@ WHERE provision_id = :id AND valid @&gt; CAST(:ngay AS date);</code></pre>
 </section>
 
 <footer>
-  <p>Bản nháp ngày 30/12/2026, lộ trình cập nhật ngày 31/12/2026. Đã có code cho bước 1 và DAG <code>daily</code> với năm bước đầu, lưu trên ổ đĩa trong cụm; mọi phần khác trong trang này là thiết kế. Mức lương và ngày hiệu lực của Nghị định <a href="https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-293-2025-nd-cp-quy-dinh-muc-luong-toi-thieu-doi-voi-nguoi-lao-dong-lam-viec-theo-hop-dong-lao-dong--183939">293/2025</a> và <a href="https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-399-2026-nd-cp-quy-dinh-muc-luong-toi-thieu-doi-voi-nguoi-lao-dong-lam-viec-theo-hop-dong-lao-dong--2c7794b0-f54c-11f1-b65c-ab10af4be466">399/2026</a> đọc từ vbpl.vn; ba nghị định trước đó lấy từ nguồn thứ cấp và chưa đối chiếu bản gốc.</p>
+  <p>Bản nháp ngày 30/12/2026, lộ trình cập nhật ngày 01/01/2027. Đã có code cho bước 1 và DAG <code>daily</code> với năm bước đầu, lưu trên ổ đĩa trong cụm; mọi phần khác trong trang này là thiết kế. Mức lương và ngày hiệu lực của Nghị định <a href="https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-293-2025-nd-cp-quy-dinh-muc-luong-toi-thieu-doi-voi-nguoi-lao-dong-lam-viec-theo-hop-dong-lao-dong--183939">293/2025</a> và <a href="https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-399-2026-nd-cp-quy-dinh-muc-luong-toi-thieu-doi-voi-nguoi-lao-dong-lam-viec-theo-hop-dong-lao-dong--2c7794b0-f54c-11f1-b65c-ab10af4be466">399/2026</a> đọc từ vbpl.vn; ba nghị định trước đó lấy từ nguồn thứ cấp và chưa đối chiếu bản gốc.</p>
 </footer>
 </main>
 
