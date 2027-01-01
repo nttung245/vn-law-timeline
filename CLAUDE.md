@@ -31,6 +31,8 @@ terraform fmt -check -recursive infra
 terraform -chdir=infra/envs/dev init -backend=false -lockfile=readonly && terraform -chdir=infra/envs/dev validate  # same for infra/bootstrap
 ```
 
+`uv run --extra lake vnlaw score bedrock dev --model deepseek.v3.2 --include-unreviewed` calls a paid model on Bedrock with the signed-in AWS account. Answers vary between identical runs (F1 moved by 0.02 even at temperature 0), so compare prompts over several runs, and tell the user the cost first.
+
 `score llm` needs `VNLAW_LLM_BASE_URL` and `VNLAW_LLM_MODEL` pointing at an OpenAI-style API (optional `VNLAW_LLM_API_KEY`).
 
 CI does not check F1. After touching `regex_baseline.py`, `refs.py`, `parse.py` or the LLM prompt, compare `score` on `dev` before and after.
