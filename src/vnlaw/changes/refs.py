@@ -14,7 +14,8 @@ _LEVELS = {
     "muc": (r"(?i:mục)", _ROMAN),
     "chuong": (r"(?i:chương)", _ROMAN),
     "phu-luc": (r"(?i:phụ lục)(?: số)?", _ROMAN),
-    "mau": (r"(?i:mẫu)(?: số)?", r"\d+[\w.-]*\w|\d+"),
+    # Mẫu có thể mang mã chữ: "Mẫu TP-CC-35", "Mẫu B03-Q".
+    "mau": (r"(?i:mẫu)(?: số)?", r"(?:[A-ZĐ]+-)*[A-ZĐ]*\d(?:[\w.-]*\w)?"),
 }
 _TOKEN = re.compile(
     "|".join(
