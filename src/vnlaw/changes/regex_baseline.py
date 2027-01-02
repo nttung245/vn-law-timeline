@@ -17,6 +17,12 @@ from vnlaw.documents import DOC_NUMBER, Document, Paragraph
 
 _LABEL = re.compile(r"^(?:Điều\s+\d+[a-zđ]?\.|\d+[a-zđ]?[.)]|[a-zđ]{1,2}\d?[.)])\s*")
 _COMMAND = re.compile(r"^(Sửa đổi|Bổ sung|Thay thế|Thay cụm từ|Bãi bỏ|Hủy bỏ|Huỷ bỏ|Bỏ)\b")
+# Câu đảo: "Khoản 4 Điều 19 được sửa đổi như sau", "Điều 17 sửa đổi, bổ sung như sau".
+_PASSIVE = re.compile(
+    r"^(?P<what>(?:điều|khoản|điểm|mục|chương|phụ lục|mẫu)\s.*?)\s+(?:được )?"
+    r"(?P<verbs>(?:sửa đổi|bổ sung|thay thế)\b.*?)\s+như sau\b",
+    re.I,
+)
 _QUOTED = re.compile(r"“[^”]*”|\"[^\"]*\"")
 _PHRASE = re.compile(
     r"\b(?:cụm từ|từ|chữ|nội dung|quy định|công thức tính)(?: sau)?\s*:?\s*(?:“|\"|\x00)"
@@ -80,13 +86,26 @@ def extract(doc: Document) -> list[ChangeEvent]:
         events += found
         if p.kind != "content":
             contexts[p.id] = context
-    return _unique(events)
+    return _unique(_without_old_wording(events))
+
+
+def _without_old_wording(events: list[ChangeEvent]) -> list[ChangeEvent]:
+    """Bỏ các lệnh "bãi bỏ" đúng điều khoản mà chính văn bản này vừa sửa, như ở Nghị định 81/2012.
+
+    Chúng chỉ nói lời văn cũ không dùng nữa. Giữ lại thì điều khoản bị coi là đã chết.
+    """
+    amended = {e.target for e in events if e.action is Action.AMEND}
+    return [e for e in events if e.action is not Action.REPEAL or e.target not in amended]
 
 
 def _read(doc: Document, p: Paragraph, parent: Context) -> tuple[list[ChangeEvent], Context]:
     text = _SPLIT_NUMBER.sub(r"\1-", _LABEL.sub("", p.text))
     # Xóa chữ trong ngoặc kép để không đọc nhầm điều khoản nằm trong lời văn mới.
     bare = _QUOTED.sub("\x00", text)
+    passive = _PASSIVE.match(bare)
+    if passive and parse_refs(passive["what"]):
+        amends = re.search(r"sửa đổi|thay thế", passive["verbs"])
+        bare = f"{'Sửa đổi' if amends else 'Bổ sung'} {passive['what']} như sau"
     command = _COMMAND.match(bare)
     if not command:
         document = _amended_document(doc, bare) or parent.document
@@ -106,6 +125,8 @@ def _read(doc: Document, p: Paragraph, parent: Context) -> tuple[list[ChangeEven
     if not refs and action is Action.REPEAL:
         context = replace(context, expiring=_heads_a_list(bare))
         return _repeals(doc, p, head), context
+    if action is Action.REPEAL and len(_other_numbers(doc, current)) > 1:
+        return _repeals_in_several(doc, p, current), context
     if not document:
         return [], context
     return [_event(p, action, f"{document}#{r.id}") for r in refs if r.id], context
@@ -125,6 +146,17 @@ def _repeals(doc: Document, p: Paragraph, head: str) -> list[ChangeEvent]:
         for number in _other_numbers(doc, names):
             found.setdefault(number, Action.REPEAL if partial else Action.EXPIRE)
     return [_event(p, action, number) for number, action in found.items()]
+
+
+def _repeals_in_several(doc: Document, p: Paragraph, head: str) -> list[ChangeEvent]:
+    """ "Bãi bỏ Điều 26 của Nghị định số A, khoản 2 Điều 17 của Nghị định số B"."""
+    return [
+        _event(p, Action.REPEAL, f"{number}#{i}")
+        for part in _COMMAND.sub("", head).split(";")
+        for number, ids in _names(part)
+        if number != doc.number
+        for i in ids
+    ]
 
 
 def _action(head: str) -> Action:
