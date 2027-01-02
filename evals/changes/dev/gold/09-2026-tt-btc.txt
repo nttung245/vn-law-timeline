@@ -2,4 +2,4 @@
 // https://vbpl.vn/van-ban/chi-tiet/thong-tu-09-2026-tt-btc-quy-dinh-ve-viec-tao-lap-so-bao-hiem-xa-hoi-the-bao-hiem-y-te-ban-dien-tu--3c7280b0-58e8-11f1-8ac3-d768273af8f0
 // có hiệu lực từ 2026-02-03
 // không gây ra thay đổi nào. Trang của vbpl.vn chép toàn văn hai lần.
-reviewed: no
+reviewed: ai

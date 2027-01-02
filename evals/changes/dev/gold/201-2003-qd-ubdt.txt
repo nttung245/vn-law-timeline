@@ -2,4 +2,4 @@
 // https://vbpl.vn/van-ban/chi-tiet/quyet-dinh-so-201-2003-qd-ubdt-ve-viec-thanh-lap-doanh-nghiep-nha-nuoc-cong-ty-hop-tac-lao-dong-voi-nuoc-ngoai-thuoc-uy-ban-dan-toc--182589
 // có hiệu lực từ 2003-09-09
 // không gây ra thay đổi nào
-reviewed: no
+reviewed: ai

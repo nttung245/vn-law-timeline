@@ -2,7 +2,7 @@
 // https://vbpl.vn/van-ban/chi-tiet/thong-tu-so-30-2013-tt-bldtbxh-huong-dan-thi-hanh-mot-so-dieu-cua-nghi-dinh-so-44-2013-nd-cp-ngay-10-thang-5-nam-2013-cua-chinh-phu-quy-dinh-chi-tiet-thi-hanh-mot-so-dieu-cua-bo-luat-lao-dong-ve-hop-dong-lao-dong--43544
 // có hiệu lực từ 2013-12-10
 // các chế độ áp dụng từ 01/07/2013, nhưng hiệu lực thi hành là 10/12/2013
-reviewed: no
+reviewed: ai
 
 expire  21/2003/TT-BLĐTBXH  dieu-17.khoan-2
 expire  17/2009/TT-BLĐTBXH  dieu-17.khoan-2

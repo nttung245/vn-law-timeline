@@ -2,4 +2,4 @@
 // https://vbpl.vn/van-ban/chi-tiet/nghi-quyet-so-78-2025-ubtvqh15-ve-viec-ghi-nhan-thoi-gian-dong-bao-hiem-xa-hoi-bat-buoc-cua-chu-ho-kinh-doanh-da-tham-gia-truoc-ngay-luat-bao-hiem-xa-hoi-so-41-2024-qh15-co-hieu-luc-thi-hanh--179965
 // có hiệu lực từ 2025-07-01
 // không gây ra thay đổi nào
-reviewed: no
+reviewed: ai

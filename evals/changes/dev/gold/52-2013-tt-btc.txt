@@ -1,6 +1,6 @@
 // 52/2013/TT-BTC
 // https://vbpl.vn/van-ban/chi-tiet/thong-tu-so-52-2013-tt-btc-huong-dan-ho-tro-to-chuc-don-vi-su-dung-lao-dong-la-nguoi-dan-toc-thieu-so-tai-khu-vuc-mien-nui-vung-dac-biet-kho-khan-theo-quyet-dinh-so-42-2012-qd-ttg-ngay-08-10-2012-cua-thu-tuong-chinh-phu--46874
 // có hiệu lực từ 2013-06-18
-reviewed: no
+reviewed: ai
 
 expire  203/2011/TT-BTC  dieu-11.khoan-1

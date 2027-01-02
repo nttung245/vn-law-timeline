@@ -1,4 +1,4 @@
 // 17/2019/TT-BLĐTBXH
-reviewed: no
+reviewed: ai
 
 expire  26/2015/TT-BLĐTBXH  dieu-9.khoan-2

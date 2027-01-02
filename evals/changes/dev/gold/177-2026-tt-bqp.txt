@@ -1,0 +1,7 @@
+// 177/2026/TT-BQP
+// https://vbpl.vn/van-ban/chi-tiet/thong-tu-so-177-2026-tt-bqp-quy-dinh-ve-giao-dich-dien-tu-thuoc-linh-vuc-bao-hiem-xa-hoi-trong-bo-quoc-phong--d9923c00-ddb3-11f1-a2e0-1f68672b5b6e
+// có hiệu lực từ 2026-12-12
+reviewed: ai
+
+expire  136/2020/TT-BQP                 dieu-14.khoan-2
+amend   90/2025/TT-BQP#dieu-21.khoan-6  dieu-14.khoan-5

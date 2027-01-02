@@ -1,9 +1,9 @@
 // 17/2013/NĐ-CP
 // https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-17-2013-nd-cp-sua-doi-bo-sung-mot-so-dieu-cua-nghi-dinh-so-204-2004-nd-cp-ngay-14-thang-12-nam-2004-cua-chinh-phu-ve-che-do-tien-luong-doi-voi-can-bo-cong-chuc-vien-chuc-va-luc-luong-vu-trang--28090
 // có hiệu lực từ 2013-04-10
-// CẦN QUYẾT: khoản 2, 3, 4 sửa các bảng lương. Quy ước chưa có mã cho bảng, bản nháp tạm dùng `bang-2`.
+// Khoản 2, 3, 4 sửa các bảng lương, ghi mã `bang-2`, `bang-3`, `bang-6` theo quy ước cho bảng.
 // Khoản 3 vừa đổi tên gọi vừa thêm đối tượng trong Bảng 3, ghi một dòng amend.
-reviewed: no
+reviewed: ai
 target: 204/2004/NĐ-CP
 
 amend   #dieu-7.khoan-2.diem-a  dieu-1.khoan-1

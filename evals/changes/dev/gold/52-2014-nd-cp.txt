@@ -2,4 +2,4 @@
 // https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-52-2014-nd-cp-quy-dinh-dieu-kien-thu-tuc-cap-giay-phep-hoat-dong-dich-vu-viec-lam-cua-doanh-nghiep-hoat-dong-dich-vu-viec-lam--36141
 // có hiệu lực từ 2014-07-15
 // Điều 21 nhắc tới 19/2005/NĐ-CP và 71/2008/NĐ-CP, nhưng chỉ là quy định chuyển tiếp. Không gây ra thay đổi nào.
-reviewed: no
+reviewed: ai

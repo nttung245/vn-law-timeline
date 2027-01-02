@@ -44,17 +44,21 @@ Văn bản không gây ra thay đổi nào vẫn cần nhãn: ghi `reviewed: yes
   `#dieu-7.khoan-2.diem-b`, không ghi thêm `#dieu-7`.
 - Dòng dẫn như "Sửa đổi, bổ sung một số điều của Luật …" không phải là thay đổi.
 - Điểm "đ" ghi là `diem-dd`, để phân biệt với điểm "d".
-- Mã khác: `phu-luc-i`, `chuong-iv`, `chuong-iii.muc-4a`, `mau-07`.
+- Mã khác: `phu-luc-i`, `chuong-iv`, `chuong-iii.muc-4a`, `mau-07`, và `bang-2` cho bảng lương.
+- Văn bản đời cũ chia theo phần và tiết: `phan-iv.muc-1`, `phan-ii.khoan-1.tiet-1-2`. Số mẫu chép như
+  văn bản ghi: "Mẫu số 1" là `mau-1`, "Mẫu số 01" là `mau-01`.
 - Quy định chuyển tiếp ("hồ sơ đã nộp thì tiếp tục theo …") không phải là thay đổi.
+- Văn bản hợp nhất chỉ chép lại luật đã sửa, nên tự nó không gây ra thay đổi nào.
+- Đính chính số thứ tự không phải là thay đổi.
 
 `score` chỉ tính file có `reviewed: yes`, trừ khi thêm `--include-unreviewed`.
 
 ## Trạng thái
 
-27 file trong `dev/gold` là bản nháp viết từ nguyên văn, chưa có người duyệt. Đọc lại từng file,
-sửa nếu sai, rồi đổi thành `reviewed: yes`. Dòng `CẦN QUYẾT` là chỗ quy ước chưa nói rõ.
+Cả 50 văn bản `dev` tách được đều có nhãn, 501 dòng, mang dấu `reviewed: ai`. Ngày 02/01/2027, hai Opus
+5.6 đọc nguyên văn và viết nhãn độc lập, không thấy bản nháp: trùng nhau 487 trên 489 thay đổi, và trùng
+hết với 27 nhãn nháp trước đó. Chưa có người duyệt, và cùng một loại model có thể sai giống nhau. Ai đọc
+và kiểm một file thì đổi nó thành `reviewed: yes`.
 
-23 văn bản `dev` đã tách còn chưa có nhãn. `vnlaw draft` tạo file trống cho chúng, nhưng khi chấm với
-`--include-unreviewed` thì file trống bị tính là "không gây ra thay đổi nào", nên chỉ tạo khi sắp
-gán. 10 văn bản khác trong mẫu chưa tách được: chín văn bản cũ không chia theo Điều, một văn bản
-thiếu ngày ban hành.
+10 văn bản khác trong mẫu chưa tách được: chín văn bản cũ không chia theo Điều, một văn bản thiếu ngày
+ban hành.
