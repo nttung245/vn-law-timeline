@@ -1,0 +1,12 @@
+// 07/2025/TT-BNV
+// https://vbpl.vn/van-ban/chi-tiet/thong-tu-so-07-2025-tt-bnv-huong-dan-thuc-hien-quan-ly-lao-dong-tien-luong-thu-lao-tien-thuong-doi-voi-cac-to-chuc-theo-quy-dinh-tai-khoan-5-va-khoan-8-dieu-34-nghi-dinh-so-44-2025-nd-cp-ngay-28-thang-02-nam-2025-cua-chinh-phu-quy-dinh-quan-ly-lao-dong-tien-luong-thu-lao-tien-thuong-trong-doanh-nghiep-nha-nuoc--177753
+// có hiệu lực từ 2025-07-15
+reviewed: ai
+
+expire  32/2016/TT-BLĐTBXH  dieu-21.khoan-2.diem-a
+expire  34/2016/TT-BLĐTBXH  dieu-21.khoan-2.diem-b
+expire  45/2016/TT-BLĐTBXH  dieu-21.khoan-2.diem-c
+expire  04/2019/TT-BLĐTBXH  dieu-21.khoan-2.diem-d
+expire  34/2019/TT-BLĐTBXH  dieu-21.khoan-2.diem-dd
+expire  12/2022/TT-BLĐTBXH  dieu-21.khoan-2.diem-e
+expire  13/2022/TT-BLĐTBXH  dieu-21.khoan-2.diem-g

@@ -1,5 +1,5 @@
 // 19/2026/TT-BYT
-reviewed: no
+reviewed: ai
 target: 01/2019/TT-BLĐTBXH
 
 amend         #dieu-2.khoan-1          dieu-1.khoan-1

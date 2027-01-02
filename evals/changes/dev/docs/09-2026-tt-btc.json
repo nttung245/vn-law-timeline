@@ -1,0 +1,742 @@
+{
+ "number": "09/2026/TT-BTC",
+ "title": "Thông tư 09/2026/TT-BTC Quy định về việc tạo lập sổ bảo hiểm xã hội, thẻ bảo hiểm y tế bản điện tử",
+ "url": "https://vbpl.vn/van-ban/chi-tiet/thong-tu-09-2026-tt-btc-quy-dinh-ve-viec-tao-lap-so-bao-hiem-xa-hoi-the-bao-hiem-y-te-ban-dien-tu--3c7280b0-58e8-11f1-8ac3-d768273af8f0",
+ "issued": "2026-02-03",
+ "effective_from": "2026-02-03",
+ "effective_to": null,
+ "paragraphs": [
+  {
+   "id": "",
+   "kind": "preamble",
+   "text": "BỘ TÀI CHÍNH",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "preamble",
+   "text": "CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "preamble",
+   "text": "Độc lập - Tự do - Hạnh phúc",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "preamble",
+   "text": "-----------------------------",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "preamble",
+   "text": "Số: 09/2026/TT-BTC",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "preamble",
+   "text": "Hà Nội, ngày 03 tháng 02 năm 2026",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "preamble",
+   "text": "THÔNG TƯ",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "preamble",
+   "text": "Quy định về việc tạo lập sổ bảo hiểm xã hội, thẻ bảo hiểm y tế bản điện tử Số và ký hiệu HS: ...",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "preamble",
+   "text": "Căn cứ Luật Bảo hiểm xã hội số 41/2024/QH15;",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "preamble",
+   "text": "Căn cứ Luật Bảo hiểm y tế số 25/2008/QH12 được sửa đổi, bổ sung bởi Luật sửa đổi, bổ sung một số điều của Luật Bảo hiểm y tế số 46/2014/QH13 và Luật sửa đổi, bổ sung một số điều của Luật Bảo hiểm y tế số 51/2024/QH15;",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "preamble",
+   "text": "Căn cứ Luật Giao dịch điện tử số 20/2023/QH15;",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "preamble",
+   "text": "Căn cứ Nghị định số 188/2025/NĐ-CP của Chính phủ quy định chi tiết và hướng dẫn thi hành một số điều của Luật Bảo hiểm y tế;",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "preamble",
+   "text": "Căn cứ Nghị định số 164/2025/NĐ-CP của Chính phủ quy định về giao dịch điện tử trong lĩnh vực bảo hiểm xã hội và Cơ sở dữ liệu quốc gia về bảo hiểm;",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "preamble",
+   "text": "Căn cứ Nghị định số 29/2025/NĐ-CP của Chính phủ quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Tài chính được sửa đổi bổ sung bởi Nghị định số 166/2025/NĐ-CP;",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "preamble",
+   "text": "Theo đề nghị của Giám đốc Bảo hiểm xã hội Việt Nam;",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "preamble",
+   "text": "Bộ trưởng Bộ Tài chính ban hành Thông tư quy định về việc tạo lập sổ bảo hiểm xã hội, thẻ bảo hiểm y tế bản điện tử.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-1",
+   "kind": "article",
+   "text": "Điều 1. Phạm vi điều chỉnh và đối tượng áp dụng",
+   "quoted": false
+  },
+  {
+   "id": "dieu-1.khoan-1",
+   "kind": "clause",
+   "text": "1. Phạm vi điều chỉnh",
+   "quoted": false
+  },
+  {
+   "id": "dieu-1.khoan-1.diem-a",
+   "kind": "item",
+   "text": "a) Thông tư này quy định về việc tạo lập và sử dụng sổ bảo hiểm xã hội, thẻ bảo hiểm y tế bản điện tử đối với người tham gia bảo hiểm xã hội, bảo hiểm y tế, bảo hiểm thất nghiệp.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-1.khoan-1.diem-b",
+   "kind": "item",
+   "text": "b) Thông tư này không áp dụng về việc tạo lập sổ bảo hiểm xã hội, thẻ bảo hiểm y tế bản điện tử đối với người tham gia bảo hiểm xã hội, bảo hiểm y tế, bảo hiểm thất nghiệp do Bộ Quốc phòng, Bộ Công an quản lý.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-1.khoan-2",
+   "kind": "clause",
+   "text": "2. Đối tượng áp dụng",
+   "quoted": false
+  },
+  {
+   "id": "dieu-1.khoan-2.diem-a",
+   "kind": "item",
+   "text": "a) Cá nhân tham gia bảo hiểm xã hội, bảo hiểm y tế, bảo hiểm thất nghiệp (gọi chung là người tham gia).",
+   "quoted": false
+  },
+  {
+   "id": "dieu-1.khoan-2.diem-b",
+   "kind": "item",
+   "text": "b) Người sử dụng lao động, cơ quan, tổ chức quản lý người tham gia (gọi chung là đơn vị).",
+   "quoted": false
+  },
+  {
+   "id": "dieu-1.khoan-2.diem-c",
+   "kind": "item",
+   "text": "c) Tổ chức và cá nhân thuộc hệ thống Bảo hiểm xã hội Việt Nam.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-1.khoan-2.diem-d",
+   "kind": "item",
+   "text": "d) Cơ quan, tổ chức, cá nhân khác có liên quan.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-2",
+   "kind": "article",
+   "text": "Điều 2. Nguyên tắc thực hiện",
+   "quoted": false
+  },
+  {
+   "id": "dieu-2.khoan-1",
+   "kind": "clause",
+   "text": "1. Đơn vị, người tham gia thực hiện giao dịch điện tử trong lĩnh vực bảo hiểm xã hội, bảo hiểm y tế, bảo hiểm thất nghiệp và nhận kết quả giải quyết tại kho quản lý dữ liệu điện tử của đơn vị, người tham gia.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-2.khoan-2",
+   "kind": "clause",
+   "text": "2. Việc tạo lập sổ bảo hiểm xã hội, thẻ bảo hiểm y tế bản điện tử phải thực hiện bằng phương tiện điện tử bảo đảm chặt chẽ, đúng quy định của pháp luật về bảo hiểm xã hội, bảo hiểm y tế, bảo hiểm thất nghiệp.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-2.khoan-3",
+   "kind": "clause",
+   "text": "3. Nội dung ghi trên sổ bảo hiểm xã hội, thẻ bảo hiểm y tế bản điện tử phải trùng khớp với thông tin lưu trữ tại cơ sở dữ liệu quốc gia về bảo hiểm. Các thông tin trên sổ bảo hiểm xã hội, thẻ bảo hiểm y tế bản điện tử khi có thay đổi, điều chỉnh theo đề nghị của đơn vị, người tham gia hoặc giải quyết hưởng các chế độ bảo hiểm xã hội, bảo hiểm thất nghiệp phải được cập nhật vào Cơ sở dữ liệu quốc gia về bảo hiểm kịp thời, đúng quy định.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-3",
+   "kind": "article",
+   "text": "Điều 3. Sổ bảo hiểm xã hội bản điện tử",
+   "quoted": false
+  },
+  {
+   "id": "dieu-3.khoan-1",
+   "kind": "clause",
+   "text": "1. Sổ bảo hiểm xã hội bản điện tử theo quy định tại Điều 8 Nghị định số 164/2025/NĐ-CP do cơ quan bảo hiểm xã hội tạo lập bằng phương tiện điện tử từ Cơ sở dữ liệu quốc gia về bảo hiểm theo mã số bảo hiểm xã hội duy nhất; được lưu trữ, cập nhật thường xuyên tại kho quản lý dữ liệu điện tử của người tham gia và được tích hợp với tài khoản định danh điện tử (VNeID) mức độ 2, tài khoản bảo hiểm xã hội số (VssID).",
+   "quoted": false
+  },
+  {
+   "id": "dieu-3.khoan-2",
+   "kind": "clause",
+   "text": "2. Sổ bảo hiểm xã hội bản điện tử chứa đựng thông tin đầy đủ như sổ bảo hiểm xã hội bản giấy.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-4",
+   "kind": "article",
+   "text": "Điều 4. Thẻ bảo hiểm y tế bản điện tử",
+   "quoted": false
+  },
+  {
+   "id": "dieu-4.khoan-1",
+   "kind": "clause",
+   "text": "1. Thẻ bảo hiểm y tế bản điện tử theo quy định tại Điều 10 Nghị định số 188/2025/NĐ-CP do cơ quan bảo hiểm xã hội lập bằng phương tiện điện tử từ Cơ sở dữ liệu quốc gia về bảo hiểm theo mã số bảo hiểm xã hội duy nhất; được lưu trữ, cập nhật thường xuyên tại kho quản lý dữ liệu điện tử của người tham gia và được tích hợp với tài khoản bảo hiểm xã hội số (VssID), liên kết với tài khoản định danh điện tử (VNeID) mức độ 2.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-4.khoan-2",
+   "kind": "clause",
+   "text": "2. Thẻ bảo hiểm y tế bản điện tử chứa đựng thông tin theo quy định tại Điều 10 Nghị định số 188/2025/NĐ-CP ngày 01 tháng 7 năm 2025 của Chính phủ quy định chi tiết và hướng dẫn thi hành một số điều của Luật Bảo hiểm y tế.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5",
+   "kind": "article",
+   "text": "Điều 5. Phương pháp tạo lập sổ bảo hiểm xã hội, thẻ bảo hiểm y tế bản điện tử",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-1",
+   "kind": "clause",
+   "text": "1. Trách nhiệm của đơn vị, người tham gia",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-1.diem-a",
+   "kind": "item",
+   "text": "a) Kê khai, nộp hồ sơ đăng ký tham gia, điều chỉnh thông tin bảo hiểm xã hội, bảo hiểm y tế, bảo hiểm thất nghiệp bằng phương thức giao dịch điện tử theo quy định tại Điều 28, Điều 29 Luật Bảo hiểm xã hội; Điều 17 Luật Bảo hiểm y tế và Điều 14, Điều 15, Điều 17 Nghị định số 143/2024/NĐ-CP quy định về bảo hiểm tai nạn lao động theo hình thức tự nguyện đối với người lao động làm việc không theo hợp đồng lao động.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-1.diem-b",
+   "kind": "item",
+   "text": "b) Đóng tiền đầy đủ, kịp thời, đúng quy định theo Điều 33, Điều 34 Luật Bảo hiểm xã hội; Điều 13, Điều 15 Luật Bảo hiểm y tế và Điều 11 Nghị định số 143/2024/NĐ-CP.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-2",
+   "kind": "clause",
+   "text": "2. Trách nhiệm của cơ quan bảo hiểm xã hội",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-2.diem-a",
+   "kind": "item",
+   "text": "a) Tiếp nhận, cập nhật, xử lý hồ sơ thủ tục hành chính, dịch vụ công về bảo hiểm xã hội, bảo hiểm y tế, bảo hiểm thất nghiệp và tiền đóng của đơn vị, người tham gia vào Cơ sở dữ liệu quốc gia về bảo hiểm.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-2.diem-b",
+   "kind": "item",
+   "text": "b) Ghi nhận, xác thực sổ bảo hiểm xã hội, thẻ bảo hiểm y tế bản điện tử vào Cơ sở dữ liệu quốc gia về bảo hiểm và trả kết quả vào kho quản lý dữ liệu điện tử, hòm thư điện tử (Email) của người tham gia.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-2.diem-c",
+   "kind": "item",
+   "text": "c) Trả danh sách tham gia và kết quả đóng bảo hiểm xã hội, bảo hiểm y tế, bảo hiểm thất nghiệp bản điện tử vào kho quản lý dữ liệu điện tử của đơn vị.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-6",
+   "kind": "article",
+   "text": "Điều 6. Sử dụng sổ bảo hiểm xã hội, thẻ bảo hiểm y tế bản điện tử",
+   "quoted": false
+  },
+  {
+   "id": "dieu-6.khoan-1",
+   "kind": "clause",
+   "text": "1. Người tham gia truy cập ứng dụng Định danh điện tử quốc gia (VNeID) mức độ 2 hoặc ứng dụng Bảo hiểm xã hội số (VssID) hoặc hòm thư điện tử (Email) nhận và sử dụng sổ bảo hiểm xã hội bản điện tử để giải quyết các chế độ bảo hiểm xã hội, bảo hiểm thất nghiệp; sử dụng thẻ bảo hiểm y tế bản điện tử để khám bệnh, chữa bệnh tại các cơ sở khám bệnh, chữa bệnh bảo hiểm y tế và thanh toán chi phí khám, chữa bệnh bảo hiểm y tế.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-6.khoan-2",
+   "kind": "clause",
+   "text": "2. Cơ quan, tổ chức thực hiện giải quyết các chế độ bảo hiểm xã hội, bảo hiểm thất nghiệp theo quy định của pháp luật không yêu cầu cung cấp sổ bảo hiểm xã hội bản giấy khi người tham gia nộp sổ bảo hiểm xã hội bản điện tử.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-6.khoan-3",
+   "kind": "clause",
+   "text": "3. Cơ sở khám bệnh, chữa bệnh bảo hiểm y tế không yêu cầu người tham gia cung cấp thẻ bảo hiểm y tế bản giấy khi khám bệnh, chữa bệnh bằng thẻ bảo hiểm y tế bản điện tử và có trách nhiệm tra cứu giá trị sử dụng thẻ bảo hiểm y tế trên Cơ sở dữ liệu quốc gia về bảo hiểm.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-7",
+   "kind": "article",
+   "text": "Điều 7. Tổ chức thực hiện",
+   "quoted": false
+  },
+  {
+   "id": "dieu-7.khoan-1",
+   "kind": "clause",
+   "text": "1. Bảo hiểm xã hội Việt Nam",
+   "quoted": false
+  },
+  {
+   "id": "dieu-7.khoan-1.diem-a",
+   "kind": "item",
+   "text": "a) Giám đốc Bảo hiểm xã hội Việt Nam ban hành các quy trình nghiệp vụ, phân cấp, hướng dẫn cơ quan bảo hiểm xã hội các cấp thực hiện theo quy định tại Thông tư này.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-7.khoan-1.diem-b",
+   "kind": "item",
+   "text": "b) Xây dựng, quản lý, vận hành phần mềm nghiệp vụ, hệ thống thông tin, bảo mật thông tin trong lĩnh vực bảo hiểm xã hội, bảo hiểm y tế, bảo hiểm thất nghiệp bảo đảm an toàn, hiệu quả; Thực hiện cung cấp thông tin về việc đóng, hưởng bảo hiểm xã hội, bảo hiểm y tế, bảo hiểm thất nghiệp bằng phương tiện điện tử.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-7.khoan-1.diem-c",
+   "kind": "item",
+   "text": "c) Xây dựng biểu mẫu dưới dạng biểu mẫu điện tử (E-form) và các thành phần hồ sơ được thay thế bằng dữ liệu điện tử khi thực hiện Dịch vụ công trực tuyến toàn trình trong lĩnh vực bảo hiểm xã hội, bảo hiểm y tế, bảo hiểm thất nghiệp trình Bộ Tài chính ban hành.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-7.khoan-2",
+   "kind": "clause",
+   "text": "2. Bảo hiểm xã hội tỉnh, thành phố trực thuộc Trung ương; Bảo hiểm xã hội cơ sở hướng dẫn, tuyên truyền, phổ biến đến đơn vị, người tham gia thực hiện theo quy định tại Thông tư này và theo hướng dẫn của Bảo hiểm xã hội Việt Nam.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-7.khoan-3",
+   "kind": "clause",
+   "text": "3. Cơ quan, tổ chức, đơn vị và người tham gia chịu trách nhiệm thực hiện các nội dung của Thông tư này.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-8",
+   "kind": "article",
+   "text": "Điều 8. Điều khoản chuyển tiếp",
+   "quoted": false
+  },
+  {
+   "id": "dieu-8.khoan-1",
+   "kind": "clause",
+   "text": "1. Sổ bảo hiểm xã hội bản giấy chưa được giải quyết các chế độ bảo hiểm xã hội và chưa được cập nhật vào Cơ sở dữ liệu quốc gia về bảo hiểm thì cơ quan bảo hiểm xã hội phải cập nhật vào Cơ sở dữ liệu quốc gia về bảo hiểm để làm cơ sở giải quyết các chế độ bảo hiểm xã hội.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-8.khoan-2",
+   "kind": "clause",
+   "text": "2. Thẻ bảo hiểm y tế của người tham gia đang thể hiện trên ứng dụng Bảo hiểm xã hội số (VssID) được cơ quan bảo hiểm xã hội cấp trước ngày Thông tư này có hiệu lực tiếp tục có giá trị pháp lý như bản giấy và được quản lý, sử dụng theo quy định tại Thông tư này.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-9",
+   "kind": "article",
+   "text": "Điều 9. Hiệu lực thi hành",
+   "quoted": false
+  },
+  {
+   "id": "dieu-9.khoan-1",
+   "kind": "clause",
+   "text": "1. Thông tư này có hiệu lực thi hành kể từ ngày 03 tháng 02 năm 2026.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-9.khoan-2",
+   "kind": "clause",
+   "text": "2. Trong quá trình thực hiện nếu phát sinh vướng mắc, đề nghị phản ánh kịp thời về Bộ Tài chính để hướng dẫn giải quyết.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-9.khoan-2",
+   "kind": "content",
+   "text": "Điều 1. Phạm vi điều chỉnh và đối tượng áp dụng",
+   "quoted": false
+  },
+  {
+   "id": "dieu-9.khoan-2",
+   "kind": "content",
+   "text": "1. Phạm vi điều chỉnh",
+   "quoted": false
+  },
+  {
+   "id": "dieu-9.khoan-2",
+   "kind": "content",
+   "text": "a) Thông tư này quy định về việc tạo lập và sử dụng sổ bảo hiểm xã hội, thẻ bảo hiểm y tế bản điện tử đối với người tham gia bảo hiểm xã hội, bảo hiểm y tế, bảo hiểm thất nghiệp.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-9.khoan-2",
+   "kind": "content",
+   "text": "b) Thông tư này không áp dụng về việc tạo lập sổ bảo hiểm xã hội, thẻ bảo hiểm y tế bản điện tử đối với người tham gia bảo hiểm xã hội, bảo hiểm y tế, bảo hiểm thất nghiệp do Bộ Quốc phòng, Bộ Công an quản lý.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-9.khoan-2",
+   "kind": "content",
+   "text": "2. Đối tượng áp dụng",
+   "quoted": false
+  },
+  {
+   "id": "dieu-9.khoan-2",
+   "kind": "content",
+   "text": "a) Cá nhân tham gia bảo hiểm xã hội, bảo hiểm y tế, bảo hiểm thất nghiệp (gọi chung là người tham gia).",
+   "quoted": false
+  },
+  {
+   "id": "dieu-9.khoan-2",
+   "kind": "content",
+   "text": "b) Người sử dụng lao động, cơ quan, tổ chức quản lý người tham gia (gọi chung là đơn vị).",
+   "quoted": false
+  },
+  {
+   "id": "dieu-9.khoan-2",
+   "kind": "content",
+   "text": "c) Tổ chức và cá nhân thuộc hệ thống Bảo hiểm xã hội Việt Nam.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-9.khoan-2",
+   "kind": "content",
+   "text": "d) Cơ quan, tổ chức, cá nhân khác có liên quan.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-9.khoan-2",
+   "kind": "content",
+   "text": "Điều 2. Nguyên tắc thực hiện",
+   "quoted": false
+  },
+  {
+   "id": "dieu-9.khoan-2",
+   "kind": "content",
+   "text": "1. Đơn vị, người tham gia thực hiện giao dịch điện tử trong lĩnh vực bảo hiểm xã hội, bảo hiểm y tế, bảo hiểm thất nghiệp và nhận kết quả giải quyết tại kho quản lý dữ liệu điện tử của đơn vị, người tham gia.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-9.khoan-2",
+   "kind": "content",
+   "text": "2. Việc tạo lập sổ bảo hiểm xã hội, thẻ bảo hiểm y tế bản điện tử phải thực hiện bằng phương tiện điện tử bảo đảm chặt chẽ, đúng quy định của pháp luật về bảo hiểm xã hội, bảo hiểm y tế, bảo hiểm thất nghiệp.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-9.khoan-2",
+   "kind": "content",
+   "text": "3. Nội dung ghi trên sổ bảo hiểm xã hội, thẻ bảo hiểm y tế bản điện tử phải trùng khớp với thông tin lưu trữ tại cơ sở dữ liệu quốc gia về bảo hiểm. Các thông tin trên sổ bảo hiểm xã hội, thẻ bảo hiểm y tế bản điện tử khi có thay đổi, điều chỉnh theo đề nghị của đơn vị, người tham gia hoặc giải quyết hưởng các chế độ bảo hiểm xã hội, bảo hiểm thất nghiệp phải được cập nhật vào Cơ sở dữ liệu quốc gia về bảo hiểm kịp thời, đúng quy định.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-9.khoan-2",
+   "kind": "content",
+   "text": "Điều 3. Sổ bảo hiểm xã hội bản điện tử",
+   "quoted": false
+  },
+  {
+   "id": "dieu-9.khoan-2",
+   "kind": "content",
+   "text": "1. Sổ bảo hiểm xã hội bản điện tử theo quy định tại Điều 8 Nghị định số 164/2025/NĐ-CP do cơ quan bảo hiểm xã hội tạo lập bằng phương tiện điện tử từ Cơ sở dữ liệu quốc gia về bảo hiểm theo mã số bảo hiểm xã hội duy nhất; được lưu trữ, cập nhật thường xuyên tại kho quản lý dữ liệu điện tử của người tham gia và được tích hợp với tài khoản định danh điện tử (VNeID) mức độ 2, tài khoản bảo hiểm xã hội số (VssID).",
+   "quoted": false
+  },
+  {
+   "id": "dieu-9.khoan-2",
+   "kind": "content",
+   "text": "2. Sổ bảo hiểm xã hội bản điện tử chứa đựng thông tin đầy đủ như sổ bảo hiểm xã hội bản giấy.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-9.khoan-2",
+   "kind": "content",
+   "text": "Điều 4. Thẻ bảo hiểm y tế bản điện tử",
+   "quoted": false
+  },
+  {
+   "id": "dieu-9.khoan-2",
+   "kind": "content",
+   "text": "1. Thẻ bảo hiểm y tế bản điện tử theo quy định tại Điều 10 Nghị định số 188/2025/NĐ-CP do cơ quan bảo hiểm xã hội lập bằng phương tiện điện tử từ Cơ sở dữ liệu quốc gia về bảo hiểm theo mã số bảo hiểm xã hội duy nhất; được lưu trữ, cập nhật thường xuyên tại kho quản lý dữ liệu điện tử của người tham gia và được tích hợp với tài khoản bảo hiểm xã hội số (VssID), liên kết với tài khoản định danh điện tử (VNeID) mức độ 2.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-9.khoan-2",
+   "kind": "content",
+   "text": "2. Thẻ bảo hiểm y tế bản điện tử chứa đựng thông tin theo quy định tại Điều 10 Nghị định số 188/2025/NĐ-CP ngày 01 tháng 7 năm 2025 của Chính phủ quy định chi tiết và hướng dẫn thi hành một số điều của Luật Bảo hiểm y tế.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-9.khoan-2",
+   "kind": "content",
+   "text": "Điều 5. Phương pháp tạo lập sổ bảo hiểm xã hội, thẻ bảo hiểm y tế bản điện tử",
+   "quoted": false
+  },
+  {
+   "id": "dieu-9.khoan-2",
+   "kind": "content",
+   "text": "1. Trách nhiệm của đơn vị, người tham gia",
+   "quoted": false
+  },
+  {
+   "id": "dieu-9.khoan-2",
+   "kind": "content",
+   "text": "a) Kê khai, nộp hồ sơ đăng ký tham gia, điều chỉnh thông tin bảo hiểm xã hội, bảo hiểm y tế, bảo hiểm thất nghiệp bằng phương thức giao dịch điện tử theo quy định tại Điều 28, Điều 29 Luật Bảo hiểm xã hội; Điều 17 Luật Bảo hiểm y tế và Điều 14, Điều 15, Điều 17 Nghị định số 143/2024/NĐ-CP quy định về bảo hiểm tai nạn lao động theo hình thức tự nguyện đối với người lao động làm việc không theo hợp đồng lao động.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-9.khoan-2",
+   "kind": "content",
+   "text": "b) Đóng tiền đầy đủ, kịp thời, đúng quy định theo Điều 33, Điều 34 Luật Bảo hiểm xã hội; Điều 13, Điều 15 Luật Bảo hiểm y tế và Điều 11 Nghị định số 143/2024/NĐ-CP.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-9.khoan-2",
+   "kind": "content",
+   "text": "2. Trách nhiệm của cơ quan bảo hiểm xã hội",
+   "quoted": false
+  },
+  {
+   "id": "dieu-9.khoan-2",
+   "kind": "content",
+   "text": "a) Tiếp nhận, cập nhật, xử lý hồ sơ thủ tục hành chính, dịch vụ công về bảo hiểm xã hội, bảo hiểm y tế, bảo hiểm thất nghiệp và tiền đóng của đơn vị, người tham gia vào Cơ sở dữ liệu quốc gia về bảo hiểm.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-9.khoan-2",
+   "kind": "content",
+   "text": "b) Ghi nhận, xác thực sổ bảo hiểm xã hội, thẻ bảo hiểm y tế bản điện tử vào Cơ sở dữ liệu quốc gia về bảo hiểm và trả kết quả vào kho quản lý dữ liệu điện tử, hòm thư điện tử (Email) của người tham gia.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-9.khoan-2",
+   "kind": "content",
+   "text": "c) Trả danh sách tham gia và kết quả đóng bảo hiểm xã hội, bảo hiểm y tế, bảo hiểm thất nghiệp bản điện tử vào kho quản lý dữ liệu điện tử của đơn vị.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-9.khoan-2",
+   "kind": "content",
+   "text": "Điều 6. Sử dụng sổ bảo hiểm xã hội, thẻ bảo hiểm y tế bản điện tử",
+   "quoted": false
+  },
+  {
+   "id": "dieu-9.khoan-2",
+   "kind": "content",
+   "text": "1. Người tham gia truy cập ứng dụng Định danh điện tử quốc gia (VNeID) mức độ 2 hoặc ứng dụng Bảo hiểm xã hội số (VssID) hoặc hòm thư điện tử (Email) nhận và sử dụng sổ bảo hiểm xã hội bản điện tử để giải quyết các chế độ bảo hiểm xã hội, bảo hiểm thất nghiệp; sử dụng thẻ bảo hiểm y tế bản điện tử để khám bệnh, chữa bệnh tại các cơ sở khám bệnh, chữa bệnh bảo hiểm y tế và thanh toán chi phí khám, chữa bệnh bảo hiểm y tế.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-9.khoan-2",
+   "kind": "content",
+   "text": "2. Cơ quan, tổ chức thực hiện giải quyết các chế độ bảo hiểm xã hội, bảo hiểm thất nghiệp theo quy định của pháp luật không yêu cầu cung cấp sổ bảo hiểm xã hội bản giấy khi người tham gia nộp sổ bảo hiểm xã hội bản điện tử.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-9.khoan-2",
+   "kind": "content",
+   "text": "3. Cơ sở khám bệnh, chữa bệnh bảo hiểm y tế không yêu cầu người tham gia cung cấp thẻ bảo hiểm y tế bản giấy khi khám bệnh, chữa bệnh bằng thẻ bảo hiểm y tế bản điện tử và có trách nhiệm tra cứu giá trị sử dụng thẻ bảo hiểm y tế trên Cơ sở dữ liệu quốc gia về bảo hiểm.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-9.khoan-2",
+   "kind": "content",
+   "text": "Điều 7. Tổ chức thực hiện",
+   "quoted": false
+  },
+  {
+   "id": "dieu-9.khoan-2",
+   "kind": "content",
+   "text": "1. Bảo hiểm xã hội Việt Nam",
+   "quoted": false
+  },
+  {
+   "id": "dieu-9.khoan-2",
+   "kind": "content",
+   "text": "a) Giám đốc Bảo hiểm xã hội Việt Nam ban hành các quy trình nghiệp vụ, phân cấp, hướng dẫn cơ quan bảo hiểm xã hội các cấp thực hiện theo quy định tại Thông tư này.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-9.khoan-2",
+   "kind": "content",
+   "text": "b) Xây dựng, quản lý, vận hành phần mềm nghiệp vụ, hệ thống thông tin, bảo mật thông tin trong lĩnh vực bảo hiểm xã hội, bảo hiểm y tế, bảo hiểm thất nghiệp bảo đảm an toàn, hiệu quả;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-9.khoan-2",
+   "kind": "content",
+   "text": "Thực hiện cung cấp thông tin về việc đóng, hưởng bảo hiểm xã hội, bảo hiểm y tế, bảo hiểm thất nghiệp bằng phương tiện điện tử.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-9.khoan-2",
+   "kind": "content",
+   "text": "c) Xây dựng biểu mẫu dưới dạng biểu mẫu điện tử (E-form) và các thành phần hồ sơ được thay thế bằng dữ liệu điện tử khi thực hiện Dịch vụ công trực tuyến toàn trình trong lĩnh vực bảo hiểm xã hội, bảo hiểm y tế, bảo hiểm thất nghiệp trình Bộ Tài chính ban hành.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-9.khoan-2",
+   "kind": "content",
+   "text": "2. Bảo hiểm xã hội tỉnh, thành phố trực thuộc Trung ương; Bảo hiểm xã hội cơ sở hướng dẫn, tuyên truyền, phổ biến đến đơn vị, người tham gia thực hiện theo quy định tại Thông tư này và theo hướng dẫn của Bảo hiểm xã hội Việt Nam.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-9.khoan-2",
+   "kind": "content",
+   "text": "3. Cơ quan, tổ chức, đơn vị và người tham gia chịu trách nhiệm thực hiện các nội dung của Thông tư này.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-9.khoan-2",
+   "kind": "content",
+   "text": "Điều 8. Điều khoản chuyển tiếp",
+   "quoted": false
+  },
+  {
+   "id": "dieu-9.khoan-2",
+   "kind": "content",
+   "text": "1. Sổ bảo hiểm xã hội bản giấy chưa được giải quyết các chế độ bảo hiểm xã hội và chưa được cập nhật vào Cơ sở dữ liệu quốc gia về bảo hiểm thì cơ quan bảo hiểm xã hội phải cập nhật vào Cơ sở dữ liệu quốc gia về bảo hiểm để làm cơ sở giải quyết các chế độ bảo hiểm xã hội.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-9.khoan-2",
+   "kind": "content",
+   "text": "2. Thẻ bảo hiểm y tế của người tham gia đang thể hiện trên ứng dụng Bảo hiểm xã hội số (VssID) được cơ quan bảo hiểm xã hội cấp trước ngày Thông tư này có hiệu lực tiếp tục có giá trị pháp lý như bản giấy và được quản lý, sử dụng theo quy định tại Thông tư này.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-9.khoan-2",
+   "kind": "content",
+   "text": "Điều 9. Hiệu lực thi hành",
+   "quoted": false
+  },
+  {
+   "id": "dieu-9.khoan-2",
+   "kind": "content",
+   "text": "1. Thông tư này có hiệu lực thi hành kể từ ngày 03 tháng 02 năm 2026.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-9.khoan-2",
+   "kind": "content",
+   "text": "2. Trong quá trình thực hiện nếu phát sinh vướng mắc, đề nghị phản ánh kịp thời về Bộ Tài chính để hướng dẫn giải quyết./.",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Nơi nhận:",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Văn phòng Trung ương Đảng và các Ban của Đảng;",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Kiểm toán Nhà nước;",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Hội đồng dân tộc của Quốc hội;",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Ủy ban Văn hóa và Xã hội của Quốc hội;",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Các Bộ, cơ quan ngang Bộ, cơ quan thuộc",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Cơ quan Trung ương các Hội, Đoàn thể;",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "HĐND, UBND các cấp;",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Cục Kiểm tra văn bản và QLXLVPHC (Bộ Tư pháp);",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Các đơn vị thuộc Bộ Tài chính;",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Sở Tài chính, Sở Y tế, Sở Nội vụ, Thuế các tỉnh, thành phố;",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "BHXH các tỉnh, thành phố;",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Công báo;",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Công thông tin điện tử Chính phủ;",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Cơ sở dữ liệu quốc gia về pháp luật;",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Công thông tin điện tử Bộ Tài chính;",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Lưu: VT, BHXH (100 bản)~",
+   "quoted": false
+  }
+ ]
+}

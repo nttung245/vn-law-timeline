@@ -1,5 +1,6 @@
 // 18/2018/TT-BLĐTBXH: sửa tám thông tư trong một văn bản
-reviewed: no
+// Khoản 6 của Điều 2 và Điều 3 chỉ đính chính số thứ tự một khoản, không ghi thành thay đổi.
+reviewed: ai
 
 amend         26/2012/TT-BLĐTBXH#dieu-3                    dieu-1.khoan-1
 amend         26/2012/TT-BLĐTBXH#mau-05                    dieu-1.khoan-2

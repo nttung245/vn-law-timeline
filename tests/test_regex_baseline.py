@@ -310,3 +310,44 @@ def test_removing_some_words_does_not_repeal_what_contains_them(make_doc, line, 
 def test_a_number_split_by_a_stray_space_is_read_whole(make_doc):  # 08/2026/TT-BTC
     doc = make_doc("Điều 3. Thay thế Phụ lục XVII kèm theo Thông tư số 96/2020/TT- BTC.")
     assert [c[:2] for c in changes(doc)] == [("amend", "96/2020/TT-BTC#phu-luc-xvii")]
+
+
+def test_replacing_old_wording_is_an_amendment_not_a_repeal(make_doc):  # 81/2012/NĐ-CP
+    doc = make_doc(
+        "Điều 1. Sửa đổi, bổ sung một số điều của Nghị định số 68/2008/NĐ-CP",
+        "1. Điều 16 được sửa đổi, bổ sung như sau:",
+        "2. Điều 17 sửa đổi, bổ sung như sau:",
+        "3. Khoản 3 và Khoản 4 Điều 20 được sửa đổi, bổ sung như sau:",
+        "4. Điều 20a được bổ sung như sau:",
+        "Điều 2. Điểm b Khoản 3 Điều 5 của Nghị định số 195/CP được sửa đổi, bổ sung tại Khoản 2 "
+        "Điều 1 của Nghị định số 109/2002/NĐ-CP được sửa đổi, bổ sung như sau:",
+        "Điều 3. Hiệu lực thi hành",
+        "2. Bãi bỏ các Điều 16, Điều 17, Khoản 3 và 4 Điều 20, Điều 30 tại Nghị định số "
+        "68/2008/NĐ-CP và Điểm b Khoản 3 Điều 5 của Nghị định số 195/CP được sửa đổi, bổ sung "
+        "tại Khoản 2 Điều 1 của Nghị định số 109/2002/NĐ-CP đã được sửa đổi, bổ sung tại Nghị "
+        "định này.",
+    )
+    assert changes(doc) == [
+        ("amend", "68/2008/NĐ-CP#dieu-16", "dieu-1.khoan-1"),
+        ("amend", "68/2008/NĐ-CP#dieu-17", "dieu-1.khoan-2"),
+        ("amend", "68/2008/NĐ-CP#dieu-20.khoan-3", "dieu-1.khoan-3"),
+        ("amend", "68/2008/NĐ-CP#dieu-20.khoan-4", "dieu-1.khoan-3"),
+        ("insert", "68/2008/NĐ-CP#dieu-20a", "dieu-1.khoan-4"),
+        ("amend", "195/CP#dieu-5.khoan-3.diem-b", "dieu-2"),
+        # Điều 30 không được sửa ở đâu trong văn bản này, nên đúng là bị bãi bỏ.
+        ("repeal", "68/2008/NĐ-CP#dieu-30", "dieu-3.khoan-2"),
+    ]
+
+
+def test_one_repeal_order_may_name_parts_of_several_documents(make_doc):  # 409/2026/NĐ-CP
+    doc = make_doc(
+        "Điều 33. Hiệu lực thi hành",
+        "3. Bãi bỏ Điều 26 và Điều 40 của Nghị định số 121/2025/NĐ-CP ngày 11 tháng 6 năm 2025 của "
+        "Chính phủ quy định về phân quyền, phân cấp trong lĩnh vực quản lý nhà nước của Bộ Tư "
+        "pháp, điểm b khoản 2 Điều 17 của Nghị định số 18/2026/NĐ-CP ngày 14 tháng 01 năm 2026.",
+    )
+    assert [c[:2] for c in changes(doc)] == [
+        ("repeal", "121/2025/NĐ-CP#dieu-26"),
+        ("repeal", "121/2025/NĐ-CP#dieu-40"),
+        ("repeal", "18/2026/NĐ-CP#dieu-17.khoan-2.diem-b"),
+    ]

@@ -1,0 +1,15 @@
+// 84/2015/QH13
+// https://vbpl.vn/van-ban/chi-tiet/luat-an-toan-ve-sinh-lao-dong-so-84-2015-qh13--70811
+// có hiệu lực từ 2016-07-01
+reviewed: ai
+
+repeal  58/2014/QH13#chuong-iii.muc-3        dieu-92.khoan-2
+repeal  58/2014/QH13#dieu-84.khoan-4         dieu-92.khoan-2
+repeal  58/2014/QH13#dieu-86.khoan-1.diem-b  dieu-92.khoan-2
+repeal  58/2014/QH13#dieu-86.khoan-2.diem-a  dieu-92.khoan-2
+repeal  58/2014/QH13#dieu-104                dieu-92.khoan-2
+repeal  58/2014/QH13#dieu-105                dieu-92.khoan-2
+repeal  58/2014/QH13#dieu-106                dieu-92.khoan-2
+repeal  58/2014/QH13#dieu-107                dieu-92.khoan-2
+repeal  58/2014/QH13#dieu-116                dieu-92.khoan-2
+repeal  58/2014/QH13#dieu-117                dieu-92.khoan-2

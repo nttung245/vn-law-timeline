@@ -1,0 +1,7 @@
+// 152/2020/NĐ-CP
+// https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-152-2020-nd-cp-quy-dinh-ve-nguoi-lao-dong-nuoc-ngoai-lam-viec-tai-viet-nam-va-tuyen-dung-quan-ly-nguoi-lao-dong-viet-nam-lam-viec-cho-to-chuc-ca-nhan-nuoc-ngoai-tai-viet-nam--152669
+// có hiệu lực từ 2021-02-15
+reviewed: ai
+
+expire  11/2016/NĐ-CP  dieu-29.khoan-2
+expire  75/2014/NĐ-CP  dieu-29.khoan-2

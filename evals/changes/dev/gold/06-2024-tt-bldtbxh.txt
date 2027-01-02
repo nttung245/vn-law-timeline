@@ -1,0 +1,46 @@
+// 06/2024/TT-BLĐTBXH
+// https://vbpl.vn/van-ban/chi-tiet/thong-tu-so-06-2024-tt-bldtbxh-sua-doi-bo-sung-mot-so-dieu-cua-nghi-dinh-so-51-2016-nd-cp-ngay-13-thang-6-nam-2016-cua-chinh-phu-quy-dinh-quan-ly-lao-dong-tien-luong-va-tien-thuong-doi-voi-nguoi-lao-dong-lam-viec-trong-cong-ty-trach-nhiem-huu-han-mot-thanh-vien-do-nha-nuoc-nam-giu-100-von-dieu-le-va-nghi-dinh-so-52-2016-nd-cp-ngay-13-thang-6-nam-2016-cua-chinh-phu-quy-dinh-tien-luong-thu-lao-tien-thuong-doi-voi-nguoi-quan-ly-cong-ty-trach-nhiem-huu-han-mot-thanh-vien-do-nha-nuoc-nam-giu-100-von-dieu-le--173103
+// có hiệu lực từ 2024-09-15
+// Khoản 2 Điều 3 cho "thực hiện" một số chế độ từ 01/01/2024 và 10/4/2024; đó là thời điểm áp dụng chế độ, còn Thông tư vẫn có hiệu lực từ 15/9/2024, nên không ghi ngày riêng.
+// Chỉ sửa tên Mục 3 (và tên Mục 2, tên Điều 6 ở Điều 2); tên không có mã riêng nên ghi mã của mục hoặc điều.
+// Thay cụm từ ở tên gọi và "các điều, khoản của Thông tư" mà không kể điều nào, nên đích là cả văn bản; ba biểu mẫu được gọi tên thì ghi riêng.
+// Đây là khoản 7 Điều 2, bị đánh dấu » nhầm; nguồn ghi theo mã in trên dòng đó.
+reviewed: ai
+
+amend         26/2016/TT-BLĐTBXH#dieu-8.khoan-3          dieu-1.khoan-1
+amend         26/2016/TT-BLĐTBXH#muc-3                   dieu-1.khoan-2
+insert        26/2016/TT-BLĐTBXH#dieu-9a                 dieu-1.khoan-3
+amend         26/2016/TT-BLĐTBXH#dieu-9.khoan-4          dieu-1.khoan-4
+amend         26/2016/TT-BLĐTBXH#dieu-11.khoan-1         dieu-1.khoan-5
+replace_text  27/2016/TT-BLĐTBXH                         dieu-2.khoan-1
+replace_text  27/2016/TT-BLĐTBXH#mau-1                   dieu-2.khoan-1
+replace_text  27/2016/TT-BLĐTBXH#mau-2                   dieu-2.khoan-1
+replace_text  27/2016/TT-BLĐTBXH#mau-3                   dieu-2.khoan-1
+amend         27/2016/TT-BLĐTBXH#muc-2                   dieu-2.khoan-2
+amend         27/2016/TT-BLĐTBXH#dieu-4                  dieu-2.khoan-3
+amend         27/2016/TT-BLĐTBXH#dieu-5                  dieu-2.khoan-4
+amend         27/2016/TT-BLĐTBXH#dieu-6                  dieu-2.khoan-5
+amend         27/2016/TT-BLĐTBXH#dieu-6.khoan-2.diem-c   dieu-2.khoan-6
+amend         27/2016/TT-BLĐTBXH#dieu-6.khoan-3.diem-c   dieu-2.khoan-6
+amend         27/2016/TT-BLĐTBXH#dieu-8                  dieu-2.khoan-8
+amend         27/2016/TT-BLĐTBXH#dieu-10                 dieu-2.khoan-9
+amend         27/2016/TT-BLĐTBXH#dieu-11.khoan-1         dieu-2.khoan-10
+amend         27/2016/TT-BLĐTBXH#dieu-11.khoan-4         dieu-2.khoan-11
+insert        27/2016/TT-BLĐTBXH#dieu-11.khoan-5         dieu-2.khoan-12
+amend         27/2016/TT-BLĐTBXH#dieu-13.khoan-1         dieu-2.khoan-13
+replace_text  27/2016/TT-BLĐTBXH#dieu-11.khoan-2         dieu-2.khoan-14
+replace_text  27/2016/TT-BLĐTBXH#dieu-15.khoan-1.diem-c  dieu-2.khoan-14
+amend         27/2016/TT-BLĐTBXH#dieu-20.khoan-1         dieu-2.khoan-15
+amend         27/2016/TT-BLĐTBXH#dieu-22.khoan-2         dieu-2.khoan-16
+amend         27/2016/TT-BLĐTBXH#dieu-22.khoan-3         dieu-2.khoan-17
+repeal        26/2016/TT-BLĐTBXH#dieu-3.khoan-3          dieu-3.khoan-1.diem-a
+repeal        27/2016/TT-BLĐTBXH#dieu-24                 dieu-3.khoan-1.diem-b
+repeal        27/2016/TT-BLĐTBXH#dieu-25.khoan-6         dieu-3.khoan-1.diem-b
+replace_text  27/2016/TT-BLĐTBXH#dieu-11.khoan-2         dieu-3.khoan-1.diem-b
+replace_text  27/2016/TT-BLĐTBXH#dieu-3.khoan-7          dieu-3.khoan-1.diem-b
+replace_text  27/2016/TT-BLĐTBXH#dieu-14.khoan-2         dieu-3.khoan-1.diem-b
+replace_text  27/2016/TT-BLĐTBXH#dieu-19.khoan-1         dieu-3.khoan-1.diem-b
+replace_text  27/2016/TT-BLĐTBXH#dieu-20.khoan-3         dieu-3.khoan-1.diem-b
+replace_text  27/2016/TT-BLĐTBXH#dieu-22.khoan-7         dieu-3.khoan-1.diem-b
+expire        31/2016/TT-BLĐTBXH                         dieu-3.khoan-1.diem-c
+expire        36/2016/TT-BLĐTBXH                         dieu-3.khoan-1.diem-d

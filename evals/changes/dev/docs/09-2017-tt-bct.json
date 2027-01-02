@@ -1,0 +1,3040 @@
+{
+ "number": "09/2017/TT-BCT",
+ "title": "Thông tư số 09/2017/TT-BCT Quy định hoạt động kiểm định kỹ thuật an toàn lao động thuộc thẩm quyền quản lý của Bộ Công Thương",
+ "url": "https://vbpl.vn/van-ban/chi-tiet/thong-tu-so-09-2017-tt-bct-quy-dinh-hoat-dong-kiem-dinh-ky-thuat-an-toan-lao-dong-thuoc-tham-quyen-quan-ly-cua-bo-cong-thuong--123027",
+ "issued": "2017-07-13",
+ "effective_from": "2017-08-31",
+ "effective_to": null,
+ "paragraphs": [
+  {
+   "id": "",
+   "kind": "preamble",
+   "text": "BỘ CÔNG THƯƠNG",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "preamble",
+   "text": "________",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "preamble",
+   "text": "CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "preamble",
+   "text": "Độc lập - Tự do - Hạnh phúc",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "preamble",
+   "text": "____________",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "preamble",
+   "text": "THÔNG TƯ",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "preamble",
+   "text": "Quy định hoạt động kiểm định kỹ thuật an toàn lao động thuộc thẩm quyền quản lý của Bộ Công Thương",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "preamble",
+   "text": "Căn cứ Luật An toàn, vệ sinh lao động ngày 25 tháng 6 năm 2015;",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "preamble",
+   "text": "Căn cứ Nghị định số 44/2016/NĐ-CP ngày 15 tháng 5 năm 2016 của Chính phủ quy định chi tiết một số điều của Luật An toàn, vệ sinh lao động về hoạt động kiểm định kỹ thuật an toàn lao động, huấn luyện an toàn, vệ sinh lao động và quan trắc môi trường lao động;",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "preamble",
+   "text": "Căn cứ Nghị định số 95/2012/NĐ-CP ngày 12 tháng 11 năm 2012 của Chính phủ quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Công Thương;",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "preamble",
+   "text": "Theo đề nghị của Cục trưởng Cục Kỹ thuật an toàn và Môi trường công nghiệp,",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "preamble",
+   "text": "Bộ trưởng Bộ Công Thương ban hành Thông tư quy định hoạt động kiểm định kỹ thuật an toàn lao động thuộc thẩm quyền quản lý của Bộ Công Thương.",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "preamble",
+   "text": "Chương I",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "preamble",
+   "text": "QUY ĐỊNH CHUNG",
+   "quoted": false
+  },
+  {
+   "id": "dieu-1",
+   "kind": "article",
+   "text": "Điều 1. Phạm vi điều chỉnh",
+   "quoted": false
+  },
+  {
+   "id": "dieu-1",
+   "kind": "content",
+   "text": "Thông tư này quy định về hoạt động kiểm định kỹ thuật an toàn lao động máy, thiết bị, vật tư trong Danh mục máy, thiết bị, vật tư có yêu cầu nghiêm ngặt về an toàn lao động do Bộ Lao động - Thương binh và Xã hội ban hành thuộc thẩm quyền quản lý của Bộ Công Thương theo quy định tại Phụ lục Ib Nghị định số 44/2016/NĐ-CP ngày 15 tháng 5 năm 2016 của Chính phủ quy định chi tiết một số điều của Luật An toàn, vệ sinh lao động về hoạt động kiểm định kỹ thuật an toàn lao động, huấn luyện an toàn, vệ sinh lao động và quan trắc môi trường lao động (Nghị định 44/2016/NĐ-CP).",
+   "quoted": false
+  },
+  {
+   "id": "dieu-2",
+   "kind": "article",
+   "text": "Điều 2. Đối tượng áp dụng",
+   "quoted": false
+  },
+  {
+   "id": "dieu-2.khoan-1",
+   "kind": "clause",
+   "text": "1. Tổ chức, cá nhân liên quan đến hoạt động kiểm định máy, thiết bị, vật tư có yêu cầu nghiêm ngặt về an toàn lao động thuộc thẩm quyền quản lý của Bộ Công Thương.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-2.khoan-2",
+   "kind": "clause",
+   "text": "2. Tổ chức, cá nhân liên quan đến quản lý, sở hữu và sử dụng máy, thiết bị, vật tư có yêu cầu nghiêm ngặt về an toàn lao động thuộc thẩm quyền quản lý của Bộ Công Thương.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-3",
+   "kind": "article",
+   "text": "Điều 3. Phân loại đối tượng kiểm định",
+   "quoted": false
+  },
+  {
+   "id": "dieu-3",
+   "kind": "content",
+   "text": "Đối tượng kiểm định là máy, thiết bị, vật tư có yêu cầu nghiêm ngặt về an toàn lao động thuộc thẩm quyền quản lý của Bộ Công Thương, bao gồm:",
+   "quoted": false
+  },
+  {
+   "id": "dieu-3.khoan-1",
+   "kind": "clause",
+   "text": "1. Đối tượng kiểm định nhóm A (nhóm A) là nồi hơi nhà máy điện.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-3.khoan-2",
+   "kind": "clause",
+   "text": "2. Đối tượng kiểm định nhóm B (nhóm B) là nồi hơi công nghiệp có áp suất trên 16 bar, bình chịu áp lực, hệ thống đường ống dẫn hơi và nước nóng.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-3.khoan-3",
+   "kind": "clause",
+   "text": "3. Đối tượng kiểm định nhóm C (nhóm C) là hệ thống điều chế, nạp, cấp, bình, bồn, bể chứa sản phẩm dầu khí, khí dầu mỏ (LPG, LNG, CNG), đường ống vận chuyển, phân phối khí dầu mỏ cố định bằng kim loại và đường ống J công nghệ trong các công trình dầu khí trên đất liền.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-3.khoan-4",
+   "kind": "clause",
+   "text": "4. Đối tượng kiểm định nhóm D (nhóm D) là chai chứa LPG.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-3.khoan-5",
+   "kind": "clause",
+   "text": "5. Đối tượng kiểm định nhóm E (nhóm E) là cột chống thủy lực đơn, giá khung di động và dàn chống tự hành sử dụng trong khai thác hầm lò.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-3.khoan-6",
+   "kind": "clause",
+   "text": "6. Đối tượng kiểm định nhóm G (nhóm G) là tời, trục tải mỏ.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-3.khoan-7",
+   "kind": "clause",
+   "text": "7. Đối tượng kiểm định nhóm H (nhóm H) là thiết bị điện phòng nổ.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-3.khoan-8",
+   "kind": "clause",
+   "text": "8. Đối tượng kiểm định nhóm I (nhóm I) là máy nổ mìn điện (trừ máy nổ mìn điện phòng nổ).",
+   "quoted": false
+  },
+  {
+   "id": "dieu-3.khoan-8",
+   "kind": "content",
+   "text": "Chương II",
+   "quoted": false
+  },
+  {
+   "id": "dieu-3.khoan-8",
+   "kind": "content",
+   "text": "QUY ĐỊNH VỀ HOẠT ĐỘNG KIỂM ĐỊNH",
+   "quoted": false
+  },
+  {
+   "id": "dieu-4",
+   "kind": "article",
+   "text": "Điều 4. Thiết bị, dụng cụ phục vụ kiểm định",
+   "quoted": false
+  },
+  {
+   "id": "dieu-4.khoan-1",
+   "kind": "clause",
+   "text": "1. Thiết bị, dụng cụ phục vụ kiểm định phải có thông số kỹ thuật phù hợp với đối tượng kiểm định và được kiểm định, hiệu chuẩn, thử nghiệm theo quy định của pháp luật.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-4.khoan-2",
+   "kind": "clause",
+   "text": "2. Yêu cầu thiết bị, dụng cụ tối thiểu phải có phục vụ hoạt động kiểm định theo từng nhóm đối tượng kiểm định cụ thể như sau:",
+   "quoted": false
+  },
+  {
+   "id": "dieu-4.khoan-2.diem-a",
+   "kind": "item",
+   "text": "a) Đối với nhóm A, B và C",
+   "quoted": false
+  },
+  {
+   "id": "dieu-4.khoan-2.diem-a",
+   "kind": "content",
+   "text": "- Bơm thử thủy lực;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-4.khoan-2.diem-a",
+   "kind": "content",
+   "text": "- Áp kế kiểm tra các loại;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-4.khoan-2.diem-a",
+   "kind": "content",
+   "text": "- Thiết bị đo chiều dày kim loại;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-4.khoan-2.diem-a",
+   "kind": "content",
+   "text": "- Thiết bị kiểm tra chất lượng mối hàn;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-4.khoan-2.diem-a",
+   "kind": "content",
+   "text": "- Thiết bị kiểm tra khuyết tật kim loại bằng phương pháp từ, dòng điện xoáy và thẩm thấu;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-4.khoan-2.diem-a",
+   "kind": "content",
+   "text": "- Thiết bị kiểm tra khuyết tật bằng phương pháp nội soi;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-4.khoan-2.diem-a",
+   "kind": "content",
+   "text": "- Dụng cụ, phương tiện kiểm tra kích thước hình học;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-4.khoan-2.diem-a",
+   "kind": "content",
+   "text": "- Dụng cụ kiểm tra kích thước khuyết tật bề mặt kim loại;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-4.khoan-2.diem-a",
+   "kind": "content",
+   "text": "- Thiết bị kiểm định van an toàn;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-4.khoan-2.diem-a",
+   "kind": "content",
+   "text": "- Thiết bị đo nhiệt độ.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-4.khoan-2.diem-b",
+   "kind": "item",
+   "text": "b) Đối với nhóm D",
+   "quoted": false
+  },
+  {
+   "id": "dieu-4.khoan-2.diem-b",
+   "kind": "content",
+   "text": "- Thiết bị thu hồi LPG còn lại trong chai;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-4.khoan-2.diem-b",
+   "kind": "content",
+   "text": "- Thiết bị đo chiều dày kim loại;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-4.khoan-2.diem-b",
+   "kind": "content",
+   "text": "- Thiết bị kiểm tra chất lượng mối hàn;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-4.khoan-2.diem-b",
+   "kind": "content",
+   "text": "- Dụng cụ kiểm tra kích thước khuyết tật bề mặt kim loại;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-4.khoan-2.diem-b",
+   "kind": "content",
+   "text": "- Thiết bị tháo, lắp van chai; Thiết bị thử bền, thử kín;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-4.khoan-2.diem-b",
+   "kind": "content",
+   "text": "- Thiết bị làm khô vỏ chai;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-4.khoan-2.diem-b",
+   "kind": "content",
+   "text": "- Thiết bị kiểm tra bên trong chai;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-4.khoan-2.diem-b",
+   "kind": "content",
+   "text": "- Thiết bị làm sạch bề mặt;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-4.khoan-2.diem-b",
+   "kind": "content",
+   "text": "- Thiết bị kiểm tra van chai;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-4.khoan-2.diem-b",
+   "kind": "content",
+   "text": "- Cân khối lượng;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-4.khoan-2.diem-b",
+   "kind": "content",
+   "text": "- Thiết bị, dụng cụ đóng số, ký hiệu kiểm định;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-4.khoan-2.diem-b",
+   "kind": "content",
+   "text": "- Thiết bị hút chân không;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-4.khoan-2.diem-b",
+   "kind": "content",
+   "text": "- Thiết bị thử giãn nở thể tích.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-4.khoan-2.diem-c",
+   "kind": "item",
+   "text": "c) Đối với nhóm E",
+   "quoted": false
+  },
+  {
+   "id": "dieu-4.khoan-2.diem-c",
+   "kind": "content",
+   "text": "- Hệ thống tạo áp suất thử nghiệm van, cột chống và đường ống áp lực;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-4.khoan-2.diem-c",
+   "kind": "content",
+   "text": "- Thiết bị duy trì áp suất thử cột chống;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-4.khoan-2.diem-c",
+   "kind": "content",
+   "text": "- Thiết bị thử xà, mái giàn hoặc giá chống;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-4.khoan-2.diem-c",
+   "kind": "content",
+   "text": "- Thiết bị kiểm tra chất lượng mối hàn;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-4.khoan-2.diem-c",
+   "kind": "content",
+   "text": "- Áp kế kiểm tra các loại.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-4.khoan-2.diem-d",
+   "kind": "item",
+   "text": "d) Đối với nhóm G",
+   "quoted": false
+  },
+  {
+   "id": "dieu-4.khoan-2.diem-d",
+   "kind": "content",
+   "text": "- Lực kế;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-4.khoan-2.diem-d",
+   "kind": "content",
+   "text": "- Thiết bị, dụng cụ đo kích thước hình học;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-4.khoan-2.diem-d",
+   "kind": "content",
+   "text": "- Thiết bị đo tốc độ;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-4.khoan-2.diem-d",
+   "kind": "content",
+   "text": "- Dụng cụ đo cương cự đường ray;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-4.khoan-2.diem-d",
+   "kind": "content",
+   "text": "- Máy trắc đạc;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-4.khoan-2.diem-d",
+   "kind": "content",
+   "text": "- Thiết bị kiểm tra khuyết tật cáp thép;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-4.khoan-2.diem-d",
+   "kind": "content",
+   "text": "- Thiết bị kiểm tra độ lệch hướng tâm và hướng kính của các mối ghép trục;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-4.khoan-2.diem-d",
+   "kind": "content",
+   "text": "- Thiết bị kéo kiểm tra cáp thép bằng phương pháp phá hủy;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-4.khoan-2.diem-d",
+   "kind": "content",
+   "text": "- Thiết bị kiểm tra chất lượng mối hàn;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-4.khoan-2.diem-d",
+   "kind": "content",
+   "text": "- Thiết bị kiểm tra khuyết tật kim loại bằng phương pháp từ, dòng điện xoáy và thẩm thấu;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-4.khoan-2.diem-d",
+   "kind": "content",
+   "text": "- Thiết bị đo thời gian tác động phanh;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-4.khoan-2.diem-d",
+   "kind": "content",
+   "text": "- Thiết bị đo điện trở cách điện, điện trở nối đất;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-4.khoan-2.diem-d",
+   "kind": "content",
+   "text": "- Vôn kế, Ampe kế;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-4.khoan-2.diem-d",
+   "kind": "content",
+   "text": "- Áp kế kiểm tra các loại.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-4.khoan-2.diem-dd",
+   "kind": "item",
+   "text": "đ) Đối với nhóm H",
+   "quoted": false
+  },
+  {
+   "id": "dieu-4.khoan-2.diem-dd",
+   "kind": "content",
+   "text": "- Thiết bị thử áp lực nổ và lan truyền sự cháy;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-4.khoan-2.diem-dd",
+   "kind": "content",
+   "text": "- Thiết bị thử áp lực nước;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-4.khoan-2.diem-dd",
+   "kind": "content",
+   "text": "- Thiết bị thử nghiệm mạch an toàn tia lửa;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-4.khoan-2.diem-dd",
+   "kind": "content",
+   "text": "- Thiết bị tạo môi trường thử nghiệm;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-4.khoan-2.diem-dd",
+   "kind": "content",
+   "text": "- Thiết bị thử nghiệm sốc nhiệt;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-4.khoan-2.diem-dd",
+   "kind": "content",
+   "text": "- Thiết bị thử nghiệm va đập;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-4.khoan-2.diem-dd",
+   "kind": "content",
+   "text": "- Thiết bị thử nghiệm kéo cáp điện trong phễu đấu nối cáp;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-4.khoan-2.diem-dd",
+   "kind": "content",
+   "text": "- Thiết bị kiểm tra mô-men xoắn cọc, bu lông đấu cáp;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-4.khoan-2.diem-dd",
+   "kind": "content",
+   "text": "- Thiết bị đo điện trở cách điện; Đồng hồ đo điện vạn năng;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-4.khoan-2.diem-dd",
+   "kind": "content",
+   "text": "- Thiết bị, dụng cụ đo kích thước hình học;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-4.khoan-2.diem-dd",
+   "kind": "content",
+   "text": "- Thiết bị điện tử đo ghi dữ liệu (Oscilloscope).",
+   "quoted": false
+  },
+  {
+   "id": "dieu-4.khoan-2.diem-e",
+   "kind": "item",
+   "text": "e) Đối với nhóm I",
+   "quoted": false
+  },
+  {
+   "id": "dieu-4.khoan-2.diem-e",
+   "kind": "content",
+   "text": "- Thiết bị đo điện trở cách điện;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-4.khoan-2.diem-e",
+   "kind": "content",
+   "text": "- Đồng hồ đo điện vạn năng;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-4.khoan-2.diem-e",
+   "kind": "content",
+   "text": "- Thiết bị điện tử ghi dữ liệu (Oscilloscope);",
+   "quoted": false
+  },
+  {
+   "id": "dieu-4.khoan-2.diem-e",
+   "kind": "content",
+   "text": "- Đồng hồ bấm giây.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5",
+   "kind": "article",
+   "text": "Điều 5. Tài liệu kỹ thuật về đối tượng kiểm định",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5",
+   "kind": "content",
+   "text": "Danh mục tài liệu kỹ thuật chính theo quy định tại điểm c khoản 1 Điều 4 của Nghị định 44/2016/NĐ-CP theo từng nhóm đối tượng kiểm định cụ thể như sau:",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-1",
+   "kind": "clause",
+   "text": "1. Đối với nhóm A và B",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-1.diem-a",
+   "kind": "item",
+   "text": "a) Nồi hơi",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-1.diem-a",
+   "kind": "content",
+   "text": "- QCVN: 01-2008/BLĐTBXH, Quy chuẩn kỹ thuật Quốc gia về an toàn lao động nồi hơi và bình chịu áp lực;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-1.diem-a",
+   "kind": "content",
+   "text": "- TCVN 7704:2007, Nồi hơi - Yêu cầu kỹ thuật về thiết kế, kết cấu, chế tạo, lắp đặt, sử dụng và sửa chữa;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-1.diem-a",
+   "kind": "content",
+   "text": "- TCVN 6413:1998, Nồi hơi cố định ống lò ống lửa cấu tạo hàn (trừ nồi hơi ống nước);",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-1.diem-a",
+   "kind": "content",
+   "text": "- TCVN 5346-91, Kỹ thuật an toàn nồi hơi và nước nóng - Yêu cầu chung đối với việc tính độ bền;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-1.diem-a",
+   "kind": "content",
+   "text": "- TCVN 6008:2010, Thiết bị áp lực - Mối hàn - Yêu cầu kỹ thuật và phương pháp thử;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-1.diem-a",
+   "kind": "content",
+   "text": "- TCVN 9385:2012, Chống sét cho công trình xây dựng - Hướng dẫn thiết kế, kiểm tra và bảo trì hệ thống;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-1.diem-a",
+   "kind": "content",
+   "text": "- TCVN 9358:2012, Lắp đặt hệ thống nối đất thiết bị cho các công trình công nghiệp - Yêu cầu chung;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-1.diem-a",
+   "kind": "content",
+   "text": "- Quy trình kiểm định chi tiết phù hợp với từng loại nồi hơi do Tổ chức hoạt động kiểm định máy, thiết bị, vật tư có yêu cầu nghiêm ngặt về an toàn lao động thuộc thẩm quyền quản lý của Bộ Công Thương (Tổ chức kiểm định) ban hành không trái với Quy trình kiểm định nồi hơi do Bộ Công Thương ban hành và các Quy chuẩn kỹ thuật Quốc gia tương ứng.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-1.diem-b",
+   "kind": "item",
+   "text": "b) Bình chịu áp lực",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-1.diem-b",
+   "kind": "content",
+   "text": "- QCVN: 01-2008/BLĐTBXH, Quy chuẩn kỹ thuật Quốc gia về an toàn lao động nồi hơi và bình chịu áp lực;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-1.diem-b",
+   "kind": "content",
+   "text": "- TCVN 8366:2010, Bình chịu áp lực - Yêu cầu về thiết kế và chế tạo;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-1.diem-b",
+   "kind": "content",
+   "text": "- TCVN 6155:1996, Bình chịu áp lực - Yêu cầu kỹ thuật an toàn lắp đặt, sử dụng và sửa chữa;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-1.diem-b",
+   "kind": "content",
+   "text": "- TCVN 6156:1996, Bình chịu áp lực - Yêu cầu kỹ thuật an toàn lắp đặt, sử dụng và sửa chữa - Phương pháp thử;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-1.diem-b",
+   "kind": "content",
+   "text": "- TCVN 6008:2010, Thiết bị áp lực - Mối hàn - Yêu cầu kỹ thuật và phương pháp thử;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-1.diem-b",
+   "kind": "content",
+   "text": "- Quy trình kiểm định chi tiết phù hợp với từng loại bình chịu áp lực do Tổ chức kiểm định ban hành không trái với Quy trình kiểm định bình chịu áp lực do Bộ Công Thương ban hành và các Quy chuẩn kỹ thuật Quốc gia tương ứng.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-1.diem-c",
+   "kind": "item",
+   "text": "c) Hệ thống đường ống dẫn hơi và nước nóng",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-1.diem-c",
+   "kind": "content",
+   "text": "- QCVN 04:2014/BCT, Quy chuẩn kỹ thuật Quốc gia về an toàn đường ống dẫn hơi và nước nóng nhà máy điện;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-1.diem-c",
+   "kind": "content",
+   "text": "- TCVN 6008:2010, Thiết bị áp lực - Mối hàn - Yêu cầu kỹ thuật và phương pháp thử;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-1.diem-c",
+   "kind": "content",
+   "text": "- TCVN 6158:1996, Đường ống dẫn hơi nước và nước nóng - Yêu cầu kỹ thuật;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-1.diem-c",
+   "kind": "content",
+   "text": "- TCVN 6159:1996, Đường ống dẫn hơi nước và nước nóng - Phương 4 pháp thử;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-1.diem-c",
+   "kind": "content",
+   "text": "- Quy trình kiểm định chi tiết phù hợp với từng loại đường ống dẫn hơi và nước nóng do Tổ chức kiểm định ban hành không trái với Quy trình kiểm định đường ống dẫn hơi và nước nóng do Bộ Công Thương ban hành và các Quy chuẩn kỹ thuật Quốc gia tương ứng.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-2",
+   "kind": "clause",
+   "text": "2. Đối với nhóm C",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-2.diem-a",
+   "kind": "item",
+   "text": "a) Hệ thống nạp, Trạm nạp LPG",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-2.diem-a",
+   "kind": "content",
+   "text": "- QCVN 04:2013/BCT, Quy chuẩn kỹ thuật Quốc gia về an toàn chai chứa khí dầu mỏ hóa lỏng bằng thép;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-2.diem-a",
+   "kind": "content",
+   "text": "- TCVN 6486:2008, Khí dầu mỏ hóa lỏng (LPG) - Tồn chứa dưới áp suất -Yêu cầu về thiết kế và vị trí lắp đặt;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-2.diem-a",
+   "kind": "content",
+   "text": "- TCVN 7762:2007, Chai chứa khí - Chai thép hàn nạp lại được dùng cho khí dầu mỏ hóa lỏng (LPG) - Quy trình kiểm tra trước, trong và sau khi nạp;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-2.diem-a",
+   "kind": "content",
+   "text": "- TCVN 7763:2007, Chai chứa khí - Chai thép hàn nạp lại và vận chuyển được dùng cho khí dầu mỏ hóa lỏng (LPG) - Thiết kế và kết cấu;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-2.diem-a",
+   "kind": "content",
+   "text": "- TCVN 7832:2007, Chai chứa khí - Chai thép hàn nạp lại được dùng cho khí dầu mỏ hóa lỏng (LPG) - Kiểm tra định kỳ và thử nghiệm;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-2.diem-a",
+   "kind": "content",
+   "text": "- Quy trình kiểm định chi tiết phù hợp với từng Hệ thống nạp, Trạm nạp LPG do Tổ chức kiểm định ban hành không trái với Quy trình kiểm định Hệ thống nạp, Trạm nạp LPG do Bộ Công Thương ban hành và các Quy chuẩn kỹ thuật Quốc gia tương ứng.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-2.diem-b",
+   "kind": "item",
+   "text": "b) Hệ thống cung cấp, Trạm cấp LPG",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-2.diem-b",
+   "kind": "content",
+   "text": "- QCVN 10:2012/BCT, Quy chuẩn kỹ thuật Quốc gia về an toàn trạm cấp khí dầu mỏ hóa lỏng;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-2.diem-b",
+   "kind": "content",
+   "text": "- QCVN 04:2013/BCT, Quy chuẩn kỹ thuật Quốc gia về an toàn chai chứa khí dầu mỏ hóa lỏng bằng thép;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-2.diem-b",
+   "kind": "content",
+   "text": "- TCVN 6486:2008, Khí dầu mỏ hóa lỏng (LPG) - Tồn chứa dưới áp suất - Yêu cầu về thiết kế và vị trí lắp đặt;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-2.diem-b",
+   "kind": "content",
+   "text": "- TCVN 7762:2007, Chai chứa khí - Chai thép hàn nạp lại được dùng cho khí dầu mỏ hóa lỏng (LPG) - Quy trình kiểm tra trước, trong và sau khi nạp;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-2.diem-b",
+   "kind": "content",
+   "text": "- TCVN 7763:2007, Chai chứa khí - Chai thép hàn nạp lại và vận chuyển được dùng cho khí dầu mỏ hóa lỏng (LPG) - Thiết kế và kết cấu;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-2.diem-b",
+   "kind": "content",
+   "text": "- TCVN 7832:2007, Chai chứa khí - Chai thép hàn nạp lại được dùng cho khí dầu mỏ hóa lỏng (LPG) - Kiểm tra định kỳ và thử nghiệm;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-2.diem-b",
+   "kind": "content",
+   "text": "- TCVN 7441:2004, Hệ thống cung cấp khí dầu mỏ hóa lỏng (LPG) tại nơi tiêu thụ - Yêu cầu thiết kế, lắp đặt và vận hành;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-2.diem-b",
+   "kind": "content",
+   "text": "- Quy trình kiểm định chi tiết phù hợp với từng loại Hệ thống cung cấp, Trạm cấp LPG do Tổ chức kiểm định ban hành không trái với Quy trình kiểm định Hệ thống cung cấp, Trạm cấp LPG do Bộ Công Thương ban hành và các Quy chuẩn kỹ thuật Quốc gia tương ứng.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-2.diem-c",
+   "kind": "item",
+   "text": "c) Đường ống dẫn khí đốt cố định bằng kim loại",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-2.diem-c",
+   "kind": "content",
+   "text": "- QCVN 01:2016/BCT, Quy chuẩn kỹ thuật Quốc gia về an toàn đường ống dẫn khí đốt cố định bằng kim loại;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-2.diem-c",
+   "kind": "content",
+   "text": "- TCVN 6008:2010, Thiết bị áp lực - Mối hàn - Yêu cầu kỹ thuật và Phương pháp thử;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-2.diem-c",
+   "kind": "content",
+   "text": "- Quy trình kiểm định chi tiết phù hợp với từng loại đường ống dẫn khí đốt cố định bằng kim loại do Tổ chức kiểm định ban hành không trái với Quy trình kiểm định đường ống dẫn khí đốt cố định bằng kim loại do Bộ Công Thương ban hành và các Quy chuẩn kỹ thuật Quốc gia tương ứng.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-3",
+   "kind": "clause",
+   "text": "3. Đối với nhóm D",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-3",
+   "kind": "content",
+   "text": "- QCVN 04:2013/BCT, Quy chuẩn kỹ thuật Quốc gia về an toàn chai chứa khí dầu mỏ hóa lỏng bằng thép;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-3",
+   "kind": "content",
+   "text": "- TCVN 7762:2007, Chai chứa khí - Chai thép hàn nạp lại được dùng cho khí dầu mỏ hóa lỏng (LPG) - Quy trình kiểm tra trước, trong và sau khi nạp;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-3",
+   "kind": "content",
+   "text": "- TCVN 7763:2007, Chai chứa khí - Chai thép hàn nạp lại và vận chuyển được dùng cho khí dầu mỏ hóa lỏng (LPG) - Thiết kế và kết cấu;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-3",
+   "kind": "content",
+   "text": "- TCVN 7832:2007, Chai chứa khí - Chai thép hàn nạp lại được dùng cho khí dầu mỏ hóa lỏng (LPG) - Kiểm tra định kỳ và thử nghiệm;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-3",
+   "kind": "content",
+   "text": "- TCVN 6294:2007, Chai chứa khí - Chai chứa khí bằng thép các bon hàn - Kiểm tra và thử định kỳ;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-3",
+   "kind": "content",
+   "text": "- Quy trình kiểm định chi tiết phù hợp với từng loại chai chứa LPG do Tổ chức kiểm định ban hành không trái với Quy trình kiểm định chai chứa LPG do Bộ Công Thương ban hành và các Quy chuẩn kỹ thuật Quốc gia tương ứng.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-4",
+   "kind": "clause",
+   "text": "4. Đối với nhóm E",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-4",
+   "kind": "content",
+   "text": "- QCVN 01:2011/BCT, Quy chuẩn kỹ thuật Quốc gia về an toàn trong khai thác than hầm lò;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-4",
+   "kind": "content",
+   "text": "- Quy trình kiểm định chi tiết phù hợp với từng loại cột chống thủy lực đơn, giá khung di động và dàn chống tự hành sử dụng trong khai thác hầm lò do Tổ chức kiểm định ban hành không trái với Quy trình kiểm định cột chống thủy lực đơn, giá khung di động và dàn chống tự hành sử dụng trong khai thác than hầm lò do Bộ Công Thương ban hành và các Quy chuẩn kỹ thuật Quốc gia tương ứng.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-5",
+   "kind": "clause",
+   "text": "5. Đối với nhóm G",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-5",
+   "kind": "content",
+   "text": "- QCVN 01:2011/BCT, Quy chuẩn kỹ thuật Quốc gia về an toàn trong khai thác than hầm lò;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-5",
+   "kind": "content",
+   "text": "- QCVN 02:2016/BCT, Quy chuẩn kỹ thuật Quốc gia về an toàn tời trục mỏ;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-5",
+   "kind": "content",
+   "text": "- TCVN 4244:2005, Thiết bị nâng - Thiết kế, chế tạo và kiểm tra kỹ thuật;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-5",
+   "kind": "content",
+   "text": "- TCVN 6780-1:2009, Yêu cầu an toàn trong khai thác hầm lò mỏ quặng và phi quặng - Phần 1: Yêu cầu chung và công tác khai thác mỏ;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-5",
+   "kind": "content",
+   "text": "- TCVN 6780-2:2009, Yêu cầu an toàn trong khai thác hầm lò mỏ quặng và phi quặng - Phần 2: Công tác vận tải mỏ;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-5",
+   "kind": "content",
+   "text": "- Quy trình kiểm định chi tiết phù hợp với từng loại tời, trục tải mỏ do Tổ chức kiểm định ban hành không trái với Quy trình kiểm định tời, trục tải mỏ do Bộ Công Thương ban hành và các Quy chuẩn kỹ thuật Quốc gia tương ứng.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-6",
+   "kind": "clause",
+   "text": "6. Đối với nhóm H",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-6.diem-a",
+   "kind": "item",
+   "text": "a) Sử dụng trong môi trường khí cháy nổ",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-6.diem-a",
+   "kind": "content",
+   "text": "- TCVN 10888-0:2015 (IEC60079-0:2011), Khí quyển nổ - Phần 0: Thiết bị - Yêu cầu chung;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-6.diem-a",
+   "kind": "content",
+   "text": "- TCVN 10888-1:2015 (IEC60079-l:2014), Khí quyển nổ - Phần 1: Bảo vệ thiết bị bằng vỏ bọc không xuyên nổ \"d\";",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-6.diem-a",
+   "kind": "content",
+   "text": "- Quy trình kiểm định chi tiết phù hợp với từng loại thiết bị điện phòng nổ do Tổ chức kiểm định ban hành không trái với Quy trình kiểm định thiết bị điện phòng nổ do Bộ Công Thương ban hành và các Quy chuẩn kỹ thuật Quốc gia tương ứng.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-6.diem-b",
+   "kind": "item",
+   "text": "b) Sử dụng trong khai thác than hầm lò",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-6.diem-b",
+   "kind": "content",
+   "text": "- QCVN 01:2011/BCT, Quy chuẩn kỹ thuật Quốc gia về an toàn trong khai thác than hầm lò;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-6.diem-b",
+   "kind": "content",
+   "text": "- TCVN 7079-0:2002, Thiết bị điện dùng trong mỏ hầm lò - Phần 0: Yêu cầu chung;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-6.diem-b",
+   "kind": "content",
+   "text": "- TCVN 7079-1:2002, Thiết bị điện dùng trong mỏ hầm lò - Phần 1: vỏ không xuyên nổ - Dạng bảo vệ \"d\";",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-6.diem-b",
+   "kind": "content",
+   "text": "- TCVN 7079-2:2002 (IEC 60079-2:2007), Thiết bị điện dùng trong mỏ hầm lò - Phần 2: vỏ được thổi dưới áp suất dư - Dạng bảo vệ \"p\";",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-6.diem-b",
+   "kind": "content",
+   "text": "- TCVN 7079-5:2002 (IEC 60079-5:2007), Thiết bị điện dùng trong mỏ hầm lò - Phần 5: Thiết bị đổ đầy cát - Dạng bảo vệ \"q\";",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-6.diem-b",
+   "kind": "content",
+   "text": "- TCVN 7079-6:2002 (IEC 60079-6:2007), Thiết bị điện dùng trong mỏ hầm lò - Phần 6: Thiết bị đổ đầy dầu - Dạng bảo vệ \"o\";",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-6.diem-b",
+   "kind": "content",
+   "text": "- TCVN 7079-7:2002 (IEC 60079-7:2007), Thiết bị điện dùng trong mỏ hầm lò - Phần 7: Tăng cường độ tin cậy - Dạng bảo vệ \"e\";",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-6.diem-b",
+   "kind": "content",
+   "text": "- TCVN 7079-11:2002 (IEC 60079-11:2007), Thiết bị điện dùng trong mỏ hầm lò - Phần 11: An toàn tia lửa - Dạng bảo vệ \"i\";",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-6.diem-b",
+   "kind": "content",
+   "text": "- TCVN 7079-17:2003 (IEC 60079-17:2007), Thiết bị điện dùng trong mỏ hầm lò - Phần 17: Kiểm tra và bảo dưỡng thiết bị;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-6.diem-b",
+   "kind": "content",
+   "text": "- TCVN 7079-18:2003 (IEC 60079-18:2004), Thiết bị điện dùng trong mỏ hầm lò - Phần 18: Đổ đầy chất bao phủ - Dạng bảo vệ \"m\";",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-6.diem-b",
+   "kind": "content",
+   "text": "- TCVN 7079-19:2003, Thiết bị điện dùng trong mỏ hầm lò - Phần 19: Sửa chữa và đại tu thiết bị;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-6.diem-b",
+   "kind": "content",
+   "text": "- Quy trình kiểm định chi tiết phù hợp với từng loại thiết bị điện phòng nổ do Tổ chức kiểm định ban hành không trái với Quy trình kiểm định thiết bị điện phòng nổ do Bộ Công Thương ban hành và các Quy chuẩn kỹ thuật Quốc gia tương ứng.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-7",
+   "kind": "clause",
+   "text": "7. Đối với nhóm I",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-7",
+   "kind": "content",
+   "text": "- QCVN 01:2015/BCT, Quy chuẩn kỹ thuật Quốc gia về máy nổ mìn điện;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-5.khoan-7",
+   "kind": "content",
+   "text": "- Quy trình kiểm định chi tiết phù hợp với từng loại máy nổ mìn điện do Tổ chức kiểm định ban hành không trái với Quy trình kiểm định máy nổ mìn điện do Bộ Công Thương ban hành và các Quy chuẩn kỹ thuật Quốc gia tương ứng.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-6",
+   "kind": "article",
+   "text": "Điều 6. Người phụ trách kỹ thuật hoạt động kiểm định",
+   "quoted": false
+  },
+  {
+   "id": "dieu-6",
+   "kind": "content",
+   "text": "Tiêu chuẩn người phụ trách kỹ thuật hoạt động kiểm định quy định tại điểm đ khoản 1 Điều 4 của Nghị định 44/2016/NĐ-CP theo từng nhóm đối tượng kiểm định cụ thể như sau:",
+   "quoted": false
+  },
+  {
+   "id": "dieu-6.khoan-1",
+   "kind": "clause",
+   "text": "1. Đối với nhóm A",
+   "quoted": false
+  },
+  {
+   "id": "dieu-6.khoan-1",
+   "kind": "content",
+   "text": "Tốt nghiệp đại học chuyên ngành nhiệt, cơ khí, cơ điện hoặc tương đương có kinh nghiệm kiểm định nồi hơi nhà máy điện tối thiểu là 03 năm.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-6.khoan-2",
+   "kind": "clause",
+   "text": "2. Đối với nhóm B, C",
+   "quoted": false
+  },
+  {
+   "id": "dieu-6.khoan-2",
+   "kind": "content",
+   "text": "Tốt nghiệp đại học chuyên ngành nhiệt, cơ khí, cơ điện hoặc tương đương có kinh nghiệm kiểm định thiết bị nhóm B, C tối thiểu là 03 năm.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-6.khoan-3",
+   "kind": "clause",
+   "text": "3. Đối với nhóm D",
+   "quoted": false
+  },
+  {
+   "id": "dieu-6.khoan-3",
+   "kind": "content",
+   "text": "Tốt nghiệp đại học chuyên ngành nhiệt, cơ khí, cơ điện hoặc tương đương có kinh nghiệm kiểm định thiết bị nhóm D tối thiểu là 03 năm.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-6.khoan-4",
+   "kind": "clause",
+   "text": "4. Đối với nhóm E",
+   "quoted": false
+  },
+  {
+   "id": "dieu-6.khoan-4",
+   "kind": "content",
+   "text": "Tốt nghiệp đại học chuyên ngành cơ khí, cơ điện hoặc tương đương có kinh nghiệm kiểm định thiết bị nhóm E tối thiểu là 03 năm.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-6.khoan-5",
+   "kind": "clause",
+   "text": "5. Đối với nhóm G",
+   "quoted": false
+  },
+  {
+   "id": "dieu-6.khoan-5",
+   "kind": "content",
+   "text": "Tốt nghiệp đại học chuyên ngành cơ khí, cơ điện, máy xây dựng, tự động hóa hoặc tương đương có kinh nghiệm kiểm định thiết bị nhóm G tối thiểu là 03 năm.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-6.khoan-6",
+   "kind": "clause",
+   "text": "6. Đối với nhóm H",
+   "quoted": false
+  },
+  {
+   "id": "dieu-6.khoan-6",
+   "kind": "content",
+   "text": "Tốt nghiệp đại học chuyên ngành điện, tự động hóa, cơ khí, cơ điện hoặc tương đương có kinh nghiệm kiểm định thiết bị nhóm H tối thiểu là 03 năm.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-6.khoan-7",
+   "kind": "clause",
+   "text": "7. Đối với nhóm I",
+   "quoted": false
+  },
+  {
+   "id": "dieu-6.khoan-7",
+   "kind": "content",
+   "text": "Tốt nghiệp đại học chuyên ngành điện, tự động hóa, cơ điện hoặc tương I đương có kinh nghiệm kiểm định thiết bị nhóm I tối thiểu là 03 năm.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-7",
+   "kind": "article",
+   "text": "Điều 7. Kiểm định viên",
+   "quoted": false
+  },
+  {
+   "id": "dieu-7",
+   "kind": "content",
+   "text": "Kiểm định viên phải đáp ứng tiêu chuẩn quy định tại Điều 9 của Nghị định 44/2016/NĐ-CP. Kinh nghiệm và chuyên ngành của kiểm định viên theo từng nhóm đối tượng kiểm định cụ thể như sau:",
+   "quoted": false
+  },
+  {
+   "id": "dieu-7.khoan-1",
+   "kind": "clause",
+   "text": "1. Đối với nhóm A",
+   "quoted": false
+  },
+  {
+   "id": "dieu-7.khoan-1",
+   "kind": "content",
+   "text": "Tốt nghiệp đại học chuyên ngành nhiệt, cơ khí, cơ điện hoặc tương đương có kinh nghiệm kiểm định, thiết kế, chế tạo, lắp đặt, sửa chữa, vận hành, bảo trì nồi hơi nhà máy điện tối thiểu là 02 năm.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-7.khoan-2",
+   "kind": "clause",
+   "text": "2. Đối với nhóm B và C",
+   "quoted": false
+  },
+  {
+   "id": "dieu-7.khoan-2",
+   "kind": "content",
+   "text": "Tốt nghiệp đại học chuyên ngành nhiệt, cơ khí, cơ điện hoặc tương đương có kinh nghiệm kiểm định, thiết kế, chế tạo, lắp đặt, sửa chữa, vận hành, bảo trì thiết bị nhóm B, C tối thiểu là 02 năm.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-7.khoan-3",
+   "kind": "clause",
+   "text": "3. Đối với nhóm D",
+   "quoted": false
+  },
+  {
+   "id": "dieu-7.khoan-3",
+   "kind": "content",
+   "text": "Tốt nghiệp đại học chuyên ngành nhiệt, cơ khí, cơ điện hoặc tương đương có kinh nghiệm kiểm định, thiết kế, chế tạo thiết bị nhóm D tối thiểu là 02 năm.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-7.khoan-4",
+   "kind": "clause",
+   "text": "4. Đối với nhóm E",
+   "quoted": false
+  },
+  {
+   "id": "dieu-7.khoan-4",
+   "kind": "content",
+   "text": "Tốt nghiệp đại học chuyên ngành cơ khí, cơ điện hoặc tương đương có kinh nghiệm kiểm định, thiết kế, chế tạo, lắp đặt, sửa chữa, vận hành, bảo trì thiết bị nhóm E tối thiểu là 02 năm.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-7.khoan-5",
+   "kind": "clause",
+   "text": "5. Đối với nhóm G",
+   "quoted": false
+  },
+  {
+   "id": "dieu-7.khoan-5",
+   "kind": "content",
+   "text": "Tốt nghiệp đại học chuyên ngành cơ khí, cơ điện, máy xây dựng, tự động hóa hoặc tương đương có kinh nghiệm kiểm định, thiết kế, chế tạo, lắp đặt, sửa chữa, vận hành, bảo trì thiết bị nhóm G tối thiểu là 02 năm.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-7.khoan-6",
+   "kind": "clause",
+   "text": "6. Đối với nhóm H",
+   "quoted": false
+  },
+  {
+   "id": "dieu-7.khoan-6",
+   "kind": "content",
+   "text": "Tốt nghiệp đại học chuyên ngành điện, tự động hóa, cơ khí, cơ điện hoặc tương đương có kinh nghiệm kiểm định, thiết kế, chế tạo, lắp đặt, sửa chữa, vận hành, bảo trì thiết bị nhóm H tối thiểu là 02 năm.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-7.khoan-7",
+   "kind": "clause",
+   "text": "7. Đối với nhóm I",
+   "quoted": false
+  },
+  {
+   "id": "dieu-7.khoan-7",
+   "kind": "content",
+   "text": "Tốt nghiệp đại học chuyên ngành điện, tự động hóa, cơ điện hoặc tương đương có kinh nghiệm kiểm định, thiết kế, chế tạo thiết bị nhóm I tối thiểu là 02 năm.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-8",
+   "kind": "article",
+   "text": "Điều 8. Số lượng kiểm định viên",
+   "quoted": false
+  },
+  {
+   "id": "dieu-8",
+   "kind": "content",
+   "text": "Tổ chức kiểm định phải có ít nhất 02 kiểm định viên cho mỗi loại đối ; tượng kiểm định.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-9",
+   "kind": "article",
+   "text": "Điều 9. Hồ sơ, thủ tục cấp Giấy chứng nhận đủ điều kiện hoạt động kiểm định kỹ thuật an toàn lao động và Chứng chỉ kiểm định viên",
+   "quoted": false
+  },
+  {
+   "id": "dieu-9.khoan-1",
+   "kind": "clause",
+   "text": "1. Tổ chức, cá nhân có nhu cầu cấp, gia hạn, cấp lại Giấy chứng nhận đủ điều kiện hoạt động kiểm định kỹ thuật an toàn lao động (Giấy chứng nhận đủ điều kiện), Chứng chỉ kiểm định viên (Chứng chỉ) lập 01 bộ hồ sơ theo quy định gửi qua đường bưu điện, nộp trực tiếp tại trụ sở hoặc qua cổng thông tin điện tử của Bộ Công Thương theo hình thức dịch vụ công trực tuyến.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-9.khoan-2",
+   "kind": "clause",
+   "text": "2. Hồ sơ, thủ tục cấp, gia hạn, cấp lại Giấy chứng nhận đủ điều kiện thực hiện theo quy định tại Điều 5 của Nghị định 44/2016/NĐ-CP. Chi tiết thành phần hồ sơ theo hướng dẫn tại Điều 4, 5, 6, 7 và 8 của Thông tư này.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-9.khoan-3",
+   "kind": "clause",
+   "text": "3. Hồ sơ, thủ tục, trình tự cấp, cấp lại Chứng chỉ theo quy định tại Điều 12 và 13 của Nghị định 44/2016/NĐ-CP.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-9.khoan-4",
+   "kind": "clause",
+   "text": "4. Các thiết bị, tài liệu, nhân lực nêu tại Điều 4, 5, 6, 7 và 8 của Thông tư này chỉ được sử dụng để làm điều kiện cấp Giấy chứng nhận đủ điều kiện đối với một Tổ chức kiểm định.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-9.khoan-4",
+   "kind": "content",
+   "text": "Chương III",
+   "quoted": false
+  },
+  {
+   "id": "dieu-9.khoan-4",
+   "kind": "content",
+   "text": "HUẤN LUYỆN, BỒI DƯỠNG, SÁT HẠCH NGHIỆP VỤ KIỂM ĐỊNH",
+   "quoted": false
+  },
+  {
+   "id": "dieu-10",
+   "kind": "article",
+   "text": "Điều 10. Hình thức huấn luyện, bồi dưỡng, sát hạch",
+   "quoted": false
+  },
+  {
+   "id": "dieu-10.khoan-1",
+   "kind": "clause",
+   "text": "1. Huấn luyện, sát hạch lần đầu áp dụng đối với cá nhân đáp ứng tiêu chuẩn kiểm định viên quy định tại Điều 7 của Thông tư này.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-10.khoan-2",
+   "kind": "clause",
+   "text": "2. Huấn luyện, sát hạch lại áp dụng đối với Kiểm định viên có chứng chỉ đã hết hạn hoặc Kiểm định viên bị thu hồi chứng chỉ.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-10.khoan-3",
+   "kind": "clause",
+   "text": "3. Bồi dưỡng áp dụng đối với kiểm định viên đã được cấp chứng chỉ sau 30 tháng kể từ thời điểm cấp chứng chỉ.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-11",
+   "kind": "article",
+   "text": "Điều 11. Nội dung, thời gian huấn luyện, bồi dưỡng",
+   "quoted": false
+  },
+  {
+   "id": "dieu-11.khoan-1",
+   "kind": "clause",
+   "text": "1. Nội dung huấn luyện",
+   "quoted": false
+  },
+  {
+   "id": "dieu-11.khoan-1.diem-a",
+   "kind": "item",
+   "text": "a) Lý thuyết chung",
+   "quoted": false
+  },
+  {
+   "id": "dieu-11.khoan-1.diem-a",
+   "kind": "content",
+   "text": "- Hệ thống các văn bản quy phạm pháp luật liên quan công tác an toàn, vệ sinh lao động và hoạt động kiểm định;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-11.khoan-1.diem-a",
+   "kind": "content",
+   "text": "- Tổng quan về hệ thống Quy chuẩn kỹ thuật Quốc gia về an toàn, tiêu chuẩn quốc gia có liên quan đến hoạt động kiểm định;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-11.khoan-1.diem-a",
+   "kind": "content",
+   "text": "- Tổng quan về hệ thống quy trình kiểm định;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-11.khoan-1.diem-a",
+   "kind": "content",
+   "text": "- Tổng quan về các máy, thiết bị có yêu cầu nghiêm ngặt về an toàn lao động, phương tiện, dụng cụ phục vụ công tác kiểm định;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-11.khoan-1.diem-a",
+   "kind": "content",
+   "text": "- Phương pháp đánh giá rủi ro, biện pháp an toàn liên quan đến hoạt động kiểm định.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-11.khoan-1.diem-b",
+   "kind": "item",
+   "text": "b) Lý thuyết chuyên ngành và thực hành kiểm định đối với thiết bị nhóm A, B, C, D, E, G và I",
+   "quoted": false
+  },
+  {
+   "id": "dieu-11.khoan-1.diem-b",
+   "kind": "content",
+   "text": "- Quy chuẩn kỹ thuật quốc gia, tiêu chuẩn quốc gia áp dụng;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-11.khoan-1.diem-b",
+   "kind": "content",
+   "text": "- Phân loại, nguyên lý cấu tạo, đặc tính cơ bản;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-11.khoan-1.diem-b",
+   "kind": "content",
+   "text": "- Yêu cầu về thiết bị đo kiểm và an toàn;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-11.khoan-1.diem-b",
+   "kind": "content",
+   "text": "- Yêu cầu về kỹ thuật an toàn trong thiết kế, chế tạo, lắp đặt, thử nghiệm, sử dụng, bảo dưỡng và sửa chữa đối tượng kiểm định;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-11.khoan-1.diem-b",
+   "kind": "content",
+   "text": "- Các yếu tố nguy hiểm đặc trưng của đối tượng được kiểm định và các sự cố thường gặp đối với đối tượng kiểm định;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-11.khoan-1.diem-b",
+   "kind": "content",
+   "text": "- Các tính toán liên quan đến việc đánh giá an toàn trong quá trình kiểm định máy, thiết bị;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-11.khoan-1.diem-b",
+   "kind": "content",
+   "text": "- Kỹ thuật đánh giá chất lượng mối hàn;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-11.khoan-1.diem-b",
+   "kind": "content",
+   "text": "- Kỹ thuật kiểm tra không phá hủy;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-11.khoan-1.diem-b",
+   "kind": "content",
+   "text": "- Quy trình kiểm định và tổ chức thực hiện công tác kiểm định đối với đối tượng kiểm định;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-11.khoan-1.diem-b",
+   "kind": "content",
+   "text": "- Hướng dẫn sử dụng dụng cụ, thiết bị kiểm định;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-11.khoan-1.diem-b",
+   "kind": "content",
+   "text": "- Huấn luyện thực hành liên quan đến kỹ năng, nghiệp vụ kiểm định từng đối tượng cụ thể (tại hiện trường hoặc trên phần mềm, mô hình mô phỏng).",
+   "quoted": false
+  },
+  {
+   "id": "dieu-11.khoan-1.diem-c",
+   "kind": "item",
+   "text": "c) Lý thuyết chuyên ngành và thực hành kiểm định đối với nhóm thiết bị H",
+   "quoted": false
+  },
+  {
+   "id": "dieu-11.khoan-1.diem-c",
+   "kind": "content",
+   "text": "Như quy định tại điểm b khoản 1 Điều này và:",
+   "quoted": false
+  },
+  {
+   "id": "dieu-11.khoan-1.diem-c",
+   "kind": "content",
+   "text": "- Môi trường khí cháy và bụi nổ: Đặc điểm, phân loại vùng nguy hiểm;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-11.khoan-1.diem-c",
+   "kind": "content",
+   "text": "- Kiểm tra, bảo trì, sửa chữa, đại tu và lắp đặt các thiết bị điện trong môi trường khí nổ.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-11.khoan-2",
+   "kind": "clause",
+   "text": "2. Nội dung bồi dưỡng",
+   "quoted": false
+  },
+  {
+   "id": "dieu-11.khoan-2.diem-a",
+   "kind": "item",
+   "text": "a) Cập nhật các quy định tại Quy chuẩn kỹ thuật quốc gia, tiêu chuẩn quốc gia và các quy định mới liên quan đến nội dung huấn luyện tại điểm a khoản 1 Điều này;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-11.khoan-2.diem-b",
+   "kind": "item",
+   "text": "b) Hướng dẫn sử dụng dụng cụ, thiết bị kiểm định mới trang bị;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-11.khoan-2.diem-c",
+   "kind": "item",
+   "text": "c) Quy trình kiểm định và tổ chức thực hiện công tác kiểm định đối với đối tượng kiểm định.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-11.khoan-3",
+   "kind": "clause",
+   "text": "3. Thời gian huấn luyện, bồi dưỡng",
+   "quoted": false
+  },
+  {
+   "id": "dieu-11.khoan-3",
+   "kind": "content",
+   "text": "Căn cứ vào đối tượng huấn luyện, bồi dưỡng tổ chức huấn luyện nghiệp vụ kiểm định xây dựng nội dung chi tiết và thời gian huấn luyện, bồi dưỡng nhưng không ít hơn 06 ngày đối với huấn luyện, không ít hơn 02 ngày đối với bồi dưỡng.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-12",
+   "kind": "article",
+   "text": "Điều 12. Tổ chức huấn luyện, bồi dưỡng",
+   "quoted": false
+  },
+  {
+   "id": "dieu-12.khoan-1",
+   "kind": "clause",
+   "text": "1. Tổ chức huấn luyện, bồi dưỡng nghiệp vụ kiểm định phải đáp ứng yêu I cầu sau đây:",
+   "quoted": false
+  },
+  {
+   "id": "dieu-12.khoan-1.diem-a",
+   "kind": "item",
+   "text": "a) Có đủ thiết bị, dụng cụ phù hợp với đối tượng kiểm định theo quy định tại Điều 4 của Thông tư này;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-12.khoan-1.diem-b",
+   "kind": "item",
+   "text": "b) Có đủ tài liệu kỹ thuật phù hợp với đối tượng kiểm định theo quy định tại Điều 5 của Thông tư này;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-12.khoan-1.diem-c",
+   "kind": "item",
+   "text": "c) Có giảng viên với chuyên ngành phù hợp với quy định tại Điều 7 của Thông tư này và có kinh nghiệm liên quan đến hoạt động kiểm định tối thiểu 05 năm.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-12.khoan-2",
+   "kind": "clause",
+   "text": "2. Tổ chức huấn luyện, bồi dưỡng có trách nhiệm cấp Giấy chứng nhận hoàn thành khóa huấn luyện, bồi dưỡng nghiệp vụ kiểm định kỹ thuật an toàn lao động cho đối tượng huấn luyện, bồi dưỡng theo mẫu quy định tại Phụ lục 4 và 5 của Thông tư này.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-13",
+   "kind": "article",
+   "text": "Điều 13. Tổ chức sát hạch",
+   "quoted": false
+  },
+  {
+   "id": "dieu-13.khoan-1",
+   "kind": "clause",
+   "text": "1. Hội đồng sát hạch thực hiện sát hạch nghiệp vụ kiểm định viên.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-13.khoan-2",
+   "kind": "clause",
+   "text": "2. Hội đồng sát hạch có ít nhất 05 thành viên, có trách nhiệm như sau:",
+   "quoted": false
+  },
+  {
+   "id": "dieu-13.khoan-2.diem-a",
+   "kind": "item",
+   "text": "a) Xây dựng đề sát hạch và đáp án theo thang điểm 100;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-13.khoan-2.diem-b",
+   "kind": "item",
+   "text": "b) Tổ chức sát hạch lý thuyết và thực hành; Chấm điểm và đánh giá kết quả sát hạch;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-13.khoan-2.diem-c",
+   "kind": "item",
+   "text": "c) Tổng hợp kết quả sát hạch.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-13.khoan-3",
+   "kind": "clause",
+   "text": "3. Nội dung sát hạch",
+   "quoted": false
+  },
+  {
+   "id": "dieu-13.khoan-3",
+   "kind": "content",
+   "text": "Nội dung sát hạch phù hợp với đối tượng kiểm định theo quy định tại khoản 1 Điều 11 của Thông tư này.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-13.khoan-4",
+   "kind": "clause",
+   "text": "4. Hình thức sát hạch",
+   "quoted": false
+  },
+  {
+   "id": "dieu-13.khoan-4.diem-a",
+   "kind": "item",
+   "text": "a) Sát hạch lý thuyết theo hình thức viết và vấn đáp;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-13.khoan-4.diem-b",
+   "kind": "item",
+   "text": "b) Sát hạch thực hành được thực hiện trực tiếp trên đối tượng kiểm định hoặc trên phần mềm, mô hình mô phỏng.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-13.khoan-5",
+   "kind": "clause",
+   "text": "5. Kết quả sát hạch đạt yêu cầu khi điểm sát hạch lý thuyết đạt từ 80 điểm trở lên và điểm thực hành đạt từ 75 điểm trở lên.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-13.khoan-6",
+   "kind": "clause",
+   "text": "6. Cá nhân có kết quả sát hạch đạt yêu cầu được xem xét cấp Chứng chỉ theo quy định tại Điều 9 của Thông tư này.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-13.khoan-6",
+   "kind": "content",
+   "text": "Chương IV",
+   "quoted": false
+  },
+  {
+   "id": "dieu-13.khoan-6",
+   "kind": "content",
+   "text": "TỔ CHỨC THỰC HIỆN",
+   "quoted": false
+  },
+  {
+   "id": "dieu-14",
+   "kind": "article",
+   "text": "Điều 14. Đăng tải thông tin trên trang thông tin điện tử của Bộ Công Thương",
+   "quoted": false
+  },
+  {
+   "id": "dieu-14.khoan-1",
+   "kind": "clause",
+   "text": "1. Nội dung đăng tải thông tin của tổ chức được cấp Giấy chứng nhận đủ ' điều kiện hoạt động kiểm định gồm:",
+   "quoted": false
+  },
+  {
+   "id": "dieu-14.khoan-1.diem-a",
+   "kind": "item",
+   "text": "a) Tên, địa chỉ, mã số của Tổ chức kiểm định;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-14.khoan-1.diem-b",
+   "kind": "item",
+   "text": "b) Danh mục đối tượng kiểm định;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-14.khoan-1.diem-c",
+   "kind": "item",
+   "text": "c) Thời hạn có hiệu lực của Giấy chứng nhận đủ điều kiện;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-14.khoan-1.diem-d",
+   "kind": "item",
+   "text": "d) Danh sách kiểm định viên;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-14.khoan-1.diem-dd",
+   "kind": "item",
+   "text": "đ) Các hành vi vi phạm hành chính của tổ chức kiểm định (nếu có).",
+   "quoted": false
+  },
+  {
+   "id": "dieu-14.khoan-2",
+   "kind": "clause",
+   "text": "2. Nội dung đăng tải thông tin theo đề nghị của tổ chức huấn luyện, bồi dưỡng nghiệp vụ kiểm định.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-14.khoan-2.diem-a",
+   "kind": "item",
+   "text": "a) Tên, địa chỉ của tổ chức huấn luyện, bồi dưỡng nghiệp vụ kiểm định;",
+   "quoted": false
+  },
+  {
+   "id": "dieu-14.khoan-2.diem-b",
+   "kind": "item",
+   "text": "b) Đối tượng kiểm định được huấn luyện, bồi dưỡng.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-15",
+   "kind": "article",
+   "text": "Điều 15. Trách nhiệm Cục Kỹ thuật an toàn và Môi trường công nghiệp",
+   "quoted": false
+  },
+  {
+   "id": "dieu-15.khoan-1",
+   "kind": "clause",
+   "text": "1. Hướng dẫn thực hiện hoạt động kiểm định kỹ thuật an toàn lao động thuộc thẩm quyền quản lý của Bộ Công Thương.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-15.khoan-2",
+   "kind": "clause",
+   "text": "2. Tiếp nhận hồ sơ, thẩm định, trình Bộ trưởng Bộ Công Thương cấp, gia hạn, cấp lại, thu hồi Giấy chứng nhận đủ điều kiện.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-15.khoan-3",
+   "kind": "clause",
+   "text": "3. Quyết định thành lập Hội đồng sát hạch và ban hành Quy chế sát hạch.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-15.khoan-4",
+   "kind": "clause",
+   "text": "4. Cấp, cấp lại, thu hồi Chứng chỉ theo quy định.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-15.khoan-5",
+   "kind": "clause",
+   "text": "5. Thực hiện thanh tra, kiểm tra và xử lý vi phạm liên quan đến hoạt động kiểm định kỹ thuật an toàn lao động thuộc thẩm quyền quản lý của Bộ Công Thương theo quy định.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-15.khoan-6",
+   "kind": "clause",
+   "text": "6. Lựa chọn tổ chức huấn luyện, bồi dưỡng nghiệp vụ kiểm định đáp ứng quy định tại khoản 1 Điều 12 của Thông tư này trên cơ sở đề nghị của tổ chức huấn luyện, bồi dưỡng kèm theo nội dung chi tiết, kế hoạch tổ chức khóa huấn luyện, bồi dưỡng.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-15.khoan-7",
+   "kind": "clause",
+   "text": "7. Công bố các thông tin liên quan đến hoạt động kiểm định kỹ thuật an toàn lao động thuộc thẩm quyền quản lý của Bộ Công Thương trên trang thông tin điện tử của Bộ Công Thương theo quy định tại Điều 14 của Thông tư này.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-16",
+   "kind": "article",
+   "text": "Điều 16. Trách nhiệm của Sở Công Thương",
+   "quoted": false
+  },
+  {
+   "id": "dieu-16.khoan-1",
+   "kind": "clause",
+   "text": "1. Phối hợp với các cơ quan liên quan hướng dẫn, kiểm tra việc thực hiện các quy định của Thông tư này.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-16.khoan-2",
+   "kind": "clause",
+   "text": "2. Tổng hợp, báo cáo việc chấp hành quy định tại Thông tư này trên địa bàn theo mẫu tại Phụ lục 1 của Thông tư này trước ngày 15 tháng 01 hàng năm.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-17",
+   "kind": "article",
+   "text": "Điều 17. Trách nhiệm của Tổ chức kiểm định",
+   "quoted": false
+  },
+  {
+   "id": "dieu-17.khoan-1",
+   "kind": "clause",
+   "text": "1. Tổ chức thực hiện kiểm định kỹ thuật an toàn lao động theo đúng quy định của pháp luật và Thông tư này.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-17.khoan-2",
+   "kind": "clause",
+   "text": "2. Xây dựng, duy trì hệ thống quản lý chất lượng để kiểm soát chất lượng kiểm định.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-17.khoan-3",
+   "kind": "clause",
+   "text": "3. Chịu trách nhiệm trước pháp luật về kết quả kiểm định.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-17.khoan-4",
+   "kind": "clause",
+   "text": "4. Tổ chức thực hiện bồi dưỡng nghiệp vụ kiểm định theo quy định.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-17.khoan-5",
+   "kind": "clause",
+   "text": "5. Báo cáo trước ngày 15 tháng 01 hàng năm hoặc đột xuất khi có yêu cầu về tình hình hoạt động kiểm định kỹ thuật an toàn lao động theo mẫu tại Phụ lục 2 của Thông tư này.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-18",
+   "kind": "article",
+   "text": "Điều 18. Trách nhiệm của tổ chức, cá nhân quản lý, sở hữu, sử dụng máy, thiết bị có yêu cầu nghiêm ngặt về an toàn lao động",
+   "quoted": false
+  },
+  {
+   "id": "dieu-18.khoan-1",
+   "kind": "clause",
+   "text": "1. Thực hiện kiểm định tại Tổ chức kiểm định đã được Bộ Công Thương cấp Giấy chứng nhận đủ điều kiện.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-18.khoan-2",
+   "kind": "clause",
+   "text": "2. Duy trì các điều kiện để máy, thiết bị vận hành an toàn.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-18.khoan-3",
+   "kind": "clause",
+   "text": "3. Báo cáo tình hình thực hiện kiểm định về Sở Công Thương nơi lắp đặt máy, thiết bị trước ngày 05 tháng 01 hàng năm theo mẫu tại Phụ lục 3 của Thông tư này.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19",
+   "kind": "article",
+   "text": "Điều 19. Điều khoản thi hành",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-1",
+   "kind": "clause",
+   "text": "1. Thông tư này có hiệu lực thi hành kể từ ngày 31 tháng 8 năm 2017 và bãi bỏ Thông tư số 35/2009/TT-BCT ngày 09 tháng 12 năm 2009 của Bộ Công Thương quy định về điều kiện hoạt động đối với các tổ chức kiểm định kỹ thuật an toàn.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-2",
+   "kind": "clause",
+   "text": "2. Giấy chứng nhận đủ điều kiện, Chứng chỉ đã cấp trước ngày Thông tư này có hiệu lực được tiếp tục sử dụng đến hết thời hạn ghi trên Giấy chứng nhận đủ điều kiện, Chứng chỉ đó nhưng không quá ngày 31 tháng 8 năm 2018. Sau khi hết thời hạn ghi trên Giấy chứng nhận đủ điều kiện, Chứng chỉ hoặc chậm nhất ngày 31 tháng 8 năm 2018, tất cả các Tổ chức kiểm định và kiểm định viên phải hoàn thành việc cấp Giấy chứng nhận đủ điều kiện hoặc Chứng chỉ theo quy định tại Thông tư này khi thực hiện kiểm định máy, thiết bị, vật tư có yêu cầu nghiêm ngặt về an toàn lao động thuộc thẩm quyền quản lý của Bộ Công Thương.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-3",
+   "kind": "clause",
+   "text": "3. Trường hợp có sự thay đổi đối với các văn bản quy phạm pháp luật, tiêu chuẩn, quy chuẩn kỹ thuật quốc gia thì áp dụng theo văn bản mới.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "clause",
+   "text": "4. Trong quá trình thực hiện, nếu có vấn đề phát sinh hoặc vướng mắc, các tổ chức, cá nhân phản ánh về Bộ Công Thương để kịp thời xem xét, giải quyết./.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "BỘ TRƯỞNG",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "(Đã ký)",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "Trần Tuấn Anh",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "PHỤ LỤC 1",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "BÁO CÁO TÌNH HÌNH KIỂM ĐỊNH KỸ THUẬT AN TOÀN LAO ĐỘNG CỦA SỞ CÔNG THƯƠNG (Ban hành kèm theo Thông tư số 09/2017/TT-BCT ngày 12 tháng 7 năm 2017 của Bộ Công Thương)",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "SỞ CÔNG THƯƠNG ………………… -------",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM Độc lập - Tự do - Hạnh phúc ---------------",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "Số: ………….",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "………., ngày ….. tháng ….. năm ………",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "BÁO CÁO TÌNH HÌNH KIỂM ĐỊNH KỸ THUẬT AN TOÀN LAO ĐỘNG",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "________________________",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "Kính gửi: Cục Kỹ thuật an toàn và Môi trường công nghiệp",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "Thực hiện quy định theo Thông tư số 09/2017/TT-BCT ngày 13 tháng 7 năm 2017 của Bộ Công Thương quy định hoạt động kiểm định kỹ thuật an toàn lao động thuộc thẩm quyền quản lý của Bộ Công Thương, (tên Sở Công Thương) báo cáo tình hình kiểm định kỹ thuật an toàn lao động trong……….. (ghi năm báo cáo) tại các doanh nghiệp trên địa bàn, cụ thể như sau:",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "1. Đánh giá công tác quản lý máy, thiết bị, vật tư có yêu cầu nghiêm ngặt về an toàn lao động thuộc thẩm quyền quản lý của Bộ Công Thương trên địa bàn",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "………………………………………………………………………………………………………",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "2. Tình hình thực hiện kiểm định kỹ thuật an toàn lao động máy, thiết bị, vật tư có yêu cầu nghiêm ngặt về an toàn lao động thuộc thẩm quyền quản lý của Bộ Công Thương",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "………………………………………………………………………………………………………",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "3. Thống kê máy, thiết bị, vật tư có yêu cầu nghiêm ngặt về an toàn lao động thuộc thẩm quyền quản lý của Bộ Công Thương trên địa bàn được kiểm định",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "Đối tượng kiểm định",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "Đơn vị tính",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "Tổng",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "số",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "thiết bị",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "Số lượng thiết bị được kiểm định",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "Lần đầu",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "Định kỳ",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "Bất thường",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "Đạt",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "Không đạt*",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "Đạt",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "Không đạt*",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "Đạt",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "Không đạt*",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "1. Nhóm A:",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "…………..",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "2. Nhóm B",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "…………..",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "3. Nhóm C",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "…………..",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "4. Nhóm D",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "…………..",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "5. Nhóm E",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "…………..",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "6. Nhóm G",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "…………..",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "7. Nhóm H",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "…………..",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "8. Nhóm I",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "…………..",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "Tổng số",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "* Trường hợp không đạt, nêu lý do không đạt.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "4. Kiến nghị, đề xuất: ………………………../.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "GIÁM ĐỐC (Ký, ghi rõ họ tên và đóng dấu)",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "PHỤ LỤC 2",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "BÁO CÁO TÌNH HÌNH KIỂM ĐỊNH KỸ THUẬT AN TOÀN LAO ĐỘNG CỦA TỔ CHỨC KIỂM ĐỊNH (Ban hành kèm theo Thông tư số 09/2017/TT-BCT ngày 13 tháng 7 năm 2017 của Bộ Công Thương)",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "TÊN TỔ CHỨC KIỂM ĐỊNH -------",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM Độc lập - Tự do - Hạnh phúc ---------------",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "Số: …………….",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "………., ngày ….. tháng ….. năm ………",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "BÁO CÁO TÌNH HÌNH KIỂM ĐỊNH KỸ THUẬT AN TOÀN LAO ĐỘNG",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "____________",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "Kính gửi: Cục Kỹ thuật an toàn và Môi trường công nghiệp",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "Thực hiện quy định theo Thông tư số 09/2017/TT-BCT ngày 13 tháng 7 năm 2017 của Bộ Công Thương quy định hoạt động kiểm định kỹ thuật an toàn lao động thuộc thẩm quyền quản lý của Bộ Công Thương, ………..(tên tổ chức kiểm định), số GCNĐĐK kiểm định………….., báo cáo tình hình kiểm định kỹ thuật an toàn lao động trong ………. (ghi năm báo cáo hoặc thời gian khi có yêu cầu báo cáo) như sau:",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "1. Đánh giá việc thực hiện kiểm định kỹ thuật an toàn lao động thuộc thẩm quyền quản lý của Bộ Công Thương",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "………………………………………………………………………………………………………",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "2. Thống kê máy, thiết bị, vật tư có yêu cầu nghiêm ngặt về an toàn lao động thuộc thẩm quyền quản lý của Bộ Công Thương được kiểm định",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "Đối tượng kiểm định",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "Đơn vị tính",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "Tổng số thiết bị",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "Số lượng thiết bị được kiểm định",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "Lần đầu",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "Định kỳ",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "Bất thường",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "Đạt",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "Không đạt*",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "Đạt",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "Không đạt*",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "Đạt",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "Không đạt*",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "1. Nhóm A:",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "…………..",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "2. Nhóm B",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "…………..",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "3. Nhóm C",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "…………..",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "4. Nhóm D",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "…………..",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "5. Nhóm E",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "…………..",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "6. Nhóm G",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "…………..",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "7. Nhóm H",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "…………..",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "8. Nhóm I",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "…………..",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "Tổng số",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "* Trường hợp không đạt, nêu lý do không đạt.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "3. Kiến nghị, đề xuất:…………………/.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "GIÁM ĐỐC (Ký, ghi rõ họ tên và đóng dấu)",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "PHỤ LỤC 3",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "BÁO CÁO TÌNH HÌNH KIỂM ĐỊNH KỸ THUẬT AN TOÀN LAO ĐỘNG CỦA ĐƠN VỊ SỬ DỤNG (Ban hành kèm theo Thông tư số 09/2017/TT-BCT ngày 13 tháng 7 năm 2017 của Bộ Công Thương)",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "TÊN ĐƠN VỊ SỬ DỤNG -------",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM Độc lập - Tự do - Hạnh phúc ---------------",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "Số: …………….",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "………., ngày ….. tháng ….. năm ………",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "BÁO CÁO TÌNH HÌNH KIỂM ĐỊNH MÁY, THIẾT BỊ, VẬT TƯ CÓ YÊU CẦU NGHIÊM NGẶT VỀ AN TOÀN LAO ĐỘNG THUỘC THẨM QUYỀN QUẢN LÝ CỦA BỘ CÔNG THƯƠNG",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "________________________",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "Kính gửi: Sở Công Thương.... (địa phương đơn vị sử dụng)",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "Thực hiện quy định theo Thông tư số 09/2017/TT-BCT ngày 13 tháng 7 năm 2017 của Bộ Công Thương quy định hoạt động kiểm định kỹ thuật an toàn lao động thuộc thẩm quyền quản lý của Bộ Công Thương, ………….. (tên đơn vị sử dụng) báo cáo tình hình kiểm định kỹ thuật an toàn lao động trong ……………… (ghi năm báo cáo) như sau:",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "1. Công tác quản lý máy, thiết bị, vật tư có yêu cầu nghiêm ngặt về an toàn lao động thuộc thẩm quyền quản lý của Bộ Công Thương tại đơn vị",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "………………………………………………………………………………………………………",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "2. Tình hình thực hiện kiểm định máy, thiết bị, vật tư có yêu cầu nghiêm ngặt về an toàn lao động thuộc thẩm quyền quản lý của Bộ Công Thương",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "………………………………………………………………………………………………………",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "3. Thống kê máy, thiết bị có yêu cầu nghiêm ngặt về an toàn lao động thuộc thẩm quyền quản lý của Bộ Công Thương được kiểm định",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "Đối tượng kiểm định",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "Đơn vị tính",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "Tổng số thiết bị",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "Số lượng thiết bị được kiểm định",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "Lần đầu",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "Định kỳ",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "Bất thường",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "Đạt",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "Không đạt*",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "Đạt",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "Không đạt*",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "Đạt",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "Không đạt*",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "1. Nhóm A:",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "…………..",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "2. Nhóm B",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "…………..",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "3. Nhóm C",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "…………..",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "4. Nhóm D",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "…………..",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "5. Nhóm E",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "…………..",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "6. Nhóm G",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "…………..",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "7. Nhóm H",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "…………..",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "8. Nhóm I",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "…………..",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "Tổng số",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "* Trường hợp không đạt, nêu lý do không đạt.",
+   "quoted": false
+  },
+  {
+   "id": "dieu-19.khoan-4",
+   "kind": "content",
+   "text": "4. Kiến nghị, đề xuất: ………………./.",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Nơi nhận: - Như trên; - Sở LĐTBXH; - Lưu: VT",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "THỦ TRƯỞNG ĐƠN VỊ (Ký, ghi rõ họ tên và đóng dấu)",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "PHỤ LỤC 4",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "MẪU GIẤY CHỨNG NHẬN ĐÃ HOÀN THÀNH KHÓA HUẤN LUYỆN NGHIỆP VỤ KIỂM ĐỊNH KỸ THUẬT AN TOÀN LAO ĐỘNG (Ban hành kèm theo Thông tư số 09/2017/TT-BCT ngày 13 tháng 7 năm 2017 của Bộ Công Thương)",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "(TÊN ĐƠN VỊ HUẤN LUYỆN) -------",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM Độc lập - Tự do - Hạnh phúc ---------------",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "………., ngày ….. tháng ….. năm ………",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Ảnh 3x4 (đóng dấu giáp lai hoặc dấu nổi)",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "GIẤY CHỨNG NHẬN",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "ĐÃ HOÀN THÀNH KHÓA HUẤN LUYỆN NGHIỆP VỤ KIỂM ĐỊNH KỸ THUẬT AN TOÀN LAO ĐỘNG",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Số: ……………….",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Họ và tên: ……………………………….……………………………….……………………….",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Sinh ngày:………………………………. Nơi sinh ……………………………………………..",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Nam, Nữ: ………………………………. Quốc tịch:…………………………………………….",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Số CMND/Căn cước công dân/Định danh cá nhân/ Hộ chiếu ………………………………",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Đơn vị công tác: ……………………………….…………………………………………………",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Chức vụ: ……………………………….……………………………….…………………………",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Đã hoàn thành khóa huấn luyện nghiệp vụ kiểm định kỹ thuật an toàn lao động các đối tượng kiểm định:",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "………………………………………………………………………………………………………",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "………………………………………………………………………………………………………",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "thuộc thẩm quyền quản lý của Bộ Công Thương.",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Được tổ chức từ ngày ... tháng .... năm....đến ngày .. .tháng ……. năm ………………….",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Tại ………………………………………………………………………………………………../.",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "GIÁM ĐỐC (Ký, ghi rõ họ tên và đóng dấu)",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "PHỤ LỤC 5",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "MẪU GIẤY CHỨNG NHẬN ĐÃ HOÀN THÀNH KHÓA BỒI DƯỠNG NGHIỆP VỤ KIỂM ĐỊNH KỸ THUẬT AN TOÀN LAO ĐỘNG (Ban hành kèm theo Thông tư số 09/2017/TT-BCT ngày 13 tháng 7 năm 2017 của Bộ Công Thương)",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "(TÊN ĐƠN VỊ HUẤN LUYỆN) -------",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM Độc lập - Tự do - Hạnh phúc ---------------",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "………., ngày ….. tháng ….. năm ………",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Ảnh 3x4 (đóng dấu giáp lai hoặc dấu nổi)",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "GIẤY CHỨNG NHẬN",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "ĐÃ HOÀN THÀNH KHÓA BỒI DƯỠNG NGHIỆP VỤ KIỂM ĐỊNH KỸ THUẬT AN TOÀN LAO ĐỘNG",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Số: ……………….",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Họ và tên: ……………………………….……………………………….…………………………",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Sinh ngày:………………………………. Nơi sinh ……………………………………………….",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Nam, Nữ: ………………………………. Quốc tịch:………………………………………………",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Số CMND/Căn cước công dân/Định danh cá nhân/ Hộ chiếu …………………………………",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Đơn vị công tác: ……………………………….……………………………………………………",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Chức vụ: ……………………………….Số hiệu kiểm định viên: .….……………………………",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Đã hoàn thành khóa bồi dưỡng nghiệp vụ kiểm định kỹ thuật an toàn lao động các đối tượng kiểm định:",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "………………………………………………………………………………………………………",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "………………………………………………………………………………………………………",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "thuộc thẩm quyền quản lý của Bộ Công Thương.",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Được tổ chức từ ngày ... tháng .... năm....đến ngày .. .tháng ……. năm ………………….",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "Tại ………………………………………………………………………………………………../.",
+   "quoted": false
+  },
+  {
+   "id": "",
+   "kind": "annex",
+   "text": "GIÁM ĐỐC (Ký, ghi rõ họ tên và đóng dấu)",
+   "quoted": false
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+// 09/2017/TT-BCT
+// https://vbpl.vn/van-ban/chi-tiet/thong-tu-so-09-2017-tt-bct-quy-dinh-hoat-dong-kiem-dinh-ky-thuat-an-toan-lao-dong-thuoc-tham-quyen-quan-ly-cua-bo-cong-thuong--123027
+// có hiệu lực từ 2017-08-31
+reviewed: ai
+
+expire  35/2009/TT-BCT  dieu-19.khoan-1

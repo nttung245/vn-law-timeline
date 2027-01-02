@@ -1,0 +1,19 @@
+// 145/2020/NĐ-CP
+// https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-145-2020-nd-cp-quy-dinh-chi-tiet-va-huong-dan-thi-hanh-mot-so-dieu-cua-bo-luat-lao-dong-ve-dieu-kien-lao-dong-va-quan-he-lao-dong--152668
+// có hiệu lực từ 2021-02-01
+// câu "hết hiệu lực" nằm ở dòng dẫn của khoản 2, tên các nghị định nằm ở từng điểm
+reviewed: ai
+
+expire  03/2014/NĐ-CP   dieu-114.khoan-2.diem-a
+expire  44/2013/NĐ-CP   dieu-114.khoan-2.diem-b
+expire  05/2015/NĐ-CP   dieu-114.khoan-2.diem-b
+expire  148/2018/NĐ-CP  dieu-114.khoan-2.diem-b
+expire  29/2019/NĐ-CP   dieu-114.khoan-2.diem-c
+expire  149/2018/NĐ-CP  dieu-114.khoan-2.diem-d
+expire  49/2013/NĐ-CP   dieu-114.khoan-2.diem-dd
+expire  121/2018/NĐ-CP  dieu-114.khoan-2.diem-dd
+expire  45/2013/NĐ-CP   dieu-114.khoan-2.diem-e
+expire  85/2015/NĐ-CP   dieu-114.khoan-2.diem-g
+expire  27/2014/NĐ-CP   dieu-114.khoan-2.diem-h
+expire  46/2013/NĐ-CP   dieu-114.khoan-2.diem-i
+expire  41/2013/NĐ-CP   dieu-114.khoan-2.diem-k
