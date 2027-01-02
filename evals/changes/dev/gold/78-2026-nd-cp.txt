@@ -1,5 +1,5 @@
 // 78/2026/NĐ-CP
-reviewed: no
+reviewed: ai
 target: 174/2024/NĐ-CP
 
 amend   #dieu-41             dieu-1

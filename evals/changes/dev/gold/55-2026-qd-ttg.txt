@@ -1,5 +1,5 @@
 // 55/2026/QĐ-TTg
-reviewed: no
+reviewed: ai
 target: 34/2025/QĐ-TTg
 
 amend  #dieu-10.khoan-3         dieu-1.khoan-1

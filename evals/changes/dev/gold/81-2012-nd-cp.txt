@@ -1,0 +1,19 @@
+// 81/2012/NĐ-CP
+// https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-81-2012-nd-cp-sua-doi-bo-sung-mot-so-dieu-cua-nghi-dinh-so-68-2008-nd-cp-ngay-30-thang-5-nam-2008-cua-chinh-phu-quy-dinh-dieu-kien-thu-tuc-thanh-lap-to-chuc-hoat-dong-va-giai-the-co-so-bao-tro-xa-hoi-va-nghi-dinh-so-109-2002-nd-cp-ngay-27-thang-12-nam-2002-cua-chinh-phu-sua-doi-bo-sung-mot-so-dieu-cua-nghi-dinh-so-195-cp-ngay-31-thang-12-nam-1994-quy-dinh-chi-tiet-va-huong-dan-thi-hanh-mot-so-dieu-cua-bo-luat-lao-dong-ve-thoi-gio-lam-viec-thoi-gian-nghi-ngoi--27792
+// có hiệu lực từ 2012-12-01
+// Khoản 2 Điều 3 "bãi bỏ" chính các điều khoản vừa được sửa ở Điều 1 và Điều 2, tức là bỏ lời văn cũ; không ghi thành repeal vì điều khoản vẫn còn với lời văn mới.
+// Đích là Nghị định 195/CP (văn bản gốc), không phải Nghị định 109/2002/NĐ-CP là lần sửa trước.
+reviewed: ai
+
+amend  68/2008/NĐ-CP#dieu-16          dieu-1.khoan-1
+amend  68/2008/NĐ-CP#dieu-17          dieu-1.khoan-2
+amend  68/2008/NĐ-CP#dieu-19.khoan-4  dieu-1.khoan-3
+amend  68/2008/NĐ-CP#dieu-20.khoan-3  dieu-1.khoan-4
+amend  68/2008/NĐ-CP#dieu-20.khoan-4  dieu-1.khoan-4
+amend  68/2008/NĐ-CP#dieu-21          dieu-1.khoan-5
+amend  68/2008/NĐ-CP#dieu-22.khoan-2  dieu-1.khoan-6
+amend  68/2008/NĐ-CP#dieu-23          dieu-1.khoan-7
+amend  68/2008/NĐ-CP#dieu-25          dieu-1.khoan-8
+amend  68/2008/NĐ-CP#dieu-26          dieu-1.khoan-9
+amend  68/2008/NĐ-CP#dieu-32.khoan-3  dieu-1.khoan-10
+amend  195/CP#dieu-5.khoan-3.diem-b   dieu-2

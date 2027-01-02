@@ -1,2 +1,2 @@
 // 23/2016/TT-BLĐTBXH: không gây ra thay đổi nào
-reviewed: no
+reviewed: ai

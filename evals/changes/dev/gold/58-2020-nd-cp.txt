@@ -1,0 +1,7 @@
+// 58/2020/NĐ-CP
+// https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-58-2020-nd-cp-quy-dinh-muc-dong-bao-hiem-xa-hoi-bat-buoc-vao-quy-bao-hiem-tai-nan-lao-dong-benh-nghe-nghiep--142815
+// có hiệu lực từ 2020-07-15
+reviewed: ai
+
+expire  44/2017/NĐ-CP                          dieu-16.khoan-2
+repeal  143/2018/NĐ-CP#dieu-13.khoan-1.diem-b  dieu-16.khoan-2

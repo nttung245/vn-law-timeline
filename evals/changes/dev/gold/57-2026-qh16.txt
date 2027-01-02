@@ -1,0 +1,77 @@
+// 57/2026/QH16
+// https://vbpl.vn/van-ban/chi-tiet/luat-sua-doi-bo-sung-mot-so-dieu-cua-luat-an-toan-ve-sinh-lao-dong-so-57-2026-qh16--aa873fe0-f754-11f1-98e5-95ac31fdefcf
+// có hiệu lực từ 2027-03-01
+// Văn bản chỉ thay cụm từ ở tên Điều 84; tên điều không có mã riêng nên ghi dieu-84.
+reviewed: ai
+
+insert        84/2015/QH13#dieu-6.khoan-1.diem-g    dieu-1.khoan-1.diem-a
+insert        84/2015/QH13#dieu-6.khoan-3.diem-dd   dieu-1.khoan-1.diem-b
+amend         84/2015/QH13#dieu-6.khoan-4.diem-c    dieu-1.khoan-1.diem-c
+amend         84/2015/QH13#dieu-7.khoan-2.diem-b    dieu-1.khoan-2.diem-a
+amend         84/2015/QH13#dieu-7.khoan-2.diem-e    dieu-1.khoan-2.diem-b
+amend         84/2015/QH13#dieu-10.khoan-8          dieu-1.khoan-3.diem-a
+amend         84/2015/QH13#dieu-10.khoan-10         dieu-1.khoan-3.diem-b
+insert        84/2015/QH13#dieu-12.khoan-1a         dieu-1.khoan-4.diem-a
+amend         84/2015/QH13#dieu-12.khoan-4          dieu-1.khoan-4.diem-b
+amend         84/2015/QH13#dieu-14.khoan-1          dieu-1.khoan-5.diem-a
+amend         84/2015/QH13#dieu-14.khoan-4          dieu-1.khoan-5.diem-b
+amend         84/2015/QH13#dieu-14.khoan-5          dieu-1.khoan-5.diem-b
+amend         84/2015/QH13#dieu-14.khoan-7          dieu-1.khoan-5.diem-c
+amend         84/2015/QH13#dieu-14.khoan-8          dieu-1.khoan-5.diem-c
+amend         84/2015/QH13#dieu-30.khoan-2          dieu-1.khoan-6.diem-a
+insert        84/2015/QH13#dieu-30.khoan-5          dieu-1.khoan-6.diem-b
+amend         84/2015/QH13#dieu-32.khoan-3.diem-d   dieu-1.khoan-7
+amend         84/2015/QH13#dieu-33                  dieu-1.khoan-8
+amend         84/2015/QH13#dieu-34.khoan-1.diem-b   dieu-1.khoan-9.diem-a
+amend         84/2015/QH13#dieu-34.khoan-1.diem-d   dieu-1.khoan-9.diem-b
+amend         84/2015/QH13#dieu-35                  dieu-1.khoan-10
+amend         84/2015/QH13#dieu-36.khoan-2          dieu-1.khoan-11.diem-a
+amend         84/2015/QH13#dieu-36.khoan-5          dieu-1.khoan-11.diem-b
+amend         84/2015/QH13#dieu-37.khoan-4          dieu-1.khoan-12
+amend         84/2015/QH13#dieu-49.khoan-3          dieu-1.khoan-13.diem-a
+amend         84/2015/QH13#dieu-49.khoan-5          dieu-1.khoan-13.diem-b
+amend         84/2015/QH13#dieu-53.khoan-3          dieu-1.khoan-14
+amend         84/2015/QH13#dieu-67.khoan-2.diem-c   dieu-1.khoan-15
+amend         84/2015/QH13#dieu-74.khoan-4.diem-dd  dieu-1.khoan-16.diem-a
+amend         84/2015/QH13#dieu-74.khoan-5.diem-b   dieu-1.khoan-16.diem-b
+amend         84/2015/QH13#dieu-81.khoan-1.diem-a   dieu-1.khoan-17
+insert        84/2015/QH13#dieu-82.khoan-3a         dieu-1.khoan-18
+amend         84/2015/QH13#dieu-83.khoan-1          dieu-1.khoan-19
+amend         84/2015/QH13#dieu-83.khoan-2          dieu-1.khoan-19
+amend         84/2015/QH13#dieu-85.khoan-2          dieu-1.khoan-20
+amend         84/2015/QH13#dieu-87                  dieu-1.khoan-21
+amend         84/2015/QH13#dieu-88.khoan-2          dieu-1.khoan-22
+amend         84/2015/QH13#dieu-89                  dieu-1.khoan-23
+replace_text  84/2015/QH13#dieu-14.khoan-6          dieu-1.khoan-24.diem-a
+replace_text  84/2015/QH13#dieu-22.khoan-2          dieu-1.khoan-24.diem-a
+replace_text  84/2015/QH13#dieu-23.khoan-4          dieu-1.khoan-24.diem-a
+replace_text  84/2015/QH13#dieu-24.khoan-3          dieu-1.khoan-24.diem-a
+replace_text  84/2015/QH13#dieu-28.khoan-2          dieu-1.khoan-24.diem-a
+replace_text  84/2015/QH13#dieu-36.khoan-3          dieu-1.khoan-24.diem-a
+replace_text  84/2015/QH13#dieu-36.khoan-4          dieu-1.khoan-24.diem-a
+replace_text  84/2015/QH13#dieu-37.khoan-1          dieu-1.khoan-24.diem-a
+replace_text  84/2015/QH13#dieu-37.khoan-3          dieu-1.khoan-24.diem-a
+replace_text  84/2015/QH13#dieu-38.khoan-11         dieu-1.khoan-24.diem-a
+replace_text  84/2015/QH13#dieu-39.khoan-5          dieu-1.khoan-24.diem-a
+replace_text  84/2015/QH13#dieu-40.khoan-2          dieu-1.khoan-24.diem-a
+replace_text  84/2015/QH13#dieu-48.khoan-3          dieu-1.khoan-24.diem-a
+replace_text  84/2015/QH13#dieu-51.khoan-2          dieu-1.khoan-24.diem-a
+replace_text  84/2015/QH13#dieu-68.khoan-3          dieu-1.khoan-24.diem-a
+replace_text  84/2015/QH13#dieu-77.khoan-4          dieu-1.khoan-24.diem-a
+replace_text  84/2015/QH13#dieu-80.khoan-3          dieu-1.khoan-24.diem-a
+replace_text  84/2015/QH13#dieu-81.khoan-2          dieu-1.khoan-24.diem-a
+replace_text  84/2015/QH13#dieu-84                  dieu-1.khoan-24.diem-a
+replace_text  84/2015/QH13#dieu-85.khoan-5          dieu-1.khoan-24.diem-a
+replace_text  84/2015/QH13#dieu-85.khoan-8          dieu-1.khoan-24.diem-a
+replace_text  84/2015/QH13#dieu-85.khoan-9          dieu-1.khoan-24.diem-a
+replace_text  84/2015/QH13#dieu-85.khoan-10         dieu-1.khoan-24.diem-a
+replace_text  84/2015/QH13#dieu-88.khoan-1          dieu-1.khoan-24.diem-a
+replace_text  84/2015/QH13#dieu-91.khoan-1.diem-a   dieu-1.khoan-24.diem-a
+replace_text  84/2015/QH13#dieu-57.khoan-4          dieu-1.khoan-24.diem-a
+replace_text  84/2015/QH13#dieu-58.khoan-4          dieu-1.khoan-24.diem-a
+replace_text  84/2015/QH13#dieu-36.khoan-1          dieu-1.khoan-24.diem-b
+replace_text  84/2015/QH13#dieu-36.khoan-3          dieu-1.khoan-24.diem-b
+replace_text  84/2015/QH13#dieu-37.khoan-2          dieu-1.khoan-24.diem-c
+replace_text  84/2015/QH13#dieu-71.khoan-2          dieu-1.khoan-24.diem-d
+replace_text  84/2015/QH13#dieu-84.khoan-7          dieu-1.khoan-24.diem-dd
+replace_text  84/2015/QH13#dieu-85.khoan-9          dieu-1.khoan-24.diem-dd

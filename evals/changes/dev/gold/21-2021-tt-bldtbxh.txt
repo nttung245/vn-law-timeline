@@ -1,0 +1,11 @@
+// 21/2021/TT-BLĐTBXH
+// https://vbpl.vn/van-ban/chi-tiet/thong-tu-so-21-2021-tt-bldtbxh-quy-dinh-chi-tiet-va-huong-dan-thi-hanh-mot-so-dieu-cua-luat-nguoi-lao-dong-viet-nam-di-lam-viec-o-nuoc-ngoai-theo-hop-dong-so-69-2020-qh14-ngay-13-thang-11-nam-2020-sau-day-goi-tat-la-luat-69-2020-qh14--162453
+// có hiệu lực từ 2022-02-01
+reviewed: ai
+
+expire  21/2007/TT-BLĐTBXH  dieu-16.khoan-2.diem-a
+expire  21/2013/TT-BLĐTBXH  dieu-16.khoan-2.diem-b
+expire  22/2013/TT-BLĐTBXH  dieu-16.khoan-2.diem-c
+expire  18/2007/QĐ-BLĐTBXH  dieu-16.khoan-2.diem-d
+expire  20/2007/QĐ-BLĐTBXH  dieu-16.khoan-2.diem-dd
+expire  61/2008/QĐ-BLĐTBXH  dieu-16.khoan-2.diem-e

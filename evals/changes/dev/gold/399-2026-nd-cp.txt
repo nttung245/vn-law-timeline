@@ -1,4 +1,4 @@
 // 399/2026/NĐ-CP
-reviewed: no
+reviewed: ai
 
 expire  293/2025/NĐ-CP  dieu-5.khoan-2

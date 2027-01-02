@@ -1,4 +1,4 @@
 // 88/2020/NĐ-CP
-reviewed: no
+reviewed: ai
 
 expire  37/2016/NĐ-CP  dieu-45.khoan-3

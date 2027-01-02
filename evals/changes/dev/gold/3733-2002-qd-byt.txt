@@ -1,0 +1,14 @@
+// 3733/2002/QĐ-BYT
+// https://vbpl.vn/van-ban/chi-tiet/quyet-dinh-so-3733-2002-qd-byt-ve-viec-ban-hanh-21-tieu-chuan-ve-sinh-lao-dong-05-nguyen-tac-va-07-thong-so-ve-sinh-lao-dong--25327
+// có hiệu lực từ 2002-10-25
+// "Từ mục 1 đến mục 8 trong phần thứ tư": ghi mỗi mục một dòng; quy ước chưa có mã cho "phần" nên dùng phan-iv.
+reviewed: ai
+
+repeal  505-BYT/QĐ#phan-iv.muc-1  dieu-2
+repeal  505-BYT/QĐ#phan-iv.muc-2  dieu-2
+repeal  505-BYT/QĐ#phan-iv.muc-3  dieu-2
+repeal  505-BYT/QĐ#phan-iv.muc-4  dieu-2
+repeal  505-BYT/QĐ#phan-iv.muc-5  dieu-2
+repeal  505-BYT/QĐ#phan-iv.muc-6  dieu-2
+repeal  505-BYT/QĐ#phan-iv.muc-7  dieu-2
+repeal  505-BYT/QĐ#phan-iv.muc-8  dieu-2

@@ -1,5 +1,5 @@
 // 293/2025/NĐ-CP: lương tối thiểu, nhưng Điều 5 còn sửa một nghị định khác
-reviewed: no
+reviewed: ai
 
 expire  74/2024/NĐ-CP                       dieu-5.khoan-2
 repeal  128/2025/NĐ-CP#dieu-15.khoan-7      dieu-5.khoan-3
