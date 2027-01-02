@@ -104,8 +104,8 @@ resource "aws_iam_role_policy" "state_access" {
   policy = data.aws_iam_policy_document.state_access[each.key].json
 }
 
-# Role apply chưa có quyền tạo tài nguyên nào. Quyền sẽ được thêm cùng lúc với envs/dev, đúng
-# những dịch vụ mà nó dùng.
+# Role apply chưa có quyền tạo tài nguyên nào, nên envs/dev còn được apply bằng tay. Quyền sẽ được
+# thêm cùng lúc với workflow apply, đúng những dịch vụ mà nó dùng.
 resource "aws_iam_role_policy_attachment" "plan_read_only" {
   role       = aws_iam_role.github["plan"].name
   policy_arn = "arn:aws:iam::aws:policy/ReadOnlyAccess"

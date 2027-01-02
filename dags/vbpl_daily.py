@@ -1,6 +1,6 @@
 """Mỗi sáng lấy văn bản mới hoặc vừa sửa trên vbpl.vn và trích các thay đổi chúng gây ra.
 
-File này chỉ có lịch và thứ tự. Việc của từng bước nằm trong `vnlaw.pipeline`.
+File này chỉ có lịch và thứ tự. Việc của từng bước nằm trong `vnlaw.daily`.
 """
 
 import os
@@ -11,7 +11,7 @@ from zoneinfo import ZoneInfo
 import pendulum
 from airflow.sdk import Param, chain, dag, task
 
-from vnlaw import pipeline
+from vnlaw import daily
 
 TIMEZONE = "Asia/Ho_Chi_Minh"
 
@@ -22,7 +22,7 @@ def run_step(step: str, dag_run=None, params=None) -> dict[str, int]:
     # rồi mới lấy ngày.
     today = dag_run.run_after.astimezone(ZoneInfo(TIMEZONE)).date()
     day = date.fromisoformat(params["day"]) if params["day"] else today
-    return pipeline.run(step, day, Path(os.environ["VNLAW_DATA"]))
+    return daily.run(step, day, Path(os.environ["VNLAW_DATA"]))
 
 
 @dag(
@@ -45,7 +45,7 @@ def run_step(step: str, dag_run=None, params=None) -> dict[str, int]:
     tags=["vbpl"],
 )
 def vbpl_daily():
-    chain(*(run_step.override(task_id=step)(step) for step in pipeline.STEPS))
+    chain(*(run_step.override(task_id=step)(step) for step in daily.STEPS))
 
 
 vbpl_daily()

@@ -14,7 +14,8 @@ _LEVELS = {
     "muc": (r"(?i:mục)", _ROMAN),
     "chuong": (r"(?i:chương)", _ROMAN),
     "phu-luc": (r"(?i:phụ lục)(?: số)?", _ROMAN),
-    "mau": (r"(?i:mẫu)(?: số)?", r"\d+[\w.-]*\w|\d+"),
+    # Mẫu có thể mang mã chữ: "Mẫu TP-CC-35", "Mẫu B03-Q".
+    "mau": (r"(?i:mẫu)(?: số)?", r"(?:[A-ZĐ]+-)*[A-ZĐ]*\d(?:[\w.-]*\w)?"),
 }
 _TOKEN = re.compile(
     "|".join(
@@ -80,6 +81,11 @@ def parse_refs(text: str) -> list[Ref]:
         else:
             out += [Ref(other=label(level, v)) for v in values]
     return out + waiting + [Ref(diem=p) for p in points]
+
+
+def only_refs(text: str) -> bool:
+    """Đúng khi đoạn chữ chỉ gồm các điều khoản và từ nối, hoặc rỗng."""
+    return not re.sub(r"[\s,]|\bvà\b", "", _TOKEN.sub("", text))
 
 
 def _values(level: str, token: str) -> list[str]:

@@ -12,7 +12,7 @@ là một pod riêng, không chung bộ nhớ. Chạy lại một bước, hoặ
     raw/<mã>/<băm>.html         HTML gốc, không bao giờ sửa
     changes/<mã>.json           thay đổi đã qua kiểm
     review/<mã>.json            thay đổi chờ người duyệt
-    runs/<ngày>/                kết quả trung gian và summary.json
+    runs/<ngày>/                kết quả trung gian, phiên bản bộ trích và summary.json
 """
 
 import hashlib
@@ -132,7 +132,7 @@ def fetch(run: Run, site: Vbpl) -> dict[str, int]:
         in_a_row = 0
         raw = Path("raw", entry.id, f"{hashlib.sha256(html.encode()).hexdigest()[:16]}.html")
         if not (run.root / raw).exists():
-            _write_text(run.root / raw, html)
+            write_text(run.root / raw, html)
         run.save("fetch", entry.id, {"url": entry.url, "raw": str(raw)})
     return {"fetched": len(run.found()) - failed, "already_there": len(done), "failed": failed}
 
@@ -150,7 +150,9 @@ def extract(run: Run, site: Vbpl) -> dict[str, int]:
         events = regex_baseline.extract(Document.model_validate(doc))
         return _EVENTS.dump_python(events, mode="json")
 
-    return _each(run, "parse", "extract", one)
+    result = _each(run, "parse", "extract", one)
+    _write(run.folder / "extractor.json", regex_baseline.version())
+    return result
 
 
 def check(run: Run, site: Vbpl) -> dict[str, int]:
@@ -188,8 +190,13 @@ def reconcile(run: Run, site: Vbpl) -> dict[str, int]:
     if unreadable >= MAX_CONSECUTIVE_FAILURES and unreadable > len(entries) / 2:
         raise SourceChanged(f"{unreadable}/{len(entries)} văn bản không đọc được")
 
+    # Chạy lại một ngày cũ không được đè kết quả của văn bản đã xử lý lại ở ngày sau.
+    state = _read(run.root / "state.json")
+    newer = {i for i in entries if state["seen"].get(i, {}).get("checked", "") > str(run.day)}
     documents = dict(run.outputs("parse"))
     for doc_id, result in checked.items():
+        if doc_id in newer:
+            continue
         doc = documents[doc_id]
         about = {k: doc[k] for k in ("number", "title", "url", "issued", "effective_from")}
         for kind, events in (("changes", result["accepted"]), ("review", result["review"])):
@@ -200,9 +207,8 @@ def reconcile(run: Run, site: Vbpl) -> dict[str, int]:
                 path.unlink(missing_ok=True)
 
     # Trang chưa tải được thì không ghi nhớ, nên lần chạy sau tự tìm thấy lại.
-    state = _read(run.root / "state.json")
     for doc_id, entry in entries.items():
-        if outcomes[doc_id] != "not_fetched":
+        if outcomes[doc_id] != "not_fetched" and doc_id not in newer:
             state["seen"][doc_id] = {"modified": str(entry.modified), "checked": str(run.day)}
     _write(run.root / "state.json", state)
 
@@ -254,10 +260,10 @@ def _read(path: Path) -> Any:
 
 
 def _write(path: Path, value: Any) -> None:
-    _write_text(path, json.dumps(value, ensure_ascii=False, indent=1, sort_keys=True) + "\n")
+    write_text(path, json.dumps(value, ensure_ascii=False, indent=1, sort_keys=True) + "\n")
 
 
-def _write_text(path: Path, text: str) -> None:
+def write_text(path: Path, text: str) -> None:
     """Ghi ra file tạm rồi đổi tên, để pod chết giữa chừng không để lại file dở dang."""
     path.parent.mkdir(parents=True, exist_ok=True)
     temporary = path.with_name(f".{path.name}.tmp")
