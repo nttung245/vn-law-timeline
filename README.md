@@ -54,6 +54,16 @@ Chấm một model trên Bedrock (cần đăng nhập AWS, tốn khoảng $0,2 m
 uv run --extra lake vnlaw score bedrock dev --model deepseek.v3.2 --mistakes --include-unreviewed
 ```
 
+Chấm Claude qua Claude Code đã đăng nhập ở máy, dùng hạn mức của gói Claude:
+
+```bash
+uv run vnlaw score claude dev --model claude-haiku-5-5 --mistakes --include-unreviewed
+```
+
+Câu trả lời của model được lưu ở `data/answers`, nên chấm lại thì không hỏi lại. Thêm `--run 2` để hỏi lần
+mới, vì model trả lời mỗi lần một khác. Không dùng câu trả lời của Claude để huấn luyện model khác: điều
+khoản của Anthropic không cho phép.
+
 Để chấm model gốc, chạy Qwen3-4B sau một API kiểu OpenAI (ví dụ vLLM) rồi:
 
 ```bash

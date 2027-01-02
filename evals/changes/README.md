@@ -1,14 +1,19 @@
 # Nhãn cho việc trích thay đổi
 
-Có hai tập, mỗi tập một thư mục:
+Có ba tập, mỗi tập một thư mục:
 
 - `dev`: 60 văn bản, để đọc thoải mái khi sửa regex và prompt. Bảy văn bản đầu được chọn bằng tay.
 - `test`: 240 văn bản chọn ngẫu nhiên. Đừng sửa regex hay prompt sau khi đã xem lỗi ở đây.
+- `train`: 165 văn bản để huấn luyện LoRA, chọn bằng `vnlaw sample-train` từ các ngày DAG đã chạy. Không
+  có văn bản nào của `dev`, `test`, của lĩnh vực lao động, hay văn bản hợp nhất. Chưa có nhãn.
+
+Khi huấn luyện, `dev` là tập valid: dùng để chọn bản tốt nhất và biết lúc nào nên dừng.
+`tests/test_train_set.py` báo lỗi nếu một văn bản nằm ở hai tập.
 
 Trong mỗi tập:
 
 - `sample.txt`: danh sách văn bản, sinh bởi `vnlaw sample`.
-- `docs/`: văn bản đã tách, sinh bởi `vnlaw fetch`.
+- `docs/`: văn bản đã tách, sinh bởi `vnlaw fetch`. Của `train` thì không đưa vào git.
 - `gold/`: nhãn, mỗi văn bản một file. Đây là phần làm bằng tay.
 
 ## Một file nhãn
