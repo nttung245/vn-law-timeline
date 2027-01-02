@@ -50,6 +50,7 @@ Văn bản không gây ra thay đổi nào vẫn cần nhãn: ghi `reviewed: yes
 - Quy định chuyển tiếp ("hồ sơ đã nộp thì tiếp tục theo …") không phải là thay đổi.
 - Văn bản hợp nhất chỉ chép lại luật đã sửa, nên tự nó không gây ra thay đổi nào.
 - Đính chính số thứ tự không phải là thay đổi.
+- "Bãi bỏ" đúng điều khoản mà chính văn bản đó vừa sửa là bỏ lời văn cũ. Chỉ ghi `amend`, không ghi `repeal`.
 
 `score` chỉ tính file có `reviewed: yes`, trừ khi thêm `--include-unreviewed`.
 
