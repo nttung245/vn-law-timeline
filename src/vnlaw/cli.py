@@ -1,6 +1,7 @@
 """Lệnh chạy ở máy: lấy mẫu, tải, gán nhãn, trích, chấm, và chạy thử DAG hằng ngày."""
 
 import argparse
+import json
 import os
 import random
 import re
@@ -14,7 +15,7 @@ from vnlaw import lake
 from vnlaw.changes import regex_baseline
 from vnlaw.changes.check import problems
 from vnlaw.changes.gold import draft, load_gold
-from vnlaw.changes.llm import LlmExtractor, bedrock, openai_style
+from vnlaw.changes.llm import LlmExtractor, bedrock, claude_code, openai_style, saved
 from vnlaw.changes.score import Report, Tally
 from vnlaw.documents import load, save
 from vnlaw.ingest.parse import ParseError, parse_page
@@ -22,7 +23,12 @@ from vnlaw.ingest.vbpl import Vbpl
 
 EVALS = Path("evals/changes")
 SETS = ("dev", "test")
+TRAIN = "train"
+"""Để huấn luyện LoRA. Không chấm trên tập này, nên `score` không nhận nó."""
+LABOUR = "lao-dong|tien-luong|bao-hiem-xa-hoi|viec-lam|cong-doan"
+"""Lĩnh vực của `dev` và `test`. Tập train tránh nó, để thử model ở lĩnh vực nó chưa gặp."""
 RAW = Path("data/raw")
+ANSWERS = Path("data/answers")
 WORKERS = 16
 """Số văn bản được trích cùng lúc khi chấm."""
 
@@ -38,8 +44,12 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--seed", type=int, default=0)
     p.set_defaults(run=sample)
 
+    p = commands.add_parser("sample-train", help="chọn văn bản huấn luyện từ các ngày đã chạy")
+    p.add_argument("--root", type=Path, default=Path("data/daily"))
+    p.set_defaults(run=sample_train)
+
     p = commands.add_parser("fetch", help="tải và tách các văn bản trong mẫu")
-    p.add_argument("set", choices=SETS)
+    p.add_argument("set", choices=(*SETS, TRAIN))
     p.add_argument("--limit", type=int)
     p.set_defaults(run=fetch)
 
@@ -48,9 +58,10 @@ def main(argv: list[str] | None = None) -> int:
     p.set_defaults(run=make_drafts)
 
     p = commands.add_parser("score", help="trích rồi chấm trên các văn bản đã có nhãn")
-    p.add_argument("extractor", choices=["regex", "llm", "bedrock"])
+    p.add_argument("extractor", choices=["regex", "llm", "bedrock", "claude"])
     p.add_argument("set", choices=SETS)
-    p.add_argument("--model", help="mã model trên Bedrock, ví dụ deepseek.v3.2")
+    p.add_argument("--model", help="ví dụ deepseek.v3.2, claude-haiku-5-5")
+    p.add_argument("--run", type=int, default=1, help="số khác thì hỏi lại model từ đầu")
     p.add_argument("--region", default="us-east-1")
     p.add_argument("--include-unreviewed", action="store_true")
     p.add_argument("--mistakes", action="store_true", help="in từng chỗ sai")
@@ -91,6 +102,46 @@ def sample(args: argparse.Namespace) -> int:
         print(f"{name}: {len(chosen)} văn bản, ghi vào {path}")
     print(f"Tổng số văn bản khớp: {len(urls)}")
     return 0
+
+
+def sample_train(args: argparse.Namespace) -> int:
+    """Lấy mọi văn bản các ngày đã chạy tách được, trừ những gì làm lộ đề thi.
+
+    Văn bản hợp nhất bị bỏ vì nó chép nguyên văn một văn bản khác, có khi là văn bản trong `test`.
+    """
+    if _read_list(TRAIN):
+        sys.exit("Tập train đã có. Chọn lại sẽ làm lệch nhãn đang có; xóa sample.txt nếu chắc.")
+    pages = args.root.glob("runs/*/parse/*.json")
+    urls = sorted({json.loads(p.read_text(encoding="utf-8"))["url"] for p in pages})
+    if not urls:
+        sys.exit(f"Không có ngày nào đã chạy trong {args.root}")
+    held_out = {key for name in SETS for url in _read_list(name) for key in _keys(url)}
+    reasons = {
+        "nằm trong dev hoặc test": lambda url: held_out & _keys(url),
+        "thuộc lĩnh vực của dev và test": lambda url: re.search(LABOUR, url),
+        "văn bản hợp nhất": lambda url: "/van-ban-hop-nhat" in url,
+    }
+    chosen = []
+    dropped = dict.fromkeys(reasons, 0)
+    for url in urls:
+        reason = next((why for why, applies in reasons.items() if applies(url)), None)
+        if reason:
+            dropped[reason] += 1
+        else:
+            chosen.append(url)
+    path = EVALS / TRAIN / "sample.txt"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("\n".join(chosen) + "\n", encoding="utf-8")
+    print(f"train: {len(chosen)} trên {len(urls)} văn bản, ghi vào {path}")
+    for why, count in dropped.items():
+        print(f"  bỏ {count} {why}")
+    return 0
+
+
+def _keys(url: str) -> set[str]:
+    """Mã và tên trong địa chỉ. Trang đổi mã nhưng giữ tên, hoặc ngược lại, vẫn nhận ra."""
+    name, _, doc_id = url.rsplit("/", 1)[-1].rpartition("--")
+    return {name, doc_id}
 
 
 def _read_list(name: str) -> list[str]:
@@ -187,10 +238,12 @@ def load_day(args: argparse.Namespace) -> int:
 def _llm(args: argparse.Namespace) -> LlmExtractor | None:
     if args.extractor == "regex":
         return None
-    if args.extractor == "bedrock":
+    if args.extractor in ("bedrock", "claude"):
         if not args.model:
             sys.exit("Thiếu --model")
-        return LlmExtractor(bedrock(args.model, args.region))
+        claude = args.extractor == "claude"
+        ask = claude_code(args.model) if claude else bedrock(args.model, args.region)
+        return LlmExtractor(saved(ask, ANSWERS / args.model / f"lan-{args.run}"))
     try:
         ask = openai_style(
             base_url=os.environ["VNLAW_LLM_BASE_URL"],

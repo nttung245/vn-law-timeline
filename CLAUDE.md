@@ -34,7 +34,9 @@ terraform fmt -check -recursive infra
 terraform -chdir=infra/envs/dev init -backend=false -lockfile=readonly && terraform -chdir=infra/envs/dev validate  # same for infra/bootstrap
 ```
 
-`uv run --extra lake vnlaw score bedrock dev --model deepseek.v3.2 --include-unreviewed` calls a paid model on Bedrock with the signed-in AWS account. Answers vary between identical runs (F1 moved by 0.02 even at temperature 0), so compare prompts over several runs, and tell the user the cost first.
+`uv run --extra lake vnlaw score bedrock dev --model deepseek.v3.2 --include-unreviewed` calls a paid model on Bedrock with the signed-in AWS account; tell the user the cost first. `score claude dev --model claude-haiku-5-5` asks through the local Claude Code and uses the user's plan. Answers are saved in `data/answers` per model and reused until the prompt or the article changes. They vary between identical calls (F1 moved by 0.02 even at temperature 0), so compare prompts over several runs with `--run N`.
+
+Claude's answers are for scoring only. Anthropic's terms do not allow training a model on them, so they must never become labels for `train`.
 
 `score llm` needs `VNLAW_LLM_BASE_URL` and `VNLAW_LLM_MODEL` pointing at an OpenAI-style API (optional `VNLAW_LLM_API_KEY`).
 
@@ -93,5 +95,6 @@ That same `values.yaml` sets what each step's pod gets: `VNLAW_DATA`, the data v
 
 - **vbpl.vn access** goes through `ingest/vbpl.py`, which enforces robots.txt and the 2-second delay. `/api/` is off limits. Tests use `httpx.MockTransport` or a fake `Site`, never the network.
 - **The `test` set is held out.** Tune regex and prompts on `dev` only. `test` is scored once, at the end of step 4, for every candidate together, and nothing is tuned from its mistakes.
-- **Gold labels are written by hand** from the source text, never pre-filled from extractor output, which would bias the evaluation. `reviewed: yes` records that a person checked the file, so leave that change to the user. Read `evals/changes/README.md` for the format and labelling conventions before editing a label.
+- **`train` is for LoRA only** (`vnlaw sample-train`), from fields other than labour; `dev` doubles as its validation set. The daily lake also holds a few `dev` and `test` documents: leave them out when lake data is used to tune the regex or to train. `tests/test_train_set.py` checks the lists.
+- **Gold labels are written by hand** from the source text, never pre-filled from extractor output, which would bias the evaluation. `reviewed: yes` records that a person checked the file, so leave that change to the user; `reviewed: ai` means models labelled it independently and agreed. Read `evals/changes/README.md` for the format and labelling conventions before editing a label.
 - **Language:** comments, docstrings, CLI output, error messages and docs are in Vietnamese; identifiers, test names and commit messages are in English.

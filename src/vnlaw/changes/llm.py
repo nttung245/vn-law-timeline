@@ -1,4 +1,4 @@
-"""Trích thay đổi bằng LLM: model trên Bedrock, hoặc model có API kiểu OpenAI như vLLM.
+"""Trích thay đổi bằng LLM: trên Bedrock, qua Claude Code ở máy, hoặc API kiểu OpenAI như vLLM.
 
 Model đọc từng Điều có từ khóa của lệnh thay đổi. Lời văn mới trong ngoặc kép bị cắt ngắn, vì nó
 không chứa lệnh sửa đổi nhưng chiếm phần lớn độ dài.
@@ -6,14 +6,20 @@ không chứa lệnh sửa đổi nhưng chiếm phần lớn độ dài.
 
 import json
 import re
+import subprocess
 from collections.abc import Callable, Iterator
 from concurrent.futures import ThreadPoolExecutor
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
+from hashlib import sha256
 from itertools import groupby
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from threading import Semaphore
 
 import httpx
 from pydantic import TypeAdapter, ValidationError
 
+from vnlaw.changes import regex_baseline
 from vnlaw.changes.schema import ChangeEvent
 from vnlaw.documents import Document
 
@@ -124,7 +130,7 @@ class LlmExtractor:
         return [event for events in found for event in events]
 
     def _ask(self, doc: Document, article: str, text: str) -> list[ChangeEvent]:
-        answer = self._ask_model(SYSTEM, f"{doc.number}: {doc.title}\n\n{text}")
+        answer = self._ask_model(SYSTEM, f"{_heading(doc)}\n\n{text}")
         self.answers.append(answer)
         try:
             return _EVENTS.validate_python(_json_array(answer.text))
@@ -194,6 +200,71 @@ def bedrock(model: str, region: str, client=None) -> Ask:
         return Answer("".join(parts), usage["inputTokens"], usage["outputTokens"])
 
     return ask
+
+
+def claude_code(model: str, command: str = "claude") -> Ask:
+    """Hỏi Claude qua Claude Code đã đăng nhập ở máy, không cần tài khoản API hay Bedrock.
+
+    Tắt hết công cụ và cấu hình riêng, và chạy ở thư mục trống, để model chỉ thấy đúng những gì các
+    model khác được thấy. Chỉ dùng để chấm điểm: điều khoản của Anthropic không cho lấy câu trả lời
+    của Claude để huấn luyện model khác.
+    """
+    at_once = Semaphore(4)  # Mỗi lần gọi là một tiến trình vài trăm MB.
+    options = ["--tools", "", "--setting-sources", "", "--strict-mcp-config"]
+    options += ["--no-session-persistence", "--output-format", "json"]
+
+    def ask(system: str, text: str) -> Answer:
+        with at_once, TemporaryDirectory() as empty:
+            done = subprocess.run(
+                [command, "-p", "--model", model, "--system-prompt", system, *options],
+                input=text,
+                capture_output=True,
+                text=True,
+                cwd=empty,
+                timeout=600,
+            )
+        try:
+            reply = json.loads(done.stdout)
+        except ValueError:
+            reply = {"is_error": True, "result": (done.stdout + done.stderr)[-300:]}
+        if reply["is_error"]:
+            raise RuntimeError(f"Claude Code báo lỗi: {reply.get('result')}")
+        usage = reply["usage"]
+        cached = usage["cache_read_input_tokens"] + usage["cache_creation_input_tokens"]
+        return Answer(reply["result"], usage["input_tokens"] + cached, usage["output_tokens"])
+
+    return ask
+
+
+def saved(ask: Ask, folder: Path) -> Ask:
+    """Hỏi một lần rồi dùng lại câu trả lời, vì model trả lời mỗi lần một khác và hỏi lại tốn tiền.
+
+    Đổi prompt hoặc đổi nội dung Điều thì thành câu hỏi mới. Mỗi model cần một thư mục riêng.
+    """
+
+    def ask_once(system: str, text: str) -> Answer:
+        path = folder / f"{sha256(f'{system}\0{text}'.encode()).hexdigest()[:24]}.json"
+        if path.exists():
+            return Answer(**json.loads(path.read_text(encoding="utf-8")))
+        answer = ask(system, text)
+        folder.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(asdict(answer), ensure_ascii=False), encoding="utf-8")
+        return answer
+
+    return ask_once
+
+
+def _heading(doc: Document) -> str:
+    """Tên văn bản, kèm số hiệu của luật bị sửa nếu tên chỉ gọi luật đó bằng chữ.
+
+    vbpl.vn ghi "Luật sửa đổi Luật Bảo hiểm xã hội số 53/2026/QH16", trong đó số hiệu là của chính
+    luật sửa đổi. Không nói rõ thì cả Haiku lẫn Opus đều ghi mọi thay đổi cho nhầm luật.
+    """
+    heading = f"{doc.number}: {doc.title}"
+    amended = regex_baseline._amended_document(doc, doc.title)
+    if amended and amended not in doc.title:
+        heading += f"\nVăn bản bị sửa có số hiệu {amended}."
+    return heading
 
 
 def _articles(doc: Document) -> Iterator[tuple[str, str]]:
